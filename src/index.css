@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", "Noto Sans Bengali", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-bn: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-canvas: #F3FAF5;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #E6F4EA;
+  --color-hairline: #CCE5D4;
+  --color-ink: #12261B;
+  --color-ink-muted: #4A6355;
+  --color-paddy: #257D4C;
+  --color-paddy-hover: #1D663D;
+  --color-paddy-tint: #DFF2E5;
+  --color-husk: #9A6B2F;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  .lang-bn {
+    font-family: var(--font-bn);
+  }
+
+  .lang-bn .font-serif {
+    font-family: var(--font-bn);
+    letter-spacing: -0.01em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Chalbari",
+  "description": "Modern minimalist Bangladeshi rice storefront — farm-direct fiber, daily staple, and aromatic polao grains delivered across Dhaka and Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
