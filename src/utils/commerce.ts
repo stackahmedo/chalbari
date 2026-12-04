@@ -18,7 +18,7 @@ export function getReviewSummary(
   reviews: ProductReview[]
 ): { average: number; count: number } {
   const matched = reviews.filter((r) => r.productId === productId);
-  if (matched.length === 0) return { average: 4.9, count: 0 };
+  if (matched.length === 0) return { average: 0, count: 0 };
   const sum = matched.reduce((acc, r) => acc + r.rating, 0);
   return {
     average: Number((sum / matched.length).toFixed(1)),

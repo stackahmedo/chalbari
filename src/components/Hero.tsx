@@ -1,45 +1,23 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { AppRoute, Lang, RiceCategory } from '../types';
-import { HERO_IMAGE_PATH } from '../data/products';
+import { AppRoute, Lang, SiteCmsContent } from '../types';
 import { formatBDT, UI_COPY } from '../data/translations';
 import { ProductImage } from './ProductImage';
 
 interface HeroProps {
   lang: Lang;
+  cms: SiteCmsContent;
   onChangeLang: (lang: Lang) => void;
   onNavigate: (route: AppRoute) => void;
 }
 
-const FEATURED_PICKS: {
-  category: RiceCategory;
-  name: { en: string; bn: string };
-  sackPriceBdt: number;
-}[] = [
-  {
-    category: 'miniket',
-    name: { en: 'Johura Miniket (25kg)', bn: 'জহুরা মিনিকেট (২৫ কেজি)' },
-    sackPriceBdt: 1700,
-  },
-  {
-    category: 'basmati',
-    name: { en: 'Johura Basmati (25kg)', bn: 'জহুরা বাসমতি (২৫ কেজি)' },
-    sackPriceBdt: 2100,
-  },
-  {
-    category: 'chinigura',
-    name: { en: 'Pusti Chinigura (25kg)', bn: 'পুষ্টি চিনিগুঁড়া (২৫ কেজি)' },
-    sackPriceBdt: 4500,
-  },
-];
-
-export function Hero({ lang, onChangeLang, onNavigate }: HeroProps) {
+export function Hero({ lang, cms, onChangeLang, onNavigate }: HeroProps) {
   return (
     <section id="top" className="pt-5 pb-8 sm:pt-7 sm:pb-10">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Compact Top Utility Strip: Origin + Instant EN / বাংলা Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <p className="text-xs font-medium text-[#4A6355]">
-            {UI_COPY.hero.kicker[lang]}
+            {cms.hero.kicker[lang]}
           </p>
 
           <div
@@ -79,9 +57,9 @@ export function Hero({ lang, onChangeLang, onNavigate }: HeroProps) {
           {/* Full-Bleed Studio Background Photo */}
           <div className="absolute inset-0">
             <ProductImage
-              src={HERO_IMAGE_PATH}
-              alt="Three stoneware bowls of Chal Bari BD red fiber rice, fine white Miniket rice, and aromatic Chinigura rice on sunlit travertine"
-              title={UI_COPY.brand[lang]}
+              src={cms.hero.image}
+              alt="Three stoneware bowls of Chalbari red fiber rice, fine white Miniket rice, and aromatic Chinigura rice on sunlit travertine"
+              title={cms.brand[lang]}
               className="w-full h-full"
               imgClassName="object-center"
             />
@@ -101,11 +79,11 @@ export function Hero({ lang, onChangeLang, onNavigate }: HeroProps) {
             {/* Left Dominant Copy & Primary Actions */}
             <div className="lg:col-span-7 flex flex-col justify-center self-center">
               <h1 className="font-serif text-[clamp(2rem,3.6vw,3.3rem)] font-semibold leading-[1.1] tracking-tight text-[#12261B] max-w-xl">
-                {UI_COPY.hero.title[lang]}
+                {cms.hero.title[lang]}
               </h1>
 
               <p className="mt-4 text-sm sm:text-[15px] leading-[1.65] text-[#2F4A3B] max-w-lg">
-                {UI_COPY.hero.subtitle[lang]}
+                {cms.hero.subtitle[lang]}
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -114,7 +92,7 @@ export function Hero({ lang, onChangeLang, onNavigate }: HeroProps) {
                   onClick={() => onNavigate({ page: 'shop' })}
                   className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#257D4C]"
                 >
-                  <span>{lang === 'en' ? 'Shop All Rice' : 'সব চাল দেখুন'}</span>
+                  <span>{cms.hero.primaryCta[lang]}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </button>
 
@@ -123,7 +101,7 @@ export function Hero({ lang, onChangeLang, onNavigate }: HeroProps) {
                   onClick={() => onNavigate({ page: 'wholesale' })}
                   className="inline-flex items-center px-5 py-3 min-h-[44px] rounded-lg border border-[#B4DBC0] bg-white/85 hover:bg-white text-[#12261B] text-sm font-medium backdrop-blur-xs transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  {lang === 'en' ? 'Bulk & Wholesale' : 'পাইকারি অর্ডার'}
+                  {cms.hero.secondaryCta[lang]}
                 </button>
               </div>
             </div>
@@ -132,15 +110,13 @@ export function Hero({ lang, onChangeLang, onNavigate }: HeroProps) {
             <div className="lg:col-span-5 lg:justify-self-end w-full lg:max-w-sm">
               <div className="rounded-xl bg-white/90 backdrop-blur-md border border-[#CCE5D4] p-4 text-[#12261B] shadow-xs">
                 <p className="text-[11px] font-semibold text-[#257D4C] pb-2.5 border-b border-[#CCE5D4]">
-                  {lang === 'en'
-                    ? 'Chal Bari BD · Official 25kg Sack Rates'
-                    : 'চাল বাড়ি বিডি · আজকের ২৫ কেজি বস্তার দর'}
+                  {cms.hero.millRatesTitle[lang]}
                 </p>
 
                 <div className="divide-y divide-[#E6F4EA]">
-                  {FEATURED_PICKS.map((item) => (
+                  {cms.hero.featuredPicks.map((item, idx) => (
                     <button
-                      key={item.category}
+                      key={`${item.category}-${idx}`}
                       type="button"
                       onClick={() =>
                         onNavigate({ page: 'shop', initialCategory: item.category })
@@ -151,7 +127,10 @@ export function Hero({ lang, onChangeLang, onNavigate }: HeroProps) {
                         {item.name[lang]}
                       </span>
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#257D4C] tabular-nums shrink-0">
-                        <span>{formatBDT(item.sackPriceBdt, lang)}</span>
+                        <span>
+                          {formatBDT(item.rateBdt, lang)}
+                          {UI_COPY.catalog.perKg[lang]}
+                        </span>
                         <ArrowUpRight
                           className="w-3.5 h-3.5 opacity-75 group-hover:opacity-100 transition-opacity"
                           aria-hidden="true"
@@ -167,7 +146,7 @@ export function Hero({ lang, onChangeLang, onNavigate }: HeroProps) {
 
         {/* Clean 4-Column Hairline Value Strip Below Banner */}
         <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 bg-white rounded-xl border border-[#CCE5D4] divide-y lg:divide-y-0 lg:divide-x divide-[#CCE5D4]">
-          {UI_COPY.hero.trustStrip.map((item, idx) => (
+          {cms.hero.trustStrip.map((item, idx) => (
             <div key={idx} className="py-3.5 px-4 sm:px-5">
               <p className="text-xs sm:text-[13px] font-semibold text-[#12261B]">
                 {item.label[lang]}

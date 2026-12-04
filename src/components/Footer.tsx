@@ -1,13 +1,14 @@
-import { AppRoute, Lang } from '../types';
+import { AppRoute, Lang, SiteCmsContent } from '../types';
 import { UI_COPY } from '../data/translations';
 
 interface FooterProps {
   lang: Lang;
+  cms: SiteCmsContent;
   onChangeLang: (lang: Lang) => void;
   onNavigate: (route: AppRoute) => void;
 }
 
-export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
+export function Footer({ lang, cms, onChangeLang, onNavigate }: FooterProps) {
   return (
     <footer className="border-t border-[#CCE5D4] bg-white">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -18,10 +19,10 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
               onClick={() => onNavigate({ page: 'home' })}
               className="font-serif text-xl font-semibold text-[#12261B] cursor-pointer"
             >
-              {UI_COPY.brand[lang]}
+              {cms.brand[lang]}
             </button>
             <p className="mt-3 text-sm leading-relaxed text-[#4A6355] max-w-sm">
-              {UI_COPY.footer.tagline[lang]}
+              {cms.footer.tagline[lang]}
             </p>
           </div>
 
@@ -87,13 +88,6 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
               >
                 {lang === 'en' ? 'My Account & Wishlist' : 'অ্যাকাউন্ট ও পছন্দতালিকা'}
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'admin' })}
-                className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
-              >
-                {lang === 'en' ? 'Store Manager' : 'স্টোর ম্যানেজার'}
-              </button>
             </div>
           </div>
 
@@ -101,9 +95,9 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
             <p className="text-xs font-semibold text-[#12261B]">
               {lang === 'en' ? 'Dispatch & Support' : 'ডেলিভারি ও সহায়তা'}
             </p>
-            <p>{UI_COPY.footer.hours[lang]}</p>
+            <p>{cms.footer.hours[lang]}</p>
             <p className="tabular-nums text-[#12261B] font-medium">
-              {UI_COPY.footer.support[lang]}
+              {cms.footer.support[lang]}
             </p>
             <div className="pt-2">
               <button
@@ -118,12 +112,8 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
         </div>
 
         <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#4A6355]">
-          <p>{UI_COPY.footer.copyright[lang]}</p>
-          <p>
-            {lang === 'en'
-              ? 'Promo codes: CHALBARI10 · FIBER150 · FREEDHAKA'
-              : 'প্রোমো কোড: CHALBARI10 · FIBER150 · FREEDHAKA'}
-          </p>
+          <p>{cms.footer.copyright[lang]}</p>
+          <p>{cms.footer.promoHint[lang]}</p>
         </div>
       </div>
     </footer>

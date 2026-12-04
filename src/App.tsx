@@ -7,6 +7,7 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   AppRoute,
   CartItem,
+  CustomerAccount,
   Lang,
   OrderReceipt,
   OrderStatus,
@@ -15,9 +16,11 @@ import {
   PromoCode,
   RiceProduct,
   SavedAddress,
+  SiteCmsContent,
   ToastMessage,
   WholesaleInquiry,
 } from './types';
+import { DEFAULT_CMS_CONTENT } from './data/cmsDefaults';
 import {
   INITIAL_PROMO_CODES,
   INITIAL_REVIEWS,
@@ -42,14 +45,26 @@ import { Footer } from './components/Footer';
 
 const STORAGE_KEYS = {
   lang: 'chalbari_lang_v3',
-  products: 'chalbari_products_v4',
-  cart: 'chalbari_cart_v4',
-  orders: 'chalbari_orders_v4',
-  reviews: 'chalbari_reviews_v4',
-  wishlist: 'chalbari_wishlist_v4',
-  addresses: 'chalbari_addresses_v4',
-  promos: 'chalbari_promos_v4',
-  wholesale: 'chalbari_wholesale_v4',
+  products: 'chalbari_products_v5',
+  cart: 'chalbari_cart_v2',
+  orders: 'chalbari_orders_v2',
+  reviews: 'chalbari_reviews_v2',
+  wishlist: 'chalbari_wishlist_v2',
+  addresses: 'chalbari_addresses_v2',
+  promos: 'chalbari_promos_v2',
+  wholesale: 'chalbari_wholesale_v2',
+  cms: 'chalbari_cms_v1',
+  account: 'chalbari_account_v1',
+};
+
+const DEFAULT_ACCOUNT: CustomerAccount = {
+  isSignedIn: false,
+  fullName: '',
+  phone: '',
+  email: '',
+  defaultZone: 'dhaka',
+  preferredPayment: 'cod',
+  joinedAt: '',
 };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -124,10 +139,7 @@ export default function App() {
     readStorage<ProductReview[]>(STORAGE_KEYS.reviews, INITIAL_REVIEWS)
   );
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
-    readStorage<string[]>(STORAGE_KEYS.wishlist, [
-      'pusti-sugondhi-chinigura-25kg',
-      'johura-miniket',
-    ])
+    readStorage<string[]>(STORAGE_KEYS.wishlist, ['amon-full-fiber', 'dinajpur-chinigura'])
   );
   const [savedAddresses, setSavedAddresses] = useState<SavedAddress[]>(() =>
     readStorage<SavedAddress[]>(STORAGE_KEYS.addresses, INITIAL_SAVED_ADDRESSES)
@@ -137,6 +149,12 @@ export default function App() {
   );
   const [wholesaleInquiries, setWholesaleInquiries] = useState<WholesaleInquiry[]>(() =>
     readStorage<WholesaleInquiry[]>(STORAGE_KEYS.wholesale, INITIAL_WHOLESALE_INQUIRIES)
+  );
+  const [cmsContent, setCmsContent] = useState<SiteCmsContent>(() =>
+    readStorage<SiteCmsContent>(STORAGE_KEYS.cms, DEFAULT_CMS_CONTENT)
+  );
+  const [account, setAccount] = useState<CustomerAccount>(() =>
+    readStorage<CustomerAccount>(STORAGE_KEYS.account, DEFAULT_ACCOUNT)
   );
 
   const [compareIds, setCompareIds] = useState<string[]>([]);
@@ -166,6 +184,8 @@ export default function App() {
   useEffect(() => writeStorage(STORAGE_KEYS.addresses, savedAddresses), [savedAddresses]);
   useEffect(() => writeStorage(STORAGE_KEYS.promos, promos), [promos]);
   useEffect(() => writeStorage(STORAGE_KEYS.wholesale, wholesaleInquiries), [wholesaleInquiries]);
+  useEffect(() => writeStorage(STORAGE_KEYS.cms, cmsContent), [cmsContent]);
+  useEffect(() => writeStorage(STORAGE_KEYS.account, account), [account]);
 
   const navigate = useCallback((nextRoute: AppRoute) => {
     setRoute(nextRoute);
@@ -403,28 +423,17 @@ export default function App() {
     );
   }, []);
 
-  const handleUpdateProductBasePrice = useCallback((productId: string, newBasePrice: number) => {
-    if (!Number.isFinite(newBasePrice) || newBasePrice < 50) return;
+  const handleUpdateProductBasePrice = useCallback((productId: string, newFiveKgPrice: number) => {
+    if (!Number.isFinite(newFiveKgPrice) || newFiveKgPrice < 100) return;
     setProducts((prev) =>
       prev.map((p) => {
         if (p.id !== productId) return p;
-        const firstWeight = p.packs[0]?.weightKg ?? 5;
-        if (firstWeight === 1) {
-          return {
-            ...p,
-            packs: [
-              { weightKg: 1, priceBdt: Math.round(newBasePrice) },
-              { weightKg: 5, priceBdt: Math.round(newBasePrice * 4.8) },
-              { weightKg: 10, priceBdt: Math.round(newBasePrice * 9.4) },
-            ],
-          };
-        }
         return {
           ...p,
           packs: [
-            { weightKg: 5, priceBdt: Math.round(newBasePrice) },
-            { weightKg: 10, priceBdt: Math.round(newBasePrice * 1.94) },
-            { weightKg: 25, priceBdt: Math.round(newBasePrice * 4.65) },
+            { weightKg: 5, priceBdt: Math.round(newFiveKgPrice) },
+            { weightKg: 10, priceBdt: Math.round(newFiveKgPrice * 1.94) },
+            { weightKg: 25, priceBdt: Math.round(newFiveKgPrice * 4.65) },
           ],
         };
       })
@@ -443,11 +452,106 @@ export default function App() {
     [lang, showToast]
   );
 
+  const handleUpdateProduct = useCallback(
+    (updated: RiceProduct) => {
+      setProducts((prev) => prev.map((p) => (p.id === updated.id ? updated : p)));
+      showToast(
+        lang === 'en'
+          ? `${updated.name.en} updated.`
+          : `${updated.name.bn} আপডেট হয়েছে।`
+      );
+    },
+    [lang, showToast]
+  );
+
+  const handleDeleteProduct = useCallback(
+    (productId: string) => {
+      setProducts((prev) => prev.filter((p) => p.id !== productId));
+      showToast(lang === 'en' ? 'Product removed from catalog.' : 'পণ্যটি তালিকা থেকে মুছে ফেলা হয়েছে।');
+    },
+    [lang, showToast]
+  );
+
   const handleTogglePromo = useCallback((code: string) => {
     setPromos((prev) =>
       prev.map((p) => (p.code === code ? { ...p, active: !p.active } : p))
     );
   }, []);
+
+  const handleAddPromo = useCallback(
+    (promo: PromoCode) => {
+      setPromos((prev) => {
+        const exists = prev.some((p) => p.code.toUpperCase() === promo.code.toUpperCase());
+        if (exists) {
+          return prev.map((p) => (p.code.toUpperCase() === promo.code.toUpperCase() ? promo : p));
+        }
+        return [promo, ...prev];
+      });
+      showToast(
+        lang === 'en'
+          ? `Promo code ${promo.code} saved.`
+          : `প্রোমো কোড ${promo.code} সংরক্ষিত হয়েছে।`
+      );
+    },
+    [lang, showToast]
+  );
+
+  const handleUpdateCms = useCallback(
+    (nextCms: SiteCmsContent) => {
+      setCmsContent(nextCms);
+      showToast(
+        lang === 'en'
+          ? 'CMS content saved & published live.'
+          : 'সিএমএস কনটেন্ট সংরক্ষিত ও প্রকাশিত হয়েছে।'
+      );
+    },
+    [lang, showToast]
+  );
+
+  const handleResetCms = useCallback(() => {
+    setCmsContent(DEFAULT_CMS_CONTENT);
+    showToast(
+      lang === 'en'
+        ? 'CMS content restored to defaults.'
+        : 'সিএমএস কনটেন্ট ডিফল্ট অবস্থায় ফিরেছে।'
+    );
+  }, [lang, showToast]);
+
+  const handleSignInOrRegister = useCallback(
+    (payload: { fullName: string; phone: string; email: string; defaultZone: 'dhaka' | 'nationwide' }) => {
+      const next: CustomerAccount = {
+        isSignedIn: true,
+        fullName: payload.fullName.trim(),
+        phone: payload.phone.trim(),
+        email: payload.email.trim(),
+        defaultZone: payload.defaultZone,
+        preferredPayment: account.preferredPayment || 'cod',
+        joinedAt: account.joinedAt || new Date().toISOString(),
+      };
+      setAccount(next);
+      showToast(
+        lang === 'en'
+          ? `Welcome back, ${next.fullName}!`
+          : `স্বাগতম, ${next.fullName}!`
+      );
+    },
+    [account.joinedAt, account.preferredPayment, lang, showToast]
+  );
+
+  const handleUpdateProfile = useCallback(
+    (next: CustomerAccount) => {
+      setAccount({ ...next, isSignedIn: true });
+      showToast(
+        lang === 'en' ? 'Account profile updated.' : 'অ্যাকাউন্ট প্রোফাইল আপডেট হয়েছে।'
+      );
+    },
+    [lang, showToast]
+  );
+
+  const handleSignOut = useCallback(() => {
+    setAccount((prev) => ({ ...prev, isSignedIn: false }));
+    showToast(lang === 'en' ? 'Signed out.' : 'সাইন আউট হয়েছে।');
+  }, [lang, showToast]);
 
   const handleUpdateWholesaleStatus = useCallback(
     (id: string, status: WholesaleInquiry['status']) => {
@@ -475,6 +579,8 @@ export default function App() {
         route={route}
         cartCount={totalCartItems}
         wishlistCount={wishlistIds.length}
+        cms={cmsContent}
+        account={account}
         onNavigate={navigate}
         onOpenCart={() => setCartOpen(true)}
       />
@@ -483,11 +589,7 @@ export default function App() {
       {route.page !== 'home' && (
         <div className="border-b border-[#CCE5D4] bg-[#F3FAF5]">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
-            <p className="text-xs text-[#4A6355]">
-              {lang === 'en'
-                ? 'Free Dhaka delivery on orders ৳2,500+ · COD · bKash · Nagad'
-                : '৳২,৫০০+ অর্ডারে ঢাকায় ফ্রি ডেলিভারি · ক্যাশ · বিকাশ · নগদ'}
-            </p>
+            <p className="text-xs text-[#4A6355]">{cmsContent.subBarText[lang]}</p>
             <div
               role="group"
               aria-label="Language switcher"
@@ -519,7 +621,7 @@ export default function App() {
       <main className="flex-1">
         {route.page === 'home' && (
           <>
-            <Hero lang={lang} onChangeLang={setLang} onNavigate={navigate} />
+            <Hero lang={lang} cms={cmsContent} onChangeLang={setLang} onNavigate={navigate} />
             <CatalogSection
               lang={lang}
               mode="home"
@@ -533,7 +635,7 @@ export default function App() {
               onAddToCart={(p, w) => handleAddToCart(p, w, 1)}
               onNavigate={navigate}
             />
-            <SourcingSection lang={lang} />
+            <SourcingSection lang={lang} cms={cmsContent} />
           </>
         )}
 
@@ -599,12 +701,16 @@ export default function App() {
           <AccountPage
             lang={lang}
             initialTab={route.tab}
+            account={account}
             orders={orders}
             products={products}
             reviews={reviews}
             wishlistIds={wishlistIds}
             compareIds={compareIds}
             savedAddresses={savedAddresses}
+            onSignIn={handleSignInOrRegister}
+            onUpdateProfile={handleUpdateProfile}
+            onSignOut={handleSignOut}
             onToggleWishlist={handleToggleWishlist}
             onToggleCompare={handleToggleCompare}
             onAddToCart={(p, w) => handleAddToCart(p, w, 1)}
@@ -631,18 +737,25 @@ export default function App() {
             orders={orders}
             promos={promos}
             wholesaleInquiries={wholesaleInquiries}
+            cms={cmsContent}
             onUpdateOrderStatus={handleUpdateOrderStatus}
             onUpdateProductStock={handleUpdateProductStock}
             onToggleProductStockFlag={handleToggleProductStockFlag}
             onUpdateProductBasePrice={handleUpdateProductBasePrice}
             onAddProduct={handleAddProduct}
+            onUpdateProduct={handleUpdateProduct}
+            onDeleteProduct={handleDeleteProduct}
             onTogglePromo={handleTogglePromo}
+            onAddPromo={handleAddPromo}
             onUpdateWholesaleStatus={handleUpdateWholesaleStatus}
+            onUpdateCms={handleUpdateCms}
+            onResetCms={handleResetCms}
+            onNavigate={navigate}
           />
         )}
       </main>
 
-      <Footer lang={lang} onChangeLang={setLang} onNavigate={navigate} />
+      <Footer lang={lang} cms={cmsContent} onChangeLang={setLang} onNavigate={navigate} />
 
       <CartCheckoutDrawer
         lang={lang}

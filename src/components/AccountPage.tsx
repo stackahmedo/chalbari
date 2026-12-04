@@ -1,11 +1,13 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { LogOut, Plus, RotateCcw, Save, Trash2, UserCheck } from 'lucide-react';
 import {
   AppRoute,
+  CustomerAccount,
   DeliveryZone,
   Lang,
   OrderReceipt,
   PackWeight,
+  PaymentMethod,
   ProductReview,
   RiceProduct,
   SavedAddress,
@@ -14,17 +16,26 @@ import { formatBDT, formatWeight, toLocaleDigits, UI_COPY } from '../data/transl
 import { getOrderStatusLabel } from '../utils/commerce';
 import { ProductCard } from './ProductCard';
 
-type AccountTab = 'orders' | 'wishlist' | 'addresses';
+type AccountTab = 'profile' | 'orders' | 'wishlist' | 'addresses';
 
 interface AccountPageProps {
   lang: Lang;
   initialTab?: AccountTab;
+  account: CustomerAccount;
   orders: OrderReceipt[];
   products: RiceProduct[];
   reviews: ProductReview[];
   wishlistIds: string[];
   compareIds: string[];
   savedAddresses: SavedAddress[];
+  onSignIn: (payload: {
+    fullName: string;
+    phone: string;
+    email: string;
+    defaultZone: DeliveryZone;
+  }) => void;
+  onUpdateProfile: (next: CustomerAccount) => void;
+  onSignOut: () => void;
   onToggleWishlist: (productId: string) => void;
   onToggleCompare: (productId: string) => void;
   onAddToCart: (product: RiceProduct, weightKg: PackWeight) => void;
@@ -38,12 +49,16 @@ interface AccountPageProps {
 export function AccountPage({
   lang,
   initialTab = 'orders',
+  account,
   orders,
   products,
   reviews,
   wishlistIds,
   compareIds,
   savedAddresses,
+  onSignIn,
+  onUpdateProfile,
+  onSignOut,
   onToggleWishlist,
   onToggleCompare,
   onAddToCart,
@@ -61,9 +76,43 @@ export function AccountPage({
   const [zone, setZone] = useState<DeliveryZone>('dhaka');
   const [address, setAddress] = useState('');
 
+  // Sign-in / Register form state
+  const [authName, setAuthName] = useState(account.fullName || '');
+  const [authPhone, setAuthPhone] = useState(account.phone || '');
+  const [authEmail, setAuthEmail] = useState(account.email || '');
+  const [authZone, setAuthZone] = useState<DeliveryZone>(account.defaultZone || 'dhaka');
+
+  // Editable Profile state
+  const [profileDraft, setProfileDraft] = useState<CustomerAccount>(account);
+
+  useEffect(() => {
+    setProfileDraft(account);
+  }, [account]);
+
   useEffect(() => {
     setTab(initialTab);
   }, [initialTab]);
+
+  const totalSpent = orders
+    .filter((o) => o.status !== 'cancelled')
+    .reduce((sum, o) => sum + o.totalBdt, 0);
+
+  const handleAuthSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!authName.trim() || !authPhone.trim()) return;
+    onSignIn({
+      fullName: authName,
+      phone: authPhone,
+      email: authEmail,
+      defaultZone: authZone,
+    });
+  };
+
+  const handleProfileSave = (e: FormEvent) => {
+    e.preventDefault();
+    if (!profileDraft.fullName.trim() || !profileDraft.phone.trim()) return;
+    onUpdateProfile(profileDraft);
+  };
 
   const wishlistProducts = products.filter((p) => wishlistIds.includes(p.id));
 
@@ -90,26 +139,133 @@ export function AccountPage({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#CCE5D4]">
           <div>
             <p className="text-xs font-medium text-[#257D4C]">
-              {lang === 'en' ? 'Customer Hub' : 'গ্রাহক ড্যাশবোর্ড'}
+              {account.isSignedIn
+                ? lang === 'en'
+                  ? `Signed in · ${account.phone}`
+                  : `সাইন ইন · ${account.phone}`
+                : lang === 'en'
+                ? 'Customer Hub'
+                : 'গ্রাহক ড্যাশবোর্ড'}
             </p>
             <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#12261B]">
-              {lang === 'en' ? 'My Account' : 'আমার অ্যাকাউন্ট'}
+              {account.isSignedIn
+                ? account.fullName
+                : lang === 'en'
+                ? 'My Account'
+                : 'আমার অ্যাকাউন্ট'}
             </h1>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'admin' })}
-            className="text-xs font-medium text-[#4A6355] hover:text-[#257D4C] underline underline-offset-4 self-start sm:self-auto cursor-pointer"
-          >
-            {lang === 'en' ? 'Open Store Manager →' : 'স্টোর ম্যানেজার খুলুন →'}
-          </button>
+          <div className="flex items-center gap-3 self-start sm:self-auto">
+            {account.isSignedIn && (
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#CCE5D4] bg-white hover:bg-[#E6F4EA] text-xs font-medium text-[#4A6355] cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>{lang === 'en' ? 'Sign Out' : 'সাইন আউট'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'admin' })}
+              className="text-xs font-medium text-[#4A6355] hover:text-[#257D4C] underline underline-offset-4 cursor-pointer"
+            >
+              {lang === 'en' ? 'Open Store Manager →' : 'স্টোর ম্যানেজার খুলুন →'}
+            </button>
+          </div>
         </div>
 
+        {/* Sign In / Create Account Card when signed out */}
+        {!account.isSignedIn && (
+          <form
+            onSubmit={handleAuthSubmit}
+            className="mt-6 bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-4"
+          >
+            <div className="flex items-center gap-2">
+              <UserCheck className="w-4 h-4 text-[#257D4C]" />
+              <h2 className="text-base font-semibold text-[#12261B]">
+                {lang === 'en'
+                  ? 'Sign In or Create Customer Account'
+                  : 'সাইন ইন করুন বা নতুন অ্যাকাউন্ট খুলুন'}
+              </h2>
+            </div>
+            <p className="text-xs text-[#4A6355]">
+              {lang === 'en'
+                ? 'Save your delivery preferences, track rice refills, and speed up checkout.'
+                : 'আপনার ঠিকানা, পছন্দতালিকা ও দ্রুত চেকআউট সুবিধা সংরক্ষণ করুন।'}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+              <div>
+                <label className="block text-xs text-[#4A6355] mb-1">
+                  {UI_COPY.cart.fullName[lang]}
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={authName}
+                  onChange={(e) => setAuthName(e.target.value)}
+                  placeholder={UI_COPY.cart.fullNamePlaceholder[lang]}
+                  className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-[#4A6355] mb-1">
+                  {UI_COPY.cart.phone[lang]}
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={authPhone}
+                  onChange={(e) => setAuthPhone(e.target.value)}
+                  placeholder="017XXXXXXXX"
+                  className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg tabular-nums"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-[#4A6355] mb-1">
+                  {lang === 'en' ? 'Email (Optional)' : 'ইমেইল (ঐচ্ছিক)'}
+                </label>
+                <input
+                  type="email"
+                  value={authEmail}
+                  onChange={(e) => setAuthEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-[#4A6355] mb-1">
+                  {UI_COPY.cart.zoneLabel[lang]}
+                </label>
+                <select
+                  value={authZone}
+                  onChange={(e) => setAuthZone(e.target.value as DeliveryZone)}
+                  className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                >
+                  <option value="dhaka">{UI_COPY.cart.dhakaZone[lang]}</option>
+                  <option value="nationwide">{UI_COPY.cart.nationwideZone[lang]}</option>
+                </select>
+              </div>
+              <button
+                type="submit"
+                className="py-2.5 px-4 rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-xs font-semibold cursor-pointer"
+              >
+                {lang === 'en' ? 'Continue to Account' : 'এগিয়ে যান'}
+              </button>
+            </div>
+          </form>
+        )}
+
         {/* Clean Segmented Tabs */}
-        <div className="mt-6 inline-flex items-center gap-1 p-1 rounded-lg bg-[#E6F4EA] border border-[#CCE5D4]">
+        <div className="mt-6 inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#E6F4EA] border border-[#CCE5D4]">
           {(
             [
+              {
+                id: 'profile',
+                label: lang === 'en' ? 'Profile' : 'প্রোফাইল',
+              },
               {
                 id: 'orders',
                 label: `${lang === 'en' ? 'Orders' : 'অর্ডার'} (${toLocaleDigits(orders.length, lang)})`,
@@ -138,6 +294,148 @@ export function AccountPage({
             </button>
           ))}
         </div>
+
+        {/* TAB 0: PROFILE & PREFERENCES */}
+        {tab === 'profile' && (
+          <div className="mt-8 space-y-6">
+            <div className="grid grid-cols-2 lg:grid-cols-4 bg-white rounded-xl border border-[#CCE5D4] divide-y lg:divide-y-0 lg:divide-x divide-[#CCE5D4]">
+              <div className="p-5">
+                <p className="text-xs text-[#4A6355]">
+                  {lang === 'en' ? 'Total Orders' : 'মোট অর্ডার'}
+                </p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#12261B] tabular-nums">
+                  {toLocaleDigits(orders.length, lang)}
+                </p>
+              </div>
+              <div className="p-5">
+                <p className="text-xs text-[#4A6355]">
+                  {lang === 'en' ? 'Total Spent' : 'মোট খরচ'}
+                </p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#12261B] tabular-nums">
+                  {formatBDT(totalSpent, lang)}
+                </p>
+              </div>
+              <div className="p-5">
+                <p className="text-xs text-[#4A6355]">
+                  {lang === 'en' ? 'Saved Varieties' : 'পছন্দের চাল'}
+                </p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#12261B] tabular-nums">
+                  {toLocaleDigits(wishlistProducts.length, lang)}
+                </p>
+              </div>
+              <div className="p-5">
+                <p className="text-xs text-[#4A6355]">
+                  {lang === 'en' ? 'Saved Addresses' : 'সংরক্ষিত ঠিকানা'}
+                </p>
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#12261B] tabular-nums">
+                  {toLocaleDigits(savedAddresses.length, lang)}
+                </p>
+              </div>
+            </div>
+
+            <form
+              onSubmit={handleProfileSave}
+              className="bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-5"
+            >
+              <div className="flex items-center justify-between gap-4">
+                <h2 className="text-base font-semibold text-[#12261B]">
+                  {lang === 'en' ? 'Account Details & Checkout Preferences' : 'প্রোফাইল ও পেমেন্ট পছন্দ'}
+                </h2>
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-xs font-semibold cursor-pointer"
+                >
+                  <Save className="w-3.5 h-3.5" />
+                  <span>{lang === 'en' ? 'Save Profile' : 'সংরক্ষণ করুন'}</span>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs text-[#4A6355] mb-1">
+                    {UI_COPY.cart.fullName[lang]}
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={profileDraft.fullName}
+                    onChange={(e) =>
+                      setProfileDraft({ ...profileDraft, fullName: e.target.value })
+                    }
+                    placeholder={UI_COPY.cart.fullNamePlaceholder[lang]}
+                    className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-[#4A6355] mb-1">
+                    {UI_COPY.cart.phone[lang]}
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={profileDraft.phone}
+                    onChange={(e) =>
+                      setProfileDraft({ ...profileDraft, phone: e.target.value })
+                    }
+                    placeholder="017XXXXXXXX"
+                    className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg tabular-nums"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-[#4A6355] mb-1">
+                    {lang === 'en' ? 'Email' : 'ইমেইল'}
+                  </label>
+                  <input
+                    type="email"
+                    value={profileDraft.email}
+                    onChange={(e) =>
+                      setProfileDraft({ ...profileDraft, email: e.target.value })
+                    }
+                    placeholder="you@example.com"
+                    className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-[#4A6355] mb-1">
+                    {UI_COPY.cart.zoneLabel[lang]}
+                  </label>
+                  <select
+                    value={profileDraft.defaultZone}
+                    onChange={(e) =>
+                      setProfileDraft({
+                        ...profileDraft,
+                        defaultZone: e.target.value as DeliveryZone,
+                      })
+                    }
+                    className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                  >
+                    <option value="dhaka">{UI_COPY.cart.dhakaZone[lang]}</option>
+                    <option value="nationwide">{UI_COPY.cart.nationwideZone[lang]}</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs text-[#4A6355] mb-1">
+                    {UI_COPY.cart.paymentMethod[lang]}
+                  </label>
+                  <select
+                    value={profileDraft.preferredPayment}
+                    onChange={(e) =>
+                      setProfileDraft({
+                        ...profileDraft,
+                        preferredPayment: e.target.value as PaymentMethod,
+                      })
+                    }
+                    className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                  >
+                    <option value="cod">{UI_COPY.cart.codLabel[lang]}</option>
+                    <option value="bkash">bKash</option>
+                    <option value="nagad">Nagad</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+          </div>
+        )}
 
         {/* TAB 1: ORDERS */}
         {tab === 'orders' && (

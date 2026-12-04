@@ -1,18 +1,22 @@
 import { FormEvent, useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { ExternalLink, Minus, Plus } from 'lucide-react';
 import {
+  AppRoute,
   Lang,
   OrderReceipt,
   OrderStatus,
   PromoCode,
   RiceCategory,
   RiceProduct,
+  SiteCmsContent,
   WholesaleInquiry,
 } from '../types';
 import { formatBDT, toLocaleDigits } from '../data/translations';
 import { getOrderStatusLabel } from '../utils/commerce';
+import { CmsControlPanel } from './CmsControlPanel';
+import { ProductCmsEditor } from './ProductCmsEditor';
 
-type AdminTab = 'orders' | 'inventory' | 'promos';
+type AdminTab = 'cms' | 'catalog' | 'orders' | 'inventory' | 'promos';
 
 interface AdminDashboardPageProps {
   lang: Lang;
@@ -20,13 +24,20 @@ interface AdminDashboardPageProps {
   orders: OrderReceipt[];
   promos: PromoCode[];
   wholesaleInquiries: WholesaleInquiry[];
+  cms: SiteCmsContent;
   onUpdateOrderStatus: (orderId: string, status: OrderStatus) => void;
   onUpdateProductStock: (productId: string, delta: number) => void;
   onToggleProductStockFlag: (productId: string) => void;
   onUpdateProductBasePrice: (productId: string, newFiveKgPrice: number) => void;
   onAddProduct: (product: RiceProduct) => void;
+  onUpdateProduct: (product: RiceProduct) => void;
+  onDeleteProduct: (productId: string) => void;
   onTogglePromo: (code: string) => void;
+  onAddPromo: (promo: PromoCode) => void;
   onUpdateWholesaleStatus: (id: string, status: WholesaleInquiry['status']) => void;
+  onUpdateCms: (nextCms: SiteCmsContent) => void;
+  onResetCms: () => void;
+  onNavigate: (route: AppRoute) => void;
 }
 
 const ORDER_STATUSES: OrderStatus[] = ['pending', 'packed', 'shipped', 'delivered', 'cancelled'];
@@ -37,16 +48,29 @@ export function AdminDashboardPage({
   orders,
   promos,
   wholesaleInquiries,
+  cms,
   onUpdateOrderStatus,
   onUpdateProductStock,
   onToggleProductStockFlag,
   onUpdateProductBasePrice,
   onAddProduct,
+  onUpdateProduct,
+  onDeleteProduct,
   onTogglePromo,
+  onAddPromo,
   onUpdateWholesaleStatus,
+  onUpdateCms,
+  onResetCms,
+  onNavigate,
 }: AdminDashboardPageProps) {
-  const [tab, setTab] = useState<AdminTab>('orders');
+  const [tab, setTab] = useState<AdminTab>('cms');
   const [showAddProduct, setShowAddProduct] = useState(false);
+
+  // New Promo form state
+  const [promoCodeInput, setPromoCodeInput] = useState('');
+  const [promoType, setPromoType] = useState<PromoCode['type']>('percent');
+  const [promoValue, setPromoValue] = useState(10);
+  const [promoMinSubtotal, setPromoMinSubtotal] = useState(1000);
 
   // Add Product form state
   const [newNameEn, setNewNameEn] = useState('');
@@ -139,16 +163,56 @@ export function AdminDashboardPage({
     setShowAddProduct(false);
   };
 
+  const handleCreatePromo = (e: FormEvent) => {
+    e.preventDefault();
+    const cleanCode = promoCodeInput.trim().toUpperCase().replace(/\s+/g, '');
+    if (!cleanCode) return;
+    const val = Math.max(1, Number(promoValue) || 10);
+    const minSub = Math.max(0, Number(promoMinSubtotal) || 0);
+    onAddPromo({
+      code: cleanCode,
+      type: promoType,
+      value: promoType === 'free-shipping' ? 0 : val,
+      minSubtotalBdt: minSub,
+      active: true,
+      description: {
+        en:
+          promoType === 'percent'
+            ? `${val}% off orders ৳${minSub}+`
+            : promoType === 'fixed'
+            ? `৳${val} off orders ৳${minSub}+`
+            : `Free delivery on orders ৳${minSub}+`,
+        bn:
+          promoType === 'percent'
+            ? `৳${minSub}+ অর্ডারে ${val}% ছাড়`
+            : promoType === 'fixed'
+            ? `৳${minSub}+ অর্ডারে ৳${val} ছাড়`
+            : `৳${minSub}+ অর্ডারে ফ্রি ডেলিভারি`,
+      },
+    });
+    setPromoCodeInput('');
+  };
+
   return (
     <div className="py-10 sm:py-14">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        <div>
-          <p className="text-xs font-medium text-[#257D4C]">
-            {lang === 'en' ? 'Chal Bari BD Back Office' : 'চাল বাড়ি বিডি পরিচালনা'}
-          </p>
-          <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#12261B]">
-            {lang === 'en' ? 'Store Manager' : 'স্টোর ম্যানেজার'}
-          </h1>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs font-medium text-[#257D4C]">
+              {lang === 'en' ? 'Chalbari Back Office & CMS' : 'চালবাড়ি পরিচালনা ও সিএমএস'}
+            </p>
+            <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#12261B]">
+              {lang === 'en' ? 'CMS Control & Store Manager' : 'সিএমএস কন্ট্রোল ও স্টোর ম্যানেজার'}
+            </h1>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'home' })}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#CCE5D4] bg-white hover:bg-[#E6F4EA] text-xs font-semibold text-[#12261B] cursor-pointer"
+          >
+            <span>{lang === 'en' ? 'Preview Storefront' : 'স্টোর দেখুন'}</span>
+            <ExternalLink className="w-3.5 h-3.5" />
+          </button>
         </div>
 
         {/* 4-Column KPI Summary Strip */}
@@ -186,9 +250,11 @@ export function AdminDashboardPage({
         </div>
 
         {/* Tabs */}
-        <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#E6F4EA] border border-[#CCE5D4]">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#E6F4EA] border border-[#CCE5D4] w-fit">
           {(
             [
+              { id: 'cms', label: lang === 'en' ? 'Site Content CMS' : 'সাইট কনটেন্ট (CMS)' },
+              { id: 'catalog', label: lang === 'en' ? 'Product CMS' : 'পণ্য কনটেন্ট' },
               { id: 'orders', label: lang === 'en' ? 'Orders & Fulfillment' : 'অর্ডার ব্যবস্থাপনা' },
               { id: 'inventory', label: lang === 'en' ? 'Inventory & Pricing' : 'স্টক ও মূল্য' },
               { id: 'promos', label: lang === 'en' ? 'Promos & Wholesale' : 'প্রোমো ও পাইকারি' },
@@ -208,6 +274,26 @@ export function AdminDashboardPage({
             </button>
           ))}
         </div>
+
+        {/* TAB: SITE CONTENT CMS */}
+        {tab === 'cms' && (
+          <CmsControlPanel
+            lang={lang}
+            cms={cms}
+            onSaveCms={onUpdateCms}
+            onResetCms={onResetCms}
+          />
+        )}
+
+        {/* TAB: PRODUCT CMS */}
+        {tab === 'catalog' && (
+          <ProductCmsEditor
+            lang={lang}
+            products={products}
+            onSaveProduct={onUpdateProduct}
+            onDeleteProduct={onDeleteProduct}
+          />
+        )}
 
         {/* TAB 1: ORDERS */}
         {tab === 'orders' && (
@@ -368,15 +454,9 @@ export function AdminDashboardPage({
                   <tr className="border-b border-[#CCE5D4] text-xs text-[#4A6355]">
                     <th className="py-3.5 px-5 font-medium">Variety</th>
                     <th className="py-3.5 px-5 font-medium">Origin</th>
-                    <th className="py-3.5 px-5 font-medium">
-                      {lang === 'en' ? 'Base Pack Price (৳)' : 'বেস প্যাক মূল্য (৳)'}
-                    </th>
-                    <th className="py-3.5 px-5 font-medium">
-                      {lang === 'en' ? 'Sacks in Stock' : 'মজুদ বস্তা'}
-                    </th>
-                    <th className="py-3.5 px-5 font-medium">
-                      {lang === 'en' ? 'Availability' : 'স্ট্যাটাস'}
-                    </th>
+                    <th className="py-3.5 px-5 font-medium">5kg Base Price (৳)</th>
+                    <th className="py-3.5 px-5 font-medium">Sacks in Stock</th>
+                    <th className="py-3.5 px-5 font-medium">Availability</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#CCE5D4]">
@@ -385,23 +465,17 @@ export function AdminDashboardPage({
                       <td className="py-3.5 px-5 font-medium text-[#12261B]">{prod.name[lang]}</td>
                       <td className="py-3.5 px-5 text-xs text-[#4A6355]">{prod.origin[lang]}</td>
                       <td className="py-3.5 px-5">
-                        <div className="inline-flex items-center gap-1.5">
-                          <input
-                            type="number"
-                            min={50}
-                            step={5}
-                            aria-label={`${prod.packs[0].weightKg}kg price for ${prod.name.en}`}
-                            value={prod.packs[0].priceBdt}
-                            onChange={(e) =>
-                              onUpdateProductBasePrice(prod.id, Number(e.target.value))
-                            }
-                            className="w-24 px-2.5 py-1.5 text-xs tabular-nums bg-[#F3FAF5] border border-[#CCE5D4] rounded-md"
-                          />
-                          <span className="text-[11px] text-[#4A6355] tabular-nums">
-                            /{toLocaleDigits(prod.packs[0].weightKg, lang)}
-                            {lang === 'en' ? 'kg' : 'কেজি'}
-                          </span>
-                        </div>
+                        <input
+                          type="number"
+                          min={200}
+                          step={5}
+                          aria-label={`5kg price for ${prod.name.en}`}
+                          value={prod.packs[0].priceBdt}
+                          onChange={(e) =>
+                            onUpdateProductBasePrice(prod.id, Number(e.target.value))
+                          }
+                          className="w-24 px-2.5 py-1.5 text-xs tabular-nums bg-[#F3FAF5] border border-[#CCE5D4] rounded-md"
+                        />
                       </td>
                       <td className="py-3.5 px-5">
                         <div className="inline-flex items-center border border-[#CCE5D4] rounded-md bg-[#F3FAF5]">
@@ -454,6 +528,61 @@ export function AdminDashboardPage({
               <h2 className="text-base font-semibold text-[#12261B]">
                 {lang === 'en' ? 'Active Promo Codes' : 'সক্রিয় প্রোমো কোড'}
               </h2>
+              <form
+                onSubmit={handleCreatePromo}
+                className="grid grid-cols-2 sm:grid-cols-5 gap-2 p-3 rounded-lg bg-[#F3FAF5] border border-[#CCE5D4] items-end"
+              >
+                <div className="col-span-2 sm:col-span-1">
+                  <label className="block text-[11px] text-[#4A6355] mb-1">Code</label>
+                  <input
+                    type="text"
+                    required
+                    value={promoCodeInput}
+                    onChange={(e) => setPromoCodeInput(e.target.value)}
+                    placeholder="EID15"
+                    className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#CCE5D4] rounded-md uppercase"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] text-[#4A6355] mb-1">Type</label>
+                  <select
+                    value={promoType}
+                    onChange={(e) => setPromoType(e.target.value as PromoCode['type'])}
+                    className="w-full px-2 py-1.5 text-xs bg-white border border-[#CCE5D4] rounded-md"
+                  >
+                    <option value="percent">% Off</option>
+                    <option value="fixed">৳ Off</option>
+                    <option value="free-shipping">Free Ship</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-[11px] text-[#4A6355] mb-1">Value</label>
+                  <input
+                    type="number"
+                    min={1}
+                    disabled={promoType === 'free-shipping'}
+                    value={promoValue}
+                    onChange={(e) => setPromoValue(Number(e.target.value))}
+                    className="w-full px-2 py-1.5 text-xs tabular-nums bg-white border border-[#CCE5D4] rounded-md disabled:opacity-50"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] text-[#4A6355] mb-1">Min ৳</label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={promoMinSubtotal}
+                    onChange={(e) => setPromoMinSubtotal(Number(e.target.value))}
+                    className="w-full px-2 py-1.5 text-xs tabular-nums bg-white border border-[#CCE5D4] rounded-md"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="col-span-2 sm:col-span-1 py-1.5 px-3 rounded-md bg-[#257D4C] hover:bg-[#1D663D] text-white text-xs font-semibold cursor-pointer"
+                >
+                  {lang === 'en' ? 'Add' : 'যোগ'}
+                </button>
+              </form>
               <div className="divide-y divide-[#CCE5D4]">
                 {promos.map((promo) => (
                   <div key={promo.code} className="py-3.5 flex items-center justify-between gap-4">

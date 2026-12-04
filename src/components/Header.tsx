@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Menu, ShoppingBag, X } from 'lucide-react';
-import { AppRoute, Lang } from '../types';
+import { Menu, ShoppingBag, User, X } from 'lucide-react';
+import { AppRoute, CustomerAccount, Lang, SiteCmsContent } from '../types';
 import { toLocaleDigits, UI_COPY } from '../data/translations';
 
 interface HeaderProps {
@@ -8,6 +8,8 @@ interface HeaderProps {
   route: AppRoute;
   cartCount: number;
   wishlistCount: number;
+  cms: SiteCmsContent;
+  account: CustomerAccount;
   onNavigate: (route: AppRoute) => void;
   onOpenCart: () => void;
 }
@@ -17,6 +19,8 @@ export function Header({
   route,
   cartCount,
   wishlistCount,
+  cms,
+  account,
   onNavigate,
   onOpenCart,
 }: HeaderProps) {
@@ -27,12 +31,17 @@ export function Header({
       ? `${UI_COPY.nav.bag[lang]} (${toLocaleDigits(cartCount, lang)})`
       : UI_COPY.nav.bag[lang];
 
-  const accountLabel =
-    wishlistCount > 0
-      ? `${lang === 'en' ? 'Account' : 'অ্যাকাউন্ট'} (${toLocaleDigits(wishlistCount, lang)})`
-      : lang === 'en'
-      ? 'Account'
-      : 'অ্যাকাউন্ট';
+  const firstName = account.isSignedIn && account.fullName.trim()
+    ? account.fullName.trim().split(/\s+/)[0]
+    : null;
+
+  const accountLabel = firstName
+    ? firstName
+    : wishlistCount > 0
+    ? `${lang === 'en' ? 'Account' : 'অ্যাকাউন্ট'} (${toLocaleDigits(wishlistCount, lang)})`
+    : lang === 'en'
+    ? 'Account'
+    : 'অ্যাকাউন্ট';
 
   const navItems: { label: string; target: AppRoute; isActive: boolean }[] = [
     {
@@ -52,7 +61,7 @@ export function Header({
     },
     {
       label: accountLabel,
-      target: { page: 'account', tab: 'orders' },
+      target: { page: 'account', tab: account.isSignedIn ? 'profile' : 'orders' },
       isActive: route.page === 'account',
     },
   ];
@@ -63,16 +72,22 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F3FAF5]/95 backdrop-blur-sm border-b border-[#CCE5D4]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
-        <button
-          type="button"
-          onClick={() => handleNav({ page: 'home' })}
-          className="font-serif text-[22px] font-semibold tracking-tight text-[#12261B] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#257D4C] rounded-sm"
-        >
-          {UI_COPY.brand[lang]}
-        </button>
+    <>
+      {cms.announcement.enabled && cms.announcement.text[lang].trim() && (
+        <div className="bg-[#12261B] text-[#E6F4EA] text-xs py-2 px-4 text-center">
+          <p className="max-w-[1280px] mx-auto truncate">{cms.announcement.text[lang]}</p>
+        </div>
+      )}
+      <header className="sticky top-0 z-40 bg-[#F3FAF5]/95 backdrop-blur-sm border-b border-[#CCE5D4]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+          {/* Zone 1: Single-line Brand Wordmark */}
+          <button
+            type="button"
+            onClick={() => handleNav({ page: 'home' })}
+            className="font-serif text-[22px] font-semibold tracking-tight text-[#12261B] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#257D4C] rounded-sm"
+          >
+            {cms.brand[lang]}
+          </button>
 
         {/* Zone 2: 4 Clean Single-Line Nav Links */}
         <nav
@@ -93,8 +108,30 @@ export function Header({
           ))}
         </nav>
 
-        {/* Zone 3: Single Primary Action */}
+        {/* Zone 3: Account Quick Pill + Primary Bag Action */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() =>
+              handleNav({ page: 'account', tab: account.isSignedIn ? 'profile' : 'orders' })
+            }
+            aria-label={lang === 'en' ? 'Customer Account' : 'গ্রাহক অ্যাকাউন্ট'}
+            className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-lg border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              account.isSignedIn
+                ? 'border-[#257D4C]/40 bg-[#DFF2E5] text-[#12261B]'
+                : 'border-[#CCE5D4] bg-white text-[#4A6355] hover:text-[#12261B] hover:bg-[#E6F4EA]'
+            }`}
+          >
+            <User className="w-3.5 h-3.5 text-[#257D4C]" aria-hidden="true" />
+            <span>
+              {account.isSignedIn
+                ? firstName
+                : lang === 'en'
+                ? 'Sign In'
+                : 'সাইন ইন'}
+            </span>
+          </button>
+
           <button
             type="button"
             onClick={onOpenCart}
@@ -136,5 +173,6 @@ export function Header({
         </div>
       )}
     </header>
+    </>
   );
 }

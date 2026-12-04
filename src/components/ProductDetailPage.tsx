@@ -208,13 +208,12 @@ export function ProductDetailPage({
                 </span>
                 <div className="grid grid-cols-3 gap-2.5">
                   {product.packs.map((pk) => {
-                    const w = pk.weightKg;
-                    const selected = activePack.weightKg === w;
+                    const selected = activePack.weightKg === pk.weightKg;
                     return (
                       <button
-                        key={w}
+                        key={pk.weightKg}
                         type="button"
-                        onClick={() => setWeight(w)}
+                        onClick={() => setWeight(pk.weightKg)}
                         aria-pressed={selected}
                         className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                           selected
@@ -223,7 +222,7 @@ export function ProductDetailPage({
                         }`}
                       >
                         <p className="text-sm font-semibold text-[#12261B] tabular-nums">
-                          {formatWeight(w, lang)}
+                          {formatWeight(pk.weightKg, lang)}
                         </p>
                         <p className="mt-0.5 text-xs text-[#4A6355] tabular-nums">
                           {formatBDT(pk.priceBdt, lang)}
