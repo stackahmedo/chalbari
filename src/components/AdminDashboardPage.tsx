@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { ExternalLink, Minus, Plus } from 'lucide-react';
+import { ExternalLink, Eye, EyeOff, Lock, LogOut, Minus, Plus } from 'lucide-react';
 import {
   AppRoute,
   Lang,
@@ -41,6 +41,17 @@ interface AdminDashboardPageProps {
 }
 
 const ORDER_STATUSES: OrderStatus[] = ['pending', 'packed', 'shipped', 'delivered', 'cancelled'];
+const CMS_AUTH_STORAGE_KEY = 'chalbari_cms_auth_v1';
+const CMS_USERNAME = 'tohriyo';
+const CMS_PASSWORD = '1122';
+
+function readCmsAuth(): boolean {
+  try {
+    return window.sessionStorage.getItem(CMS_AUTH_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 export function AdminDashboardPage({
   lang,
@@ -63,6 +74,12 @@ export function AdminDashboardPage({
   onResetCms,
   onNavigate,
 }: AdminDashboardPageProps) {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => readCmsAuth());
+  const [loginUser, setLoginUser] = useState('');
+  const [loginPass, setLoginPass] = useState('');
+  const [showPass, setShowPass] = useState(false);
+  const [loginError, setLoginError] = useState<string | null>(null);
+
   const [tab, setTab] = useState<AdminTab>('cms');
   const [showAddProduct, setShowAddProduct] = useState(false);
 
@@ -193,6 +210,147 @@ export function AdminDashboardPage({
     setPromoCodeInput('');
   };
 
+  const handleCmsLogin = (e: FormEvent) => {
+    e.preventDefault();
+    setLoginError(null);
+    if (loginUser.trim() === CMS_USERNAME && loginPass === CMS_PASSWORD) {
+      try {
+        window.sessionStorage.setItem(CMS_AUTH_STORAGE_KEY, '1');
+      } catch {
+        // ignore storage errors
+      }
+      setIsAuthenticated(true);
+      setLoginPass('');
+      return;
+    }
+    setLoginError(
+      lang === 'en'
+        ? 'Invalid username or password.'
+        : 'ইউজারনেম বা পাসওয়ার্ড সঠিক নয়।'
+    );
+  };
+
+  const handleCmsLogout = () => {
+    try {
+      window.sessionStorage.removeItem(CMS_AUTH_STORAGE_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    setIsAuthenticated(false);
+    setLoginUser('');
+    setLoginPass('');
+  };
+
+  if (!isAuthenticated) {
+    return (
+      <div className="py-14 sm:py-20">
+        <div className="max-w-md mx-auto px-4">
+          <form
+            onSubmit={handleCmsLogin}
+            className="bg-white rounded-2xl border border-[#CCE5D4] p-6 sm:p-8 space-y-5 shadow-xs"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#DFF2E5] text-[#257D4C] flex items-center justify-center shrink-0">
+                <Lock className="w-5 h-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-xs font-medium text-[#257D4C]">
+                  {lang === 'en' ? 'Chalbari Back Office' : 'চালবাড়ি অ্যাডমিন'}
+                </p>
+                <h1 className="font-serif text-2xl font-semibold text-[#12261B]">
+                  {lang === 'en' ? 'CMS Panel Login' : 'সিএমএস প্যানেল লগইন'}
+                </h1>
+              </div>
+            </div>
+
+            <div className="space-y-3.5">
+              <div>
+                <label
+                  htmlFor="cms-username"
+                  className="block text-xs font-medium text-[#4A6355] mb-1"
+                >
+                  {lang === 'en' ? 'Username' : 'ইউজারনেম'}
+                </label>
+                <input
+                  id="cms-username"
+                  type="text"
+                  required
+                  autoComplete="username"
+                  value={loginUser}
+                  onChange={(e) => setLoginUser(e.target.value)}
+                  placeholder="tohriyo"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg text-[#12261B] focus:outline-none focus:border-[#257D4C]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="cms-password"
+                  className="block text-xs font-medium text-[#4A6355] mb-1"
+                >
+                  {lang === 'en' ? 'Password' : 'পাসওয়ার্ড'}
+                </label>
+                <div className="relative">
+                  <input
+                    id="cms-password"
+                    type={showPass ? 'text' : 'password'}
+                    required
+                    autoComplete="current-password"
+                    value={loginPass}
+                    onChange={(e) => setLoginPass(e.target.value)}
+                    placeholder="••••"
+                    className="w-full pl-3.5 pr-10 py-2.5 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg text-[#12261B] focus:outline-none focus:border-[#257D4C]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPass((v) => !v)}
+                    aria-label={
+                      showPass
+                        ? lang === 'en'
+                          ? 'Hide password'
+                          : 'পাসওয়ার্ড লুকান'
+                        : lang === 'en'
+                        ? 'Show password'
+                        : 'পাসওয়ার্ড দেখুন'
+                    }
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#4A6355] hover:text-[#12261B] cursor-pointer"
+                  >
+                    {showPass ? (
+                      <EyeOff className="w-4 h-4" aria-hidden="true" />
+                    ) : (
+                      <Eye className="w-4 h-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {loginError && (
+              <p className="text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+                {loginError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="w-full py-2.5 px-4 rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-sm font-semibold transition-colors cursor-pointer"
+            >
+              {lang === 'en' ? 'Sign In to CMS' : 'সিএমএস-এ প্রবেশ করুন'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'home' })}
+              className="w-full py-2 text-xs font-medium text-[#4A6355] hover:text-[#12261B] cursor-pointer"
+            >
+              {lang === 'en' ? '← Back to Storefront' : '← স্টোরে ফিরে যান'}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="py-10 sm:py-14">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -205,14 +363,24 @@ export function AdminDashboardPage({
               {lang === 'en' ? 'CMS Control & Store Manager' : 'সিএমএস কন্ট্রোল ও স্টোর ম্যানেজার'}
             </h1>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate({ page: 'home' })}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#CCE5D4] bg-white hover:bg-[#E6F4EA] text-xs font-semibold text-[#12261B] cursor-pointer"
-          >
-            <span>{lang === 'en' ? 'Preview Storefront' : 'স্টোর দেখুন'}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'home' })}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#CCE5D4] bg-white hover:bg-[#E6F4EA] text-xs font-semibold text-[#12261B] cursor-pointer"
+            >
+              <span>{lang === 'en' ? 'Preview Storefront' : 'স্টোর দেখুন'}</span>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={handleCmsLogout}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#CCE5D4] bg-white hover:bg-red-50 hover:border-red-200 hover:text-red-700 text-xs font-medium text-[#4A6355] cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{lang === 'en' ? 'Logout' : 'লগ আউট'}</span>
+            </button>
+          </div>
         </div>
 
         {/* 4-Column KPI Summary Strip */}

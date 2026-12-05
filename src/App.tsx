@@ -53,7 +53,7 @@ const STORAGE_KEYS = {
   addresses: 'chalbari_addresses_v2',
   promos: 'chalbari_promos_v2',
   wholesale: 'chalbari_wholesale_v2',
-  cms: 'chalbari_cms_v1',
+  cms: 'chalbari_cms_v2',
   account: 'chalbari_account_v1',
 };
 
