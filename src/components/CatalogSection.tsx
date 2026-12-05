@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ChevronDown, Scale, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, LayoutGrid, List, Plus, Scale, Search, X } from 'lucide-react';
 import {
   AppRoute,
   Lang,
@@ -9,7 +9,7 @@ import {
   RiceProduct,
   SortOption,
 } from '../types';
-import { formatBDT, toLocaleDigits, UI_COPY } from '../data/translations';
+import { formatBDT, formatWeight, toLocaleDigits, UI_COPY } from '../data/translations';
 import { getReviewSummary } from '../utils/commerce';
 import { ProductCard } from './ProductCard';
 
@@ -19,7 +19,6 @@ interface CatalogSectionProps {
   products: RiceProduct[];
   reviews: ProductReview[];
   initialCategory?: RiceCategory;
-  initialSearch?: string;
   wishlistIds: string[];
   compareIds: string[];
   onToggleWishlist: (productId: string) => void;
@@ -29,15 +28,7 @@ interface CatalogSectionProps {
   onNavigate: (route: AppRoute) => void;
 }
 
-const POPULAR_CATEGORIES: RiceCategory[] = [
-  'all',
-  'miniket',
-  'fiber',
-  'nazirshail',
-  'chinigura',
-];
-
-const ALL_CATEGORIES: RiceCategory[] = [
+const CATEGORIES: RiceCategory[] = [
   'all',
   'miniket',
   'nazirshail',
@@ -57,7 +48,6 @@ export function CatalogSection({
   products,
   reviews,
   initialCategory = 'all',
-  initialSearch = '',
   wishlistIds,
   compareIds,
   onToggleWishlist,
@@ -66,13 +56,12 @@ export function CatalogSection({
   onAddToCart,
   onNavigate,
 }: CatalogSectionProps) {
-  const [search, setSearch] = useState(initialSearch);
+  const [search, setSearch] = useState('');
   const [category, setCategory] = useState<RiceCategory>(initialCategory);
-  const [allCatsOpen, setAllCatsOpen] = useState(false);
-  const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [originFilter, setOriginFilter] = useState<string>('all');
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
+  const [viewMode, setViewMode] = useState<'cards' | 'pricelist'>('cards');
   const [compareModalOpen, setCompareModalOpen] = useState(false);
 
   const origins = useMemo(() => {
@@ -103,8 +92,8 @@ export function CatalogSection({
         product.name.bn,
         product.origin.en,
         product.origin.bn,
-        product.grainType.en,
-        product.grainType.bn,
+        product.dietNote.en,
+        product.dietNote.bn,
         product.tagline.en,
         product.tagline.bn,
       ]
@@ -138,54 +127,35 @@ export function CatalogSection({
     [compareIds, products]
   );
 
-  const activeFilterCount =
-    (originFilter !== 'all' ? 1 : 0) + (inStockOnly ? 1 : 0);
-
-  const hasAnyActiveFilter =
-    category !== 'all' || originFilter !== 'all' || inStockOnly || search.trim() !== '';
-
-  const visibleProducts =
-    mode === 'home' && !hasAnyActiveFilter && sortBy === 'featured'
-      ? filteredProducts.slice(0, 18)
-      : filteredProducts;
-
   const resetFilters = () => {
     setSearch('');
     setCategory('all');
     setOriginFilter('all');
     setInStockOnly(false);
     setSortBy('featured');
-    setAllCatsOpen(false);
   };
 
-  const getCategoryCount = (cat: RiceCategory) =>
-    cat === 'all'
-      ? products.length
-      : products.filter((p) => p.category === cat || p.secondaryCategories?.includes(cat)).length;
-
-  const isNonPopularActive = category !== 'all' && !POPULAR_CATEGORIES.includes(category);
-
   return (
-    <section id="catalog" className={mode === 'shop' ? 'py-8 sm:py-12' : 'py-10 sm:py-14'}>
+    <section id="catalog" className={mode === 'shop' ? 'py-10 sm:py-12' : 'py-10 sm:py-14'}>
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading Row */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             {mode === 'shop' && (
-              <p className="text-xs font-medium text-[#137333] mb-1">
-                {lang === 'en' ? 'Chalbari Rice Store' : 'চালবাড়ি চালের স্টোর'}
+              <p className="text-xs font-medium text-[#257D4C] mb-1">
+                {lang === 'en' ? 'Chal Bari BD Full Storefront' : 'চাল বাড়ি বিডি সম্পূর্ণ স্টোর'}
               </p>
             )}
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#202124]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#12261B]">
               {UI_COPY.catalog.heading[lang]}
             </h2>
-            <p className="mt-1.5 text-sm text-[#5F6368] max-w-xl">
+            <p className="mt-1.5 text-sm text-[#4A6355] max-w-xl">
               {UI_COPY.catalog.subheading[lang]}
             </p>
           </div>
 
           <div className="flex items-center gap-4">
-            <p className="text-xs text-[#5F6368] tabular-nums">
+            <p className="text-xs text-[#4A6355] tabular-nums">
               {toLocaleDigits(filteredProducts.length, lang)} / {toLocaleDigits(products.length, lang)}{' '}
               {lang === 'en' ? 'varieties' : 'জাত'}
             </p>
@@ -193,108 +163,62 @@ export function CatalogSection({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'shop' })}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#137333] hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#257D4C] hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
               >
-                <span>{lang === 'en' ? 'Full Shop & Filters' : 'সব চাল ও ফিল্টার'}</span>
+                <span>{lang === 'en' ? 'Full Shop & Filters' : 'সব ফিল্টার দেখুন'}</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             )}
           </div>
         </div>
 
-        {/* Simplified Browsing Controls */}
-        <div className="flex flex-col gap-3 pb-5 border-b border-[#DADCE0]">
-          {/* Popular Categories + "সব বিভাগ" Control */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <div
-              role="tablist"
-              aria-label={lang === 'en' ? 'Popular rice categories' : 'জনপ্রিয় চালের বিভাগ'}
-              className="flex flex-wrap items-center gap-1.5"
-            >
-              {POPULAR_CATEGORIES.map((cat) => {
-                const active = category === cat;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => {
-                      setCategory(cat);
-                      setAllCatsOpen(false);
-                    }}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-medium rounded-full border transition-colors whitespace-nowrap cursor-pointer tabular-nums ${
-                      active
-                        ? 'bg-[#E6F4EA] text-[#137333] border-[#137333] font-semibold'
-                        : 'bg-white text-[#5F6368] border-[#DADCE0] hover:text-[#202124] hover:bg-[#F8F9FA]'
+        {/* Search, All 11 Category Tabs, Origin Filter & Sort Toolbar */}
+        <div className="flex flex-col gap-3.5 pb-6 border-b border-[#CCE5D4]">
+          {/* All 11 Rice Category Tabs — Crisp Horizontal Strip */}
+          <div
+            role="tablist"
+            aria-label="Rice categories"
+            className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1"
+          >
+            {CATEGORIES.map((cat) => {
+              const active = category === cat;
+              const count =
+                cat === 'all'
+                  ? products.length
+                  : products.filter(
+                      (p) => p.category === cat || p.secondaryCategories?.includes(cat)
+                    ).length;
+
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setCategory(cat)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                    active
+                      ? 'bg-[#257D4C] text-white border-[#257D4C]'
+                      : 'bg-white text-[#4A6355] border-[#CCE5D4] hover:text-[#12261B] hover:border-[#257D4C]/40'
+                  }`}
+                >
+                  <span>{UI_COPY.catalog.categories[cat][lang]}</span>
+                  <span
+                    className={`text-[11px] ${
+                      active ? 'text-white/80' : 'text-[#4A6355]/70'
                     }`}
                   >
-                    <span>{UI_COPY.catalog.categories[cat][lang]}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              aria-expanded={allCatsOpen}
-              aria-label={lang === 'en' ? 'All rice categories' : 'সব বিভাগ'}
-              onClick={() => setAllCatsOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-medium rounded-full border transition-colors whitespace-nowrap cursor-pointer ${
-                isNonPopularActive || allCatsOpen
-                  ? 'bg-[#E6F4EA] text-[#137333] border-[#137333] font-semibold'
-                  : 'bg-[#F8F9FA] text-[#202124] border-[#DADCE0] hover:bg-[#F8F9FA]'
-              }`}
-            >
-              <span>
-                {isNonPopularActive
-                  ? UI_COPY.catalog.categories[category][lang]
-                  : lang === 'en'
-                  ? 'All Categories'
-                  : 'সব বিভাগ'}
-              </span>
-              <ChevronDown
-                className={`w-3.5 h-3.5 transition-transform ${allCatsOpen ? 'rotate-180' : ''}`}
-                aria-hidden="true"
-              />
-            </button>
+                    {toLocaleDigits(count, lang)}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Expandable All Categories Panel */}
-          {allCatsOpen && (
-            <div className="p-3 rounded-xl bg-white border border-[#DADCE0] flex flex-wrap gap-1.5">
-              {ALL_CATEGORIES.map((cat) => {
-                const active = category === cat;
-                const count = getCategoryCount(cat);
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => {
-                      setCategory(cat);
-                      setAllCatsOpen(false);
-                    }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer tabular-nums ${
-                      active
-                        ? 'bg-[#137333] text-white border-[#137333]'
-                        : 'bg-[#F8F9FA] text-[#5F6368] border-[#DADCE0] hover:text-[#202124]'
-                    }`}
-                  >
-                    <span>{UI_COPY.catalog.categories[cat][lang]}</span>
-                    <span className={active ? 'text-white/80' : 'text-[#5F6368]/75'}>
-                      ({toLocaleDigits(count, lang)})
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
-
-          {/* Compact Toolbar: Search + ফিল্টার + সাজান */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 min-w-[200px]">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+            <div className="relative flex-1 sm:max-w-sm">
               <Search
-                className="w-4 h-4 text-[#5F6368] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#4A6355] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -302,60 +226,64 @@ export function CatalogSection({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={UI_COPY.catalog.searchPlaceholder[lang]}
-                aria-label={
-                  lang === 'en' ? 'Search rice varieties' : 'চালের জাত খুঁজুন'
-                }
-                className="w-full pl-9 pr-8 py-2 min-h-[40px] text-sm bg-white border border-[#DADCE0] rounded-lg text-[#202124] placeholder:text-[#5F6368]/70 focus:outline-none focus:border-[#137333] focus:ring-1 focus:ring-[#137333]"
+                aria-label={UI_COPY.catalog.searchPlaceholder[lang]}
+                className="w-full pl-9 pr-8 py-2 min-h-[40px] text-sm bg-white border border-[#CCE5D4] rounded-lg text-[#12261B] placeholder:text-[#4A6355]/70 focus:outline-none focus:border-[#257D4C] focus:ring-1 focus:ring-[#257D4C]"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  aria-label={lang === 'en' ? 'Clear search' : 'খোঁজা মুছুন'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#5F6368] hover:text-[#202124] cursor-pointer"
+                  aria-label="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#4A6355] hover:text-[#12261B] cursor-pointer"
                 >
-                  <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            <button
-              type="button"
-              aria-expanded={filterPanelOpen}
-              aria-label={lang === 'en' ? 'Toggle filters' : 'ফিল্টার খুলুন বা বন্ধ করুন'}
-              onClick={() => setFilterPanelOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs sm:text-sm font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
-                filterPanelOpen || activeFilterCount > 0
-                  ? 'bg-[#E6F4EA] text-[#202124] border-[#137333]'
-                  : 'bg-white text-[#202124] border-[#DADCE0] hover:border-[#137333]/50'
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#137333]" aria-hidden="true" />
-              <span>{lang === 'en' ? 'Filter' : 'ফিল্টার'}</span>
-              {activeFilterCount > 0 && (
-                <span className="px-1.5 py-0.5 text-[11px] rounded-full bg-[#137333] text-white tabular-nums">
-                  {toLocaleDigits(activeFilterCount, lang)}
-                </span>
-              )}
-            </button>
+            <div className="flex items-center gap-2">
+              {/* Cards vs Official Price List View Toggle */}
+              <div
+                role="group"
+                aria-label={lang === 'en' ? 'Display mode' : 'দেখার ধরন'}
+                className="inline-flex items-center p-0.5 rounded-lg bg-[#E6F4EA] border border-[#CCE5D4] shrink-0"
+              >
+                <button
+                  type="button"
+                  onClick={() => setViewMode('cards')}
+                  aria-pressed={viewMode === 'cards'}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                    viewMode === 'cards'
+                      ? 'bg-white text-[#12261B] shadow-xs'
+                      : 'text-[#4A6355] hover:text-[#12261B]'
+                  }`}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{lang === 'en' ? 'Cards' : 'কার্ড'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('pricelist')}
+                  aria-pressed={viewMode === 'pricelist'}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                    viewMode === 'pricelist'
+                      ? 'bg-white text-[#12261B] shadow-xs'
+                      : 'text-[#4A6355] hover:text-[#12261B]'
+                  }`}
+                >
+                  <List className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{lang === 'en' ? 'Price List' : 'মূল্য তালিকা'}</span>
+                </button>
+              </div>
 
-            <div className="inline-flex items-center gap-1.5">
-              <label htmlFor="catalog-sort" className="sr-only">
-                {UI_COPY.catalog.sortLabel[lang]}
-              </label>
               <select
-                id="catalog-sort"
-                aria-label={lang === 'en' ? 'Sort rice varieties' : 'সাজান'}
+                aria-label={UI_COPY.catalog.sortLabel[lang]}
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="py-2 pl-3 pr-7 min-h-[40px] text-xs sm:text-sm bg-white border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#137333] cursor-pointer"
+                className="flex-1 sm:flex-initial py-2 pl-3 pr-7 min-h-[40px] text-xs sm:text-sm bg-white border border-[#CCE5D4] rounded-lg text-[#12261B] focus:outline-none focus:border-[#257D4C] cursor-pointer"
               >
-                <option value="featured">
-                  {lang === 'en' ? 'Sort: Featured' : 'সাজান: জনপ্রিয়'}
-                </option>
-                <option value="price-asc">
-                  {lang === 'en' ? 'Price: Low to High' : 'কম দাম থেকে বেশি'}
-                </option>
+                <option value="featured">{UI_COPY.catalog.sortOptions.featured[lang]}</option>
+                <option value="price-asc">{UI_COPY.catalog.sortOptions['price-asc'][lang]}</option>
                 <option value="price-desc">
                   {lang === 'en' ? 'Price: High to Low' : 'বেশি দাম থেকে কম'}
                 </option>
@@ -367,23 +295,23 @@ export function CatalogSection({
             </div>
           </div>
 
-          {/* Filter Panel (উৎস + স্টক অবস্থা) */}
-          {filterPanelOpen && (
-            <div className="p-4 rounded-xl bg-white border border-[#DADCE0] space-y-3">
+          {/* Extended Shop Mode Filters (District Origin & Stock Toggle) */}
+          {mode === 'shop' && (
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-[#5F6368] font-semibold">
-                  {lang === 'en' ? 'Origin:' : 'উৎস:'}
+                <span className="text-[#4A6355] font-medium">
+                  {lang === 'en' ? 'Origin:' : 'জেলা:'}
                 </span>
                 <button
                   type="button"
                   onClick={() => setOriginFilter('all')}
                   className={`px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
                     originFilter === 'all'
-                      ? 'bg-[#E6F4EA] border-[#137333] text-[#202124] font-semibold'
-                      : 'border-[#DADCE0] text-[#5F6368] hover:text-[#202124]'
+                      ? 'bg-white border-[#257D4C] text-[#12261B] font-medium'
+                      : 'border-[#CCE5D4] text-[#4A6355] hover:text-[#12261B]'
                   }`}
                 >
-                  {lang === 'en' ? 'All Origins' : 'সব উৎস'}
+                  {lang === 'en' ? 'All Districts' : 'সব জেলা'}
                 </button>
                 {origins.map(([key, label]) => (
                   <button
@@ -392,8 +320,8 @@ export function CatalogSection({
                     onClick={() => setOriginFilter(key)}
                     className={`px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
                       originFilter === key
-                        ? 'bg-[#E6F4EA] border-[#137333] text-[#202124] font-semibold'
-                        : 'border-[#DADCE0] text-[#5F6368] hover:text-[#202124]'
+                        ? 'bg-white border-[#257D4C] text-[#12261B] font-medium'
+                        : 'border-[#CCE5D4] text-[#4A6355] hover:text-[#12261B]'
                     }`}
                   >
                     {label[lang]}
@@ -401,115 +329,39 @@ export function CatalogSection({
                 ))}
               </div>
 
-              <div className="pt-2 border-t border-[#F8F9FA] flex flex-wrap items-center justify-between gap-3">
-                <label className="inline-flex items-center gap-2 text-xs text-[#202124] cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={inStockOnly}
-                    onChange={(e) => setInStockOnly(e.target.checked)}
-                    className="rounded border-[#DADCE0] accent-[#137333] cursor-pointer"
-                  />
-                  <span>{lang === 'en' ? 'In stock only' : 'শুধুমাত্র স্টকে আছে'}</span>
-                </label>
-
-                {hasAnyActiveFilter && (
-                  <button
-                    type="button"
-                    onClick={resetFilters}
-                    className="text-xs font-medium text-[#137333] hover:underline underline-offset-4 cursor-pointer"
-                  >
-                    {lang === 'en' ? 'Clear all filters' : 'সব ফিল্টার মুছুন'}
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* Active Filter Chips */}
-          {hasAnyActiveFilter && (
-            <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              {category !== 'all' && (
-                <button
-                  type="button"
-                  onClick={() => setCategory('all')}
-                  aria-label={lang === 'en' ? 'Remove category filter' : 'বিভাগ ফিল্টার সরান'}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#DADCE0] text-[#202124] hover:border-[#137333] cursor-pointer"
-                >
-                  <span>{UI_COPY.catalog.categories[category][lang]}</span>
-                  <X className="w-3 h-3 text-[#5F6368]" aria-hidden="true" />
-                </button>
-              )}
-              {originFilter !== 'all' && (
-                <button
-                  type="button"
-                  onClick={() => setOriginFilter('all')}
-                  aria-label={lang === 'en' ? 'Remove origin filter' : 'উৎস ফিল্টার সরান'}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#DADCE0] text-[#202124] hover:border-[#137333] cursor-pointer"
-                >
-                  <span>
-                    {lang === 'en' ? 'Origin' : 'উৎস'}:{' '}
-                    {origins.find(([k]) => k === originFilter)?.[1][lang] ?? originFilter}
-                  </span>
-                  <X className="w-3 h-3 text-[#5F6368]" aria-hidden="true" />
-                </button>
-              )}
-              {inStockOnly && (
-                <button
-                  type="button"
-                  onClick={() => setInStockOnly(false)}
-                  aria-label={lang === 'en' ? 'Remove stock filter' : 'স্টক ফিল্টার সরান'}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#DADCE0] text-[#202124] hover:border-[#137333] cursor-pointer"
-                >
-                  <span>{lang === 'en' ? 'In stock only' : 'স্টকে আছে'}</span>
-                  <X className="w-3 h-3 text-[#5F6368]" aria-hidden="true" />
-                </button>
-              )}
-              {search.trim() !== '' && (
-                <button
-                  type="button"
-                  onClick={() => setSearch('')}
-                  aria-label={lang === 'en' ? 'Clear search filter' : 'খোঁজা সরান'}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#DADCE0] text-[#202124] hover:border-[#137333] cursor-pointer"
-                >
-                  <span>“{search.trim()}”</span>
-                  <X className="w-3 h-3 text-[#5F6368]" aria-hidden="true" />
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="px-2 py-1 text-xs font-medium text-[#137333] hover:underline underline-offset-4 cursor-pointer"
-              >
-                {lang === 'en' ? 'Clear all' : 'সব মুছুন'}
-              </button>
+              <label className="inline-flex items-center gap-2 text-xs text-[#12261B] cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={inStockOnly}
+                  onChange={(e) => setInStockOnly(e.target.checked)}
+                  className="rounded border-[#CCE5D4] accent-[#257D4C] cursor-pointer"
+                />
+                <span>{lang === 'en' ? 'In stock only' : 'শুধুমাত্র স্টকে আছে'}</span>
+              </label>
             </div>
           )}
         </div>
 
-        {/* Compact Comparison Bar — Shown ONLY after shopper selects 1+ products */}
+        {/* Side-by-Side Compare Strip when 1+ varieties selected */}
         {comparedProducts.length > 0 && (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white border border-[#DADCE0]">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#202124]">
-              <Scale className="w-4 h-4 text-[#137333] shrink-0" aria-hidden="true" />
-              <span className="font-semibold tabular-nums">
-                {lang === 'en' ? 'Compare' : 'তুলনা'} (
-                {toLocaleDigits(comparedProducts.length, lang)}/{toLocaleDigits(3, lang)}):
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white border border-[#CCE5D4]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#12261B]">
+              <Scale className="w-4 h-4 text-[#257D4C] shrink-0" aria-hidden="true" />
+              <span className="font-semibold">
+                {lang === 'en' ? 'Compare' : 'তুলনা'} ({toLocaleDigits(comparedProducts.length, lang)}
+                /3):
               </span>
               {comparedProducts.map((p, idx) => (
-                <span key={p.id} className="inline-flex items-center gap-1 text-[#5F6368]">
+                <span key={p.id} className="inline-flex items-center gap-1 text-[#4A6355]">
                   {idx > 0 && <span aria-hidden="true">·</span>}
                   <span>{p.name[lang]}</span>
                   <button
                     type="button"
                     onClick={() => onToggleCompare(p.id)}
-                    aria-label={
-                      lang === 'en'
-                        ? `Remove ${p.name.en} from comparison`
-                        : `তুলনা থেকে ${p.name.bn} সরান`
-                    }
-                    className="hover:text-[#202124] cursor-pointer"
+                    aria-label={`Remove ${p.name[lang]} from compare`}
+                    className="hover:text-[#12261B] cursor-pointer"
                   >
-                    <X className="w-3 h-3" aria-hidden="true" />
+                    <X className="w-3 h-3" />
                   </button>
                 </span>
               ))}
@@ -519,7 +371,7 @@ export function CatalogSection({
               <button
                 type="button"
                 onClick={onClearCompare}
-                className="text-xs text-[#5F6368] hover:text-[#202124] px-2 py-1 cursor-pointer"
+                className="text-xs text-[#4A6355] hover:text-[#12261B] px-2 py-1 cursor-pointer"
               >
                 {lang === 'en' ? 'Clear' : 'মুছুন'}
               </button>
@@ -527,7 +379,7 @@ export function CatalogSection({
                 type="button"
                 disabled={comparedProducts.length < 2}
                 onClick={() => setCompareModalOpen(true)}
-                className="px-3.5 py-1.5 rounded-lg bg-[#137333] hover:bg-[#0D652D] disabled:opacity-40 text-white text-xs font-medium cursor-pointer whitespace-nowrap"
+                className="px-3.5 py-1.5 rounded-lg bg-[#257D4C] hover:bg-[#1D663D] disabled:opacity-40 text-white text-xs font-medium cursor-pointer whitespace-nowrap"
               >
                 {lang === 'en' ? 'Compare Side-by-Side' : 'পাশাপাশি তুলনা করুন'}
               </button>
@@ -535,58 +387,128 @@ export function CatalogSection({
           </div>
         )}
 
-        {/* Responsive Product Grid: 1 col @ 360-390px, 2 cols @ 768px, 4 cols @ 1280px */}
-        {visibleProducts.length === 0 ? (
+        {/* Product Grid (2x2 mobile, 4-per-row desktop) OR Official Chal Bari BD Price List Table */}
+        {filteredProducts.length === 0 ? (
           <div className="py-16 text-center">
-            <p className="font-serif text-xl font-semibold text-[#202124]">
+            <p className="font-serif text-xl font-semibold text-[#12261B]">
               {UI_COPY.catalog.emptyTitle[lang]}
             </p>
-            <p className="mt-2 text-sm text-[#5F6368]">{UI_COPY.catalog.emptyDesc[lang]}</p>
+            <p className="mt-2 text-sm text-[#4A6355]">{UI_COPY.catalog.emptyDesc[lang]}</p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-5 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium transition-colors cursor-pointer"
+              className="mt-5 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-sm font-medium transition-colors cursor-pointer"
             >
               {UI_COPY.catalog.resetFilters[lang]}
             </button>
           </div>
-        ) : (
-          <>
-            <div className="mt-7 grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-5">
-              {visibleProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  lang={lang}
-                  product={product}
-                  reviews={reviews}
-                  initialWeight={25}
-                  isWishlisted={wishlistIds.includes(product.id)}
-                  isCompared={compareIds.includes(product.id)}
-                  onToggleWishlist={onToggleWishlist}
-                  onToggleCompare={onToggleCompare}
-                  onOpenProduct={(slug) => onNavigate({ page: 'product', slug })}
-                  onAddToCart={onAddToCart}
-                />
-              ))}
+        ) : viewMode === 'pricelist' ? (
+          <div className="mt-7 bg-white rounded-xl border border-[#CCE5D4] overflow-hidden">
+            <div className="px-5 py-4 bg-[#E6F4EA] border-b border-[#CCE5D4] flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="font-serif text-lg font-semibold text-[#12261B]">
+                  {lang === 'en'
+                    ? 'Chal Bari BD — Official Rice Price List'
+                    : 'চাল বাড়ি বিডি — চালের মূল্য তালিকা'}
+                </h3>
+                <p className="text-xs text-[#4A6355] mt-0.5">
+                  {lang === 'en'
+                    ? 'Direct mill rates — tap any row to inspect or add straight to your bag.'
+                    : 'প্রতিষ্ঠান: চাল বাড়ি বিডি · সরাসরি মিল দর — যেকোনো পণ্য ব্যাগে যোগ করুন।'}
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-[#257D4C] tabular-nums">
+                {lang === 'en'
+                  ? `Total: ${filteredProducts.length} items`
+                  : `মোট পণ্যের সংখ্যা: ${toLocaleDigits(filteredProducts.length, lang)}টি`}
+              </span>
             </div>
 
-            {mode === 'home' && filteredProducts.length > visibleProducts.length && (
-              <div className="mt-8 flex justify-center">
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'shop' })}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#137333] bg-white hover:bg-[#E6F4EA] text-sm font-semibold text-[#202124] transition-colors cursor-pointer"
-                >
-                  <span>
-                    {lang === 'en'
-                      ? `View All ${filteredProducts.length} Varieties`
-                      : `সব ${toLocaleDigits(filteredProducts.length, lang)}টি চাল দেখুন`}
-                  </span>
-                  <ArrowRight className="w-4 h-4 text-[#137333]" aria-hidden="true" />
-                </button>
-              </div>
-            )}
-          </>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-[#CCE5D4] bg-[#F3FAF5] text-xs font-semibold text-[#4A6355]">
+                    <th className="py-3 px-4 w-16">{lang === 'en' ? 'SL' : 'ক্রমিক'}</th>
+                    <th className="py-3 px-4">{lang === 'en' ? 'Product Name' : 'পণ্যের নাম'}</th>
+                    <th className="py-3 px-4 whitespace-nowrap">
+                      {lang === 'en' ? 'Weight' : 'পরিমাণ'}
+                    </th>
+                    <th className="py-3 px-4 whitespace-nowrap text-right">
+                      {lang === 'en' ? 'Price' : 'মূল্য'}
+                    </th>
+                    <th className="py-3 px-4 whitespace-nowrap text-right">
+                      {lang === 'en' ? 'Order' : 'অর্ডার'}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#CCE5D4]">
+                  {filteredProducts.map((product) => {
+                    const defaultPack =
+                      product.packs.find((p) => p.weightKg === product.defaultWeight) ??
+                      product.packs[product.packs.length - 1];
+                    const serial = String(product.featuredRank).padStart(2, '0');
+                    const available = product.inStock && product.stockSacks > 0;
+                    return (
+                      <tr
+                        key={product.id}
+                        className="hover:bg-[#F3FAF5]/80 transition-colors"
+                      >
+                        <td className="py-3 px-4 text-xs font-medium text-[#4A6355] tabular-nums">
+                          {toLocaleDigits(serial, lang)}
+                        </td>
+                        <td className="py-3 px-4">
+                          <button
+                            type="button"
+                            onClick={() => onNavigate({ page: 'product', slug: product.slug })}
+                            className="text-left font-medium text-[#12261B] hover:text-[#257D4C] hover:underline cursor-pointer"
+                          >
+                            {product.name[lang]}
+                          </button>
+                          <p className="text-[11px] text-[#4A6355] mt-0.5">
+                            {product.origin[lang]}
+                          </p>
+                        </td>
+                        <td className="py-3 px-4 text-xs sm:text-sm text-[#4A6355] whitespace-nowrap tabular-nums">
+                          {formatWeight(defaultPack.weightKg, lang)}
+                        </td>
+                        <td className="py-3 px-4 text-sm font-semibold text-[#12261B] whitespace-nowrap text-right tabular-nums">
+                          {formatBDT(defaultPack.priceBdt, lang)}
+                        </td>
+                        <td className="py-3 px-4 text-right whitespace-nowrap">
+                          <button
+                            type="button"
+                            disabled={!available}
+                            onClick={() => onAddToCart(product, defaultPack.weightKg)}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#257D4C] hover:bg-[#1D663D] disabled:opacity-45 text-white text-xs font-medium transition-colors cursor-pointer"
+                          >
+                            <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>{UI_COPY.catalog.addToBag[lang]}</span>
+                          </button>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-7 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+            {filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                lang={lang}
+                product={product}
+                reviews={reviews}
+                isWishlisted={wishlistIds.includes(product.id)}
+                isCompared={compareIds.includes(product.id)}
+                onToggleWishlist={onToggleWishlist}
+                onToggleCompare={onToggleCompare}
+                onOpenProduct={(slug) => onNavigate({ page: 'product', slug })}
+                onAddToCart={onAddToCart}
+              />
+            ))}
+          </div>
         )}
       </div>
 
@@ -596,43 +518,43 @@ export function CatalogSection({
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
-          aria-label={lang === 'en' ? 'Compare Rice Varieties' : 'চালের তুলনামূলক তালিকা'}
+          aria-label="Compare Rice Varieties"
         >
           <div
-            className="fixed inset-0 bg-[#202124]/45 "
+            className="fixed inset-0 bg-[#12261B]/45 backdrop-blur-[2px]"
             onClick={() => setCompareModalOpen(false)}
           />
-          <div className="relative z-10 w-full max-w-4xl bg-white rounded-xl border border-[#DADCE0] shadow-sm overflow-hidden max-h-[88vh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#DADCE0]">
-              <h3 className="font-serif text-xl font-semibold text-[#202124]">
+          <div className="relative z-10 w-full max-w-4xl bg-white rounded-xl border border-[#CCE5D4] shadow-xl overflow-hidden max-h-[88vh] flex flex-col">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#CCE5D4]">
+              <h3 className="font-serif text-xl font-semibold text-[#12261B]">
                 {lang === 'en' ? 'Compare Rice Varieties' : 'চালের তুলনামূলক তালিকা'}
               </h3>
               <button
                 type="button"
                 onClick={() => setCompareModalOpen(false)}
-                aria-label={lang === 'en' ? 'Close comparison' : 'তুলনা বন্ধ করুন'}
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#5F6368] hover:bg-[#F8F9FA] cursor-pointer"
+                aria-label="Close comparison"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#4A6355] hover:bg-[#E6F4EA] cursor-pointer"
               >
-                <X className="w-5 h-5" aria-hidden="true" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="overflow-x-auto p-6">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-[#DADCE0]">
-                    <th className="py-3 pr-4 text-xs font-medium text-[#5F6368] w-36">
+                  <tr className="border-b border-[#CCE5D4]">
+                    <th className="py-3 pr-4 text-xs font-medium text-[#4A6355] w-36">
                       {lang === 'en' ? 'Specification' : 'বৈশিষ্ট্য'}
                     </th>
                     {comparedProducts.map((p) => (
-                      <th key={p.id} className="py-3 px-4 font-semibold text-[#202124] min-w-[180px]">
+                      <th key={p.id} className="py-3 px-4 font-semibold text-[#12261B] min-w-[180px]">
                         <button
                           type="button"
                           onClick={() => {
                             setCompareModalOpen(false);
                             onNavigate({ page: 'product', slug: p.slug });
                           }}
-                          className="text-left hover:text-[#137333] hover:underline cursor-pointer"
+                          className="text-left hover:text-[#257D4C] hover:underline cursor-pointer"
                         >
                           {p.name[lang]}
                         </button>
@@ -640,18 +562,18 @@ export function CatalogSection({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#DADCE0] text-xs sm:text-sm">
+                <tbody className="divide-y divide-[#CCE5D4] text-xs sm:text-sm">
                   <tr>
-                    <td className="py-3 pr-4 text-[#5F6368]">
-                      {lang === 'en' ? '25kg Pack / Rate' : '২৫ কেজি প্যাক / দর'}
+                    <td className="py-3 pr-4 text-[#4A6355]">
+                      {lang === 'en' ? '10kg Sack / Rate' : '১০ কেজি দাম'}
                     </td>
                     {comparedProducts.map((p) => {
-                      const pack25 = p.packs.find((pk) => pk.weightKg === 25) ?? p.packs[0];
+                      const tenKg = p.packs.find((pk) => pk.weightKg === 10) ?? p.packs[0];
                       return (
-                        <td key={p.id} className="py-3 px-4 font-semibold text-[#202124] tabular-nums">
-                          {formatBDT(pack25.priceBdt, lang)}{' '}
-                          <span className="font-normal text-xs text-[#5F6368]">
-                            ({formatBDT(Math.round(pack25.priceBdt / pack25.weightKg), lang)}
+                        <td key={p.id} className="py-3 px-4 font-semibold text-[#12261B] tabular-nums">
+                          {formatBDT(tenKg.priceBdt, lang)}{' '}
+                          <span className="font-normal text-xs text-[#4A6355]">
+                            ({formatBDT(Math.round(tenKg.priceBdt / tenKg.weightKg), lang)}
                             {UI_COPY.catalog.perKg[lang]})
                           </span>
                         </td>
@@ -659,41 +581,41 @@ export function CatalogSection({
                     })}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 text-[#5F6368]">{UI_COPY.detail.origin[lang]}</td>
+                    <td className="py-3 pr-4 text-[#4A6355]">{UI_COPY.detail.origin[lang]}</td>
                     {comparedProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-4 text-[#202124]">
+                      <td key={p.id} className="py-3 px-4 text-[#12261B]">
                         {p.origin[lang]}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 text-[#5F6368]">{UI_COPY.detail.fiber[lang]}</td>
+                    <td className="py-3 pr-4 text-[#4A6355]">{UI_COPY.detail.fiber[lang]}</td>
                     {comparedProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-4 text-[#202124]">
+                      <td key={p.id} className="py-3 px-4 text-[#12261B]">
                         {p.fiberLevel[lang]}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 text-[#5F6368]">{UI_COPY.detail.waterRatio[lang]}</td>
+                    <td className="py-3 pr-4 text-[#4A6355]">{UI_COPY.detail.waterRatio[lang]}</td>
                     {comparedProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-4 text-[#202124]">
+                      <td key={p.id} className="py-3 px-4 text-[#12261B]">
                         {p.waterRatio[lang]}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 text-[#5F6368]">{UI_COPY.detail.cookTime[lang]}</td>
+                    <td className="py-3 pr-4 text-[#4A6355]">{UI_COPY.detail.cookTime[lang]}</td>
                     {comparedProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-4 text-[#202124]">
+                      <td key={p.id} className="py-3 px-4 text-[#12261B]">
                         {p.cookTime[lang]}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 text-[#5F6368]">{UI_COPY.detail.bestFor[lang]}</td>
+                    <td className="py-3 pr-4 text-[#4A6355]">{UI_COPY.detail.bestFor[lang]}</td>
                     {comparedProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-4 text-[#5F6368]">
+                      <td key={p.id} className="py-3 px-4 text-[#4A6355]">
                         {p.bestFor[lang]}
                       </td>
                     ))}
@@ -705,12 +627,12 @@ export function CatalogSection({
                         <button
                           type="button"
                           onClick={() => {
-                            onAddToCart(p, 25);
+                            onAddToCart(p, p.defaultWeight);
                             setCompareModalOpen(false);
                           }}
-                          className="px-3.5 py-2 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-xs font-medium cursor-pointer"
+                          className="px-3.5 py-2 rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-xs font-medium cursor-pointer"
                         >
-                          {UI_COPY.catalog.addToBag[lang]} ({toLocaleDigits(25, lang)}{' '}
+                          {UI_COPY.catalog.addToBag[lang]} ({toLocaleDigits(p.defaultWeight, lang)}
                           {lang === 'en' ? 'kg' : 'কেজি'})
                         </button>
                       </td>

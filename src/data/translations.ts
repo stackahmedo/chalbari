@@ -19,8 +19,8 @@ export function formatWeight(kg: number, lang: Lang): string {
 
 export const UI_COPY = {
   brand: {
-    en: 'Chalbari',
-    bn: 'চালবাড়ি',
+    en: 'Chal Bari BD',
+    bn: 'চাল বাড়ি বিডি',
   },
   nav: {
     catalog: { en: 'Catalog', bn: 'চাল সম্ভার' },
@@ -35,12 +35,12 @@ export const UI_COPY = {
       bn: 'দিনাজপুর · নওগাঁ · শেরপুর · সরাসরি মিল থেকে',
     },
     title: {
-      en: 'Trust in every grain, satisfaction in every meal.',
-      bn: 'প্রতিটি দানায় আস্থা, প্রতিটি আহারে তৃপ্তি।',
+      en: 'Pure Bangladeshi rice, milled fresh for your daily table.',
+      bn: 'খাঁটি দেশি চাল, সরাসরি মিল থেকে আপনার প্রতিদিনের টেবিলে।',
     },
     subtitle: {
-      en: 'Pure Bangladeshi rice, straight from the mill to your home.',
-      bn: 'সরাসরি মিল থেকে আপনার ঘরে খাঁটি দেশি চাল।',
+      en: 'Unpolished fiber-rich red rice, zero-chemical daily Miniket, and aged Dinajpur Chinigura—packed cleanly in 5kg, 10kg, and 25kg sacks with same-day Dhaka dispatch.',
+      bn: 'কৃত্রিম পালিশমুক্ত লাল ফাইবার চাল, প্রতিদিনের মিনিকেট ও দিনাজপুরের সুগন্ধি চিনিগুঁড়া—৫, ১০ ও ২৫ কেজি বস্তায় ঢাকার ভেতরে একই দিনে হোম ডেলিভারি।',
     },
     primaryCta: {
       en: 'Browse Harvest',
@@ -308,8 +308,8 @@ export const UI_COPY = {
     hours: { en: 'Daily Dispatch: 8:00 AM – 9:00 PM', bn: 'প্রতিদিন ডেলিভারি: সকাল ৮টা – রাত ৯টা' },
     support: { en: 'Order Hotline & WhatsApp: 01302-059685', bn: 'অর্ডার হটলাইন ও হোয়াটসঅ্যাপ: ০১৩০২-০৫৯৬৮৫' },
     copyright: {
-      en: '© 2026 Chalbari Pantry Bangladesh. All rights reserved.',
-      bn: '© ২০২৬ চালবাড়ি প্যান্ট্রি বাংলাদেশ। সর্বস্বত্ব সংরক্ষিত।',
+      en: '© 2026 Chal Bari BD. All rights reserved.',
+      bn: '© ২০২৬ চাল বাড়ি বিডি। সর্বস্বত্ব সংরক্ষিত।',
     },
   },
 };

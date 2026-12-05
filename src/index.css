@@ -1,58 +1,26 @@
 @import "tailwindcss";
 
-:root {
-  /* Brand & Primary Actions (Google Green Material Design 3) */
-  --cb-brand-primary: #34A853;
-  --cb-primary-button: #137333;
-  --cb-primary-hover: #0D652D;
-  --cb-primary-container: #E6F4EA;
-
-  /* Surfaces & Backgrounds */
-  --cb-bg: #FFFFFF;
-  --cb-surface-secondary: #F8F9FA;
-
-  /* Typography */
-  --cb-text: #202124;
-  --cb-text-secondary: #5F6368;
-
-  /* Borders & Promotional */
-  --cb-border: #DADCE0;
-  --cb-promo: #EA4335;
-  --cb-promo-ink: #C5221F;
-
-  /* Radii */
-  --cb-radius-sm: 8px;
-  --cb-radius-md: 12px;
-  --cb-radius-lg: 16px;
-  --cb-radius-xl: 24px;
-  --cb-radius-pill: 9999px;
-
-  /* Subtle Elevation */
-  --cb-shadow-sm: 0 1px 2px rgba(32, 33, 36, 0.05);
-}
-
 @theme {
-  --font-serif: "Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
-  --font-bn: "Noto Sans Bengali", "Inter", system-ui, sans-serif;
+  --font-serif: "Fraunces", "Noto Sans Bengali", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  --font-bn: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
 
-  --color-canvas: var(--cb-bg);
-  --color-surface: var(--cb-bg);
-  --color-surface-muted: var(--cb-surface-secondary);
-  --color-hairline: var(--cb-border);
-  --color-ink: var(--cb-text);
-  --color-ink-muted: var(--cb-text-secondary);
-  --color-primary: var(--cb-primary-button);
-  --color-primary-hover: var(--cb-primary-hover);
-  --color-primary-container: var(--cb-primary-container);
-  --color-brand: var(--cb-brand-primary);
-  --color-promo: var(--cb-promo);
+  --color-canvas: #F3FAF5;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #E6F4EA;
+  --color-hairline: #CCE5D4;
+  --color-ink: #12261B;
+  --color-ink-muted: #4A6355;
+  --color-paddy: #257D4C;
+  --color-paddy-hover: #1D663D;
+  --color-paddy-tint: #DFF2E5;
+  --color-husk: #9A6B2F;
 }
 
 @layer base {
   html {
-    background-color: var(--cb-bg);
-    color: var(--cb-text);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
     font-family: var(--font-sans);
   }
 
@@ -62,7 +30,6 @@
 
   .lang-bn {
     font-family: var(--font-bn);
-    line-height: 1.6;
   }
 
   .lang-bn .font-serif {

@@ -7,18 +7,11 @@ export interface LocalizedText {
 
 export type AppRoute =
   | { page: 'home' }
-  | { page: 'shop'; initialCategory?: RiceCategory; initialSearch?: string }
+  | { page: 'shop'; initialCategory?: RiceCategory }
   | { page: 'product'; slug: string }
-  | { page: 'offers' }
-  | { page: 'why-chalbari' }
-  | { page: 'contact' }
-  | { page: 'delivery-info' }
-  | { page: 'return-policy' }
-  | { page: 'privacy' }
-  | { page: 'terms' }
   | { page: 'checkout' }
   | { page: 'track'; orderId?: string }
-  | { page: 'account'; tab?: 'profile' | 'orders' | 'wishlist' | 'addresses' }
+  | { page: 'account'; tab?: 'orders' | 'wishlist' | 'addresses' }
   | { page: 'wholesale' }
   | { page: 'admin' };
 
@@ -35,7 +28,7 @@ export type RiceCategory =
   | 'specialty'
   | 'khud';
 
-export type PackWeight = number;
+export type PackWeight = 1 | 5 | 10 | 25;
 
 export type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'fiber-desc' | 'rating-desc';
 
@@ -112,16 +105,6 @@ export interface SavedAddress {
   isDefault: boolean;
 }
 
-export interface CustomerAccount {
-  isSignedIn: boolean;
-  fullName: string;
-  phone: string;
-  email: string;
-  defaultZone: DeliveryZone;
-  preferredPayment: PaymentMethod;
-  joinedAt: string;
-}
-
 export interface CartItem {
   key: string;
   productId: string;
@@ -172,60 +155,4 @@ export interface ToastMessage {
   text: string;
   actionLabel?: string;
   onAction?: () => void;
-}
-
-export interface CmsFeaturedPick {
-  category: RiceCategory;
-  name: LocalizedText;
-  rateBdt: number;
-}
-
-export interface CmsTrustItem {
-  label: LocalizedText;
-  detail: LocalizedText;
-}
-
-export interface CmsSourcingStep {
-  index: string;
-  title: LocalizedText;
-  desc: LocalizedText;
-}
-
-export interface CmsTestimonial {
-  quote: LocalizedText;
-  author: LocalizedText;
-  meta: LocalizedText;
-}
-
-export interface SiteCmsContent {
-  brand: LocalizedText;
-  announcement: {
-    enabled: boolean;
-    text: LocalizedText;
-  };
-  subBarText: LocalizedText;
-  hero: {
-    kicker: LocalizedText;
-    title: LocalizedText;
-    subtitle: LocalizedText;
-    primaryCta: LocalizedText;
-    secondaryCta: LocalizedText;
-    image: string;
-    millRatesTitle: LocalizedText;
-    featuredPicks: CmsFeaturedPick[];
-    trustStrip: CmsTrustItem[];
-  };
-  sourcing: {
-    eyebrow: LocalizedText;
-    heading: LocalizedText;
-    steps: CmsSourcingStep[];
-    testimonials: CmsTestimonial[];
-  };
-  footer: {
-    tagline: LocalizedText;
-    hours: LocalizedText;
-    support: LocalizedText;
-    copyright: LocalizedText;
-    promoHint: LocalizedText;
-  };
 }
