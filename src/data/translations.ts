@@ -19,14 +19,16 @@ export function formatWeight(kg: number, lang: Lang): string {
 
 export const UI_COPY = {
   brand: {
-    en: 'Chal Bari BD',
-    bn: 'চাল বাড়ি বিডি',
+    en: 'চালবাড়ি',
+    bn: 'চালবাড়ি',
   },
   nav: {
-    catalog: { en: 'Catalog', bn: 'চাল সম্ভার' },
-    calculator: { en: 'Rice Calculator', bn: 'মাসিক হিসাব' },
-    sourcing: { en: 'Our Sourcing', bn: 'আমাদের উৎস' },
-    orders: { en: 'Orders', bn: 'অর্ডার' },
+    allProducts: { en: 'All Products', bn: 'সকল পণ্য' },
+    wholesale: { en: 'Wholesale', bn: 'পাইকারি' },
+    howToOrder: { en: 'How to Order', bn: 'অর্ডার করার নিয়ম' },
+    contact: { en: 'Contact', bn: 'যোগাযোগ' },
+    search: { en: 'Search', bn: 'খুঁজুন' },
+    account: { en: 'Account', bn: 'অ্যাকাউন্ট' },
     bag: { en: 'Bag', bn: 'ব্যাগ' },
   },
   hero: {

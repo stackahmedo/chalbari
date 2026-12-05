@@ -35,7 +35,7 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
                 onClick={() => onNavigate({ page: 'shop', initialCategory: 'all' })}
                 className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
               >
-                {lang === 'en' ? 'All Rice' : 'সব চাল'}
+                {UI_COPY.nav.allProducts[lang]}
               </button>
               <button
                 type="button"
@@ -78,7 +78,21 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
                 onClick={() => onNavigate({ page: 'wholesale' })}
                 className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
               >
-                {lang === 'en' ? 'Wholesale & B2B' : 'পাইকারি ও কর্পোরেট'}
+                {UI_COPY.nav.wholesale[lang]}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate({ page: 'how-to-order' })}
+                className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
+              >
+                {UI_COPY.nav.howToOrder[lang]}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate({ page: 'contact' })}
+                className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
+              >
+                {UI_COPY.nav.contact[lang]}
               </button>
               <button
                 type="button"

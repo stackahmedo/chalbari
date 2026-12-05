@@ -7,8 +7,12 @@ export interface LocalizedText {
 
 export type AppRoute =
   | { page: 'home' }
-  | { page: 'shop'; initialCategory?: RiceCategory }
+  | { page: 'shop'; initialCategory?: RiceCategory; initialSearch?: string }
   | { page: 'product'; slug: string }
+  | { page: 'how-to-order' }
+  | { page: 'contact' }
+  | { page: 'login' }
+  | { page: 'signup' }
   | { page: 'checkout' }
   | { page: 'track'; orderId?: string }
   | { page: 'account'; tab?: 'orders' | 'wishlist' | 'addresses' }
@@ -155,4 +159,14 @@ export interface ToastMessage {
   text: string;
   actionLabel?: string;
   onAction?: () => void;
+}
+
+export interface CustomerUser {
+  id: string;
+  fullName: string;
+  phone: string;
+  email: string;
+  password: string;
+  zone: DeliveryZone;
+  createdAt: string;
 }

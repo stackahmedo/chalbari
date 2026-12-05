@@ -128,11 +128,10 @@ export function AccountPage({
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer tabular-nums ${
-                tab === item.id
-                  ? 'bg-[#257D4C] text-white'
-                  : 'text-[#4A6355] hover:text-[#12261B]'
-              }`}
+              className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer tabular-nums ${tab === item.id
+                ? 'bg-[#257D4C] text-white'
+                : 'text-[#4A6355] hover:text-[#12261B]'
+                }`}
             >
               {item.label}
             </button>

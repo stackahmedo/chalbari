@@ -7,6 +7,8 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   AppRoute,
   CartItem,
+  CustomerUser,
+  DeliveryZone,
   Lang,
   OrderReceipt,
   OrderStatus,
@@ -36,9 +38,16 @@ import { CheckoutPage } from './components/CheckoutPage';
 import { TrackOrderPage } from './components/TrackOrderPage';
 import { AccountPage } from './components/AccountPage';
 import { WholesalePage } from './components/WholesalePage';
+import { HowToOrderPage } from './components/HowToOrderPage';
+import { ContactPage } from './components/ContactPage';
+import { AuthModal } from './components/AuthModal';
+import { LoginPage } from './components/LoginPage';
+import { SignUpPage } from './components/SignUpPage';
 import { AdminDashboardPage } from './components/AdminDashboardPage';
 import { CartCheckoutDrawer } from './components/CartCheckoutDrawer';
 import { Footer } from './components/Footer';
+import { HowToOrderPage } from './components/HowToOrderPage';
+import { ContactPage } from './components/ContactPage';
 
 const STORAGE_KEYS = {
   lang: 'chalbari_lang_v3',
@@ -50,6 +59,8 @@ const STORAGE_KEYS = {
   addresses: 'chalbari_addresses_v4',
   promos: 'chalbari_promos_v4',
   wholesale: 'chalbari_wholesale_v4',
+  users: 'chalbari_users_v1',
+  currentUser: 'chalbari_current_user_v1',
 };
 
 function readStorage<T>(key: string, fallback: T): T {
@@ -77,6 +88,10 @@ function parseHashToRoute(hash: string): AppRoute {
   if (clean.startsWith('product/')) {
     return { page: 'product', slug: clean.slice('product/'.length) };
   }
+  if (clean === 'how-to-order') return { page: 'how-to-order' };
+  if (clean === 'contact') return { page: 'contact' };
+  if (clean === 'login') return { page: 'login' };
+  if (clean === 'signup') return { page: 'signup' };
   if (clean === 'checkout') return { page: 'checkout' };
   if (clean === 'track') return { page: 'track' };
   if (clean.startsWith('track/')) {
@@ -96,6 +111,14 @@ function routeToHash(route: AppRoute): string {
       return '#shop';
     case 'product':
       return `#product/${route.slug}`;
+    case 'how-to-order':
+      return '#how-to-order';
+    case 'contact':
+      return '#contact';
+    case 'login':
+      return '#login';
+    case 'signup':
+      return '#signup';
     case 'checkout':
       return '#checkout';
     case 'track':
@@ -141,7 +164,14 @@ export default function App() {
 
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const [users, setUsers] = useState<CustomerUser[]>(() =>
+    readStorage<CustomerUser[]>(STORAGE_KEYS.users, [])
+  );
+  const [currentUser, setCurrentUser] = useState<CustomerUser | null>(() =>
+    readStorage<CustomerUser | null>(STORAGE_KEYS.currentUser, null)
+  );
 
   // Sync URL hash back/forward navigation
   useEffect(() => {
@@ -166,6 +196,8 @@ export default function App() {
   useEffect(() => writeStorage(STORAGE_KEYS.addresses, savedAddresses), [savedAddresses]);
   useEffect(() => writeStorage(STORAGE_KEYS.promos, promos), [promos]);
   useEffect(() => writeStorage(STORAGE_KEYS.wholesale, wholesaleInquiries), [wholesaleInquiries]);
+  useEffect(() => writeStorage(STORAGE_KEYS.users, users), [users]);
+  useEffect(() => writeStorage(STORAGE_KEYS.currentUser, currentUser), [currentUser]);
 
   const navigate = useCallback((nextRoute: AppRoute) => {
     setRoute(nextRoute);
@@ -458,6 +490,82 @@ export default function App() {
     []
   );
 
+  const handleSignUp = useCallback(
+    (payload: {
+      fullName: string;
+      phone: string;
+      email: string;
+      password: string;
+      zone: DeliveryZone;
+    }): { ok: boolean; error?: string } => {
+      const exists = users.some(
+        (u) =>
+          u.phone === payload.phone ||
+          (payload.email && u.email.toLowerCase() === payload.email.toLowerCase())
+      );
+      if (exists) {
+        return {
+          ok: false,
+          error:
+            lang === 'en'
+              ? 'An account with this phone or email already exists.'
+              : 'এই মোবাইল নম্বর বা ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে।',
+        };
+      }
+      const created: CustomerUser = {
+        id: `usr-${Date.now().toString(36)}`,
+        fullName: payload.fullName,
+        phone: payload.phone,
+        email: payload.email,
+        password: payload.password,
+        zone: payload.zone,
+        createdAt: new Date().toISOString(),
+      };
+      setUsers((prev) => [created, ...prev]);
+      setCurrentUser(created);
+      showToast(
+        lang === 'en'
+          ? `Welcome to চালবাড়ি, ${created.fullName}!`
+          : `চালবাড়িতে স্বাগতম, ${created.fullName}!`
+      );
+      return { ok: true };
+    },
+    [lang, showToast, users]
+  );
+
+  const handleLogin = useCallback(
+    (identifier: string, password: string): { ok: boolean; error?: string } => {
+      const clean = identifier.trim().toLowerCase();
+      const found = users.find(
+        (u) =>
+          (u.phone === identifier.trim() || u.email.toLowerCase() === clean) &&
+          u.password === password
+      );
+      if (!found) {
+        return {
+          ok: false,
+          error:
+            lang === 'en'
+              ? 'Invalid mobile number/email or password.'
+              : 'মোবাইল নম্বর/ইমেইল বা পাসওয়ার্ড সঠিক নয়।',
+        };
+      }
+      setCurrentUser(found);
+      showToast(
+        lang === 'en'
+          ? `Signed in as ${found.fullName}`
+          : `${found.fullName} হিসেবে লগ ইন হয়েছে`
+      );
+      return { ok: true };
+    },
+    [lang, showToast, users]
+  );
+
+  const handleLogout = useCallback(() => {
+    setCurrentUser(null);
+    showToast(lang === 'en' ? 'Logged out.' : 'লগ আউট হয়েছে।');
+  }, [lang, showToast]);
+
   const totalCartItems = cart.reduce((sum, item) => sum + item.quantity, 0);
   const activeProduct =
     route.page === 'product'
@@ -466,17 +574,18 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#F3FAF5] text-[#12261B] ${
-        lang === 'bn' ? 'lang-bn' : ''
-      }`}
+      className={`min-h-screen flex flex-col bg-[#F3FAF5] text-[#12261B] ${lang === 'bn' ? 'lang-bn' : ''
+        }`}
     >
       <Header
         lang={lang}
         route={route}
         cartCount={totalCartItems}
         wishlistCount={wishlistIds.length}
+        isSignedIn={Boolean(currentUser)}
         onNavigate={navigate}
         onOpenCart={() => setCartOpen(true)}
+        onOpenAccount={() => setAuthModalOpen(true)}
       />
 
       {/* Quiet Sub-Bar Language Switcher on non-Home pages so EN/বাংলা stays reachable everywhere */}
@@ -496,18 +605,16 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setLang('en')}
-                className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer ${
-                  lang === 'en' ? 'bg-white text-[#12261B] shadow-xs' : 'text-[#4A6355]'
-                }`}
+                className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer ${lang === 'en' ? 'bg-white text-[#12261B] shadow-xs' : 'text-[#4A6355]'
+                  }`}
               >
                 EN
               </button>
               <button
                 type="button"
                 onClick={() => setLang('bn')}
-                className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer ${
-                  lang === 'bn' ? 'bg-white text-[#12261B] shadow-xs' : 'text-[#4A6355]'
-                }`}
+                className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer ${lang === 'bn' ? 'bg-white text-[#12261B] shadow-xs' : 'text-[#4A6355]'
+                  }`}
               >
                 বাংলা
               </button>
@@ -539,10 +646,11 @@ export default function App() {
 
         {route.page === 'shop' && (
           <CatalogSection
-            key={route.initialCategory ?? 'all'}
+            key={`${route.initialCategory ?? 'all'}-${route.initialSearch ?? ''}`}
             lang={lang}
             mode="shop"
             initialCategory={route.initialCategory}
+            initialSearch={route.initialSearch}
             products={products}
             reviews={reviews}
             wishlistIds={wishlistIds}
@@ -553,6 +661,20 @@ export default function App() {
             onAddToCart={(p, w) => handleAddToCart(p, w, 1)}
             onNavigate={navigate}
           />
+        )}
+
+        {route.page === 'how-to-order' && (
+          <HowToOrderPage lang={lang} onNavigate={navigate} />
+        )}
+
+        {route.page === 'contact' && <ContactPage lang={lang} onNavigate={navigate} />}
+
+        {route.page === 'login' && (
+          <LoginPage lang={lang} onLogin={handleLogin} onNavigate={navigate} />
+        )}
+
+        {route.page === 'signup' && (
+          <SignUpPage lang={lang} onSignUp={handleSignUp} onNavigate={navigate} />
         )}
 
         {route.page === 'product' && activeProduct && (
@@ -624,6 +746,14 @@ export default function App() {
           />
         )}
 
+        {route.page === 'how-to-order' && (
+          <HowToOrderPage lang={lang} onNavigate={navigate} />
+        )}
+
+        {route.page === 'contact' && (
+          <ContactPage lang={lang} onNavigate={navigate} />
+        )}
+
         {route.page === 'admin' && (
           <AdminDashboardPage
             lang={lang}
@@ -657,6 +787,15 @@ export default function App() {
           navigate({ page: 'checkout' });
         }}
         onNavigate={navigate}
+      />
+
+      <AuthModal
+        lang={lang}
+        isOpen={authModalOpen}
+        currentUser={currentUser}
+        onClose={() => setAuthModalOpen(false)}
+        onNavigate={navigate}
+        onLogout={handleLogout}
       />
 
       {/* Quiet Toast Feedback */}

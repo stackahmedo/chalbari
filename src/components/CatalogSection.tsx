@@ -19,6 +19,7 @@ interface CatalogSectionProps {
   products: RiceProduct[];
   reviews: ProductReview[];
   initialCategory?: RiceCategory;
+  initialSearch?: string;
   wishlistIds: string[];
   compareIds: string[];
   onToggleWishlist: (productId: string) => void;
@@ -48,6 +49,7 @@ export function CatalogSection({
   products,
   reviews,
   initialCategory = 'all',
+  initialSearch = '',
   wishlistIds,
   compareIds,
   onToggleWishlist,
@@ -56,7 +58,7 @@ export function CatalogSection({
   onAddToCart,
   onNavigate,
 }: CatalogSectionProps) {
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(initialSearch);
   const [category, setCategory] = useState<RiceCategory>(initialCategory);
   const [originFilter, setOriginFilter] = useState<string>('all');
   const [inStockOnly, setInStockOnly] = useState(false);
