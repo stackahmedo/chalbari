@@ -25,8 +25,6 @@ import {
   INITIAL_PROMO_CODES,
   INITIAL_REVIEWS,
   INITIAL_RICE_PRODUCTS,
-  INITIAL_SAMPLE_ORDERS,
-  INITIAL_SAVED_ADDRESSES,
   INITIAL_WHOLESALE_INQUIRIES,
 } from './data/products';
 import { formatWeight, UI_COPY } from './data/translations';
@@ -42,15 +40,20 @@ import { WholesalePage } from './components/WholesalePage';
 import { AdminDashboardPage } from './components/AdminDashboardPage';
 import { CartCheckoutDrawer } from './components/CartCheckoutDrawer';
 import { Footer } from './components/Footer';
+import { MobileBottomNav } from './components/MobileBottomNav';
+import { WhyChalbariPage } from './components/WhyChalbariPage';
+import { OffersPage } from './components/OffersPage';
+import { ContactPage } from './components/ContactPage';
+import { PolicyPage } from './components/PolicyPage';
 
 const STORAGE_KEYS = {
   lang: 'chalbari_lang_v3',
   products: 'chalbari_products_v6',
   cart: 'chalbari_cart_v2',
-  orders: 'chalbari_orders_v2',
+  orders: 'chalbari_orders_v3',
   reviews: 'chalbari_reviews_v2',
-  wishlist: 'chalbari_wishlist_v2',
-  addresses: 'chalbari_addresses_v2',
+  wishlist: 'chalbari_wishlist_v3',
+  addresses: 'chalbari_addresses_v3',
   promos: 'chalbari_promos_v2',
   wholesale: 'chalbari_wholesale_v2',
   cms: 'chalbari_cms_v2',
@@ -92,12 +95,19 @@ function parseHashToRoute(hash: string): AppRoute {
   if (clean.startsWith('product/')) {
     return { page: 'product', slug: clean.slice('product/'.length) };
   }
+  if (clean === 'offers') return { page: 'offers' };
+  if (clean === 'why-chalbari') return { page: 'why-chalbari' };
+  if (clean === 'contact') return { page: 'contact' };
+  if (clean === 'delivery-info') return { page: 'delivery-info' };
+  if (clean === 'return-policy') return { page: 'return-policy' };
+  if (clean === 'privacy') return { page: 'privacy' };
+  if (clean === 'terms') return { page: 'terms' };
   if (clean === 'checkout') return { page: 'checkout' };
   if (clean === 'track') return { page: 'track' };
   if (clean.startsWith('track/')) {
     return { page: 'track', orderId: clean.slice('track/'.length) };
   }
-  if (clean === 'account') return { page: 'account', tab: 'orders' };
+  if (clean === 'account') return { page: 'account', tab: 'profile' };
   if (clean === 'wholesale') return { page: 'wholesale' };
   if (clean === 'admin') return { page: 'admin' };
   return { page: 'home' };
@@ -111,6 +121,20 @@ function routeToHash(route: AppRoute): string {
       return '#shop';
     case 'product':
       return `#product/${route.slug}`;
+    case 'offers':
+      return '#offers';
+    case 'why-chalbari':
+      return '#why-chalbari';
+    case 'contact':
+      return '#contact';
+    case 'delivery-info':
+      return '#delivery-info';
+    case 'return-policy':
+      return '#return-policy';
+    case 'privacy':
+      return '#privacy';
+    case 'terms':
+      return '#terms';
     case 'checkout':
       return '#checkout';
     case 'track':
@@ -133,16 +157,16 @@ export default function App() {
   );
   const [cart, setCart] = useState<CartItem[]>(() => readStorage<CartItem[]>(STORAGE_KEYS.cart, []));
   const [orders, setOrders] = useState<OrderReceipt[]>(() =>
-    readStorage<OrderReceipt[]>(STORAGE_KEYS.orders, INITIAL_SAMPLE_ORDERS)
+    readStorage<OrderReceipt[]>(STORAGE_KEYS.orders, [])
   );
   const [reviews, setReviews] = useState<ProductReview[]>(() =>
     readStorage<ProductReview[]>(STORAGE_KEYS.reviews, INITIAL_REVIEWS)
   );
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
-    readStorage<string[]>(STORAGE_KEYS.wishlist, ['amon-full-fiber', 'dinajpur-chinigura'])
+    readStorage<string[]>(STORAGE_KEYS.wishlist, [])
   );
   const [savedAddresses, setSavedAddresses] = useState<SavedAddress[]>(() =>
-    readStorage<SavedAddress[]>(STORAGE_KEYS.addresses, INITIAL_SAVED_ADDRESSES)
+    readStorage<SavedAddress[]>(STORAGE_KEYS.addresses, [])
   );
   const [promos, setPromos] = useState<PromoCode[]>(() =>
     readStorage<PromoCode[]>(STORAGE_KEYS.promos, INITIAL_PROMO_CODES)
@@ -570,7 +594,7 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#F3FAF5] text-[#12261B] ${
+      className={`min-h-screen flex flex-col bg-[#FAF7F2] text-[#1E1916] ${
         lang === 'bn' ? 'lang-bn' : ''
       }`}
     >
@@ -578,28 +602,29 @@ export default function App() {
         lang={lang}
         route={route}
         cartCount={totalCartItems}
-        wishlistCount={wishlistIds.length}
         cms={cmsContent}
         account={account}
         onNavigate={navigate}
         onOpenCart={() => setCartOpen(true)}
+        onOpenSearch={() => navigate({ page: 'shop' })}
+        onSignOut={handleSignOut}
       />
 
       {/* Quiet Sub-Bar Language Switcher on non-Home pages so EN/বাংলা stays reachable everywhere */}
       {route.page !== 'home' && (
-        <div className="border-b border-[#CCE5D4] bg-[#F3FAF5]">
+        <div className="border-b border-[#E5DDD0] bg-[#FAF7F2]">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
-            <p className="text-xs text-[#4A6355]">{cmsContent.subBarText[lang]}</p>
+            <p className="text-xs text-[#655A52]">{cmsContent.subBarText[lang]}</p>
             <div
               role="group"
               aria-label="Language switcher"
-              className="inline-flex items-center p-0.5 rounded-lg bg-[#E6F4EA] border border-[#CCE5D4]"
+              className="inline-flex items-center p-0.5 rounded-lg bg-[#F3EDE2] border border-[#E5DDD0]"
             >
               <button
                 type="button"
                 onClick={() => setLang('en')}
                 className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer ${
-                  lang === 'en' ? 'bg-white text-[#12261B] shadow-xs' : 'text-[#4A6355]'
+                  lang === 'en' ? 'bg-white text-[#1E1916] shadow-xs' : 'text-[#655A52]'
                 }`}
               >
                 EN
@@ -608,7 +633,7 @@ export default function App() {
                 type="button"
                 onClick={() => setLang('bn')}
                 className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer ${
-                  lang === 'bn' ? 'bg-white text-[#12261B] shadow-xs' : 'text-[#4A6355]'
+                  lang === 'bn' ? 'bg-white text-[#1E1916] shadow-xs' : 'text-[#655A52]'
                 }`}
               >
                 বাংলা
@@ -641,10 +666,11 @@ export default function App() {
 
         {route.page === 'shop' && (
           <CatalogSection
-            key={route.initialCategory ?? 'all'}
+            key={`${route.initialCategory ?? 'all'}-${route.initialSearch ?? ''}`}
             lang={lang}
             mode="shop"
             initialCategory={route.initialCategory}
+            initialSearch={route.initialSearch}
             products={products}
             reviews={reviews}
             wishlistIds={wishlistIds}
@@ -656,6 +682,21 @@ export default function App() {
             onNavigate={navigate}
           />
         )}
+
+        {route.page === 'offers' && (
+          <OffersPage lang={lang} promos={promos} onNavigate={navigate} />
+        )}
+
+        {route.page === 'why-chalbari' && (
+          <WhyChalbariPage lang={lang} onNavigate={navigate} />
+        )}
+
+        {route.page === 'contact' && <ContactPage lang={lang} cms={cmsContent} />}
+
+        {(route.page === 'delivery-info' ||
+          route.page === 'return-policy' ||
+          route.page === 'privacy' ||
+          route.page === 'terms') && <PolicyPage lang={lang} type={route.page} />}
 
         {route.page === 'product' && activeProduct && (
           <ProductDetailPage
@@ -757,6 +798,15 @@ export default function App() {
 
       <Footer lang={lang} cms={cmsContent} onChangeLang={setLang} onNavigate={navigate} />
 
+      <MobileBottomNav
+        lang={lang}
+        route={route}
+        cartCount={totalCartItems}
+        onNavigate={navigate}
+        onOpenCart={() => setCartOpen(true)}
+        onOpenSearch={() => navigate({ page: 'shop' })}
+      />
+
       <CartCheckoutDrawer
         lang={lang}
         isOpen={cartOpen}
@@ -777,7 +827,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-[#12261B] text-white text-xs sm:text-sm px-4 py-3 rounded-lg shadow-lg border border-white/10 max-w-sm"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-[#1E1916] text-white text-xs sm:text-sm px-4 py-3 rounded-lg shadow-lg border border-white/10 max-w-sm"
         >
           <span className="truncate">{toast.text}</span>
           {toast.actionLabel && toast.onAction && (
@@ -788,7 +838,7 @@ export default function App() {
                 setToast(null);
                 action?.();
               }}
-              className="text-xs font-semibold text-[#A7D7BE] hover:text-white underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
+              className="text-xs font-semibold text-[#D6CBB8] hover:text-white underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {toast.actionLabel}
             </button>

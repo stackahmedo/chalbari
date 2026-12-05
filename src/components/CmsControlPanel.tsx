@@ -36,14 +36,14 @@ function LocalizedInputs({
   onChange: (next: LocalizedText) => void;
 }) {
   const inputClass =
-    'w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg text-[#12261B] focus:outline-none focus:border-[#257D4C]';
+    'w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg text-[#1E1916] focus:outline-none focus:border-[#3B281E]';
 
   return (
     <div className="space-y-1.5">
-      <p className="text-xs font-medium text-[#4A6355]">{label}</p>
+      <p className="text-xs font-medium text-[#655A52]">{label}</p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         <div>
-          <span className="block text-[11px] text-[#4A6355] mb-1">English</span>
+          <span className="block text-[11px] text-[#655A52] mb-1">English</span>
           {multiline ? (
             <textarea
               rows={2}
@@ -61,7 +61,7 @@ function LocalizedInputs({
           )}
         </div>
         <div>
-          <span className="block text-[11px] text-[#4A6355] mb-1">বাংলা</span>
+          <span className="block text-[11px] text-[#655A52] mb-1">বাংলা</span>
           {multiline ? (
             <textarea
               rows={2}
@@ -139,7 +139,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
   return (
     <div className="space-y-6">
       {/* Top Action Bar */}
-      <div className="bg-white rounded-xl border border-[#CCE5D4] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-white rounded-xl border border-[#E5DDD0] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
@@ -156,8 +156,8 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
               onClick={() => setSection(item.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 section === item.id
-                  ? 'bg-[#DFF2E5] text-[#257D4C] border border-[#257D4C]/30'
-                  : 'text-[#4A6355] hover:bg-[#F3FAF5]'
+                  ? 'bg-[#EFE7DB] text-[#3B281E] border border-[#3B281E]/30'
+                  : 'text-[#655A52] hover:bg-[#FAF7F2]'
               }`}
             >
               {item.label}
@@ -169,7 +169,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
           <button
             type="button"
             onClick={onResetCms}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#CCE5D4] bg-[#F3FAF5] hover:bg-[#E6F4EA] text-xs font-medium text-[#4A6355] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] hover:bg-[#F3EDE2] text-xs font-medium text-[#655A52] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'Reset Defaults' : 'ডিফল্ট'}</span>
@@ -178,7 +178,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
             type="button"
             onClick={handleSave}
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white transition-colors cursor-pointer ${
-              isDirty ? 'bg-[#257D4C] hover:bg-[#1D663D]' : 'bg-[#257D4C]/80 hover:bg-[#257D4C]'
+              isDirty ? 'bg-[#3B281E] hover:bg-[#261912]' : 'bg-[#3B281E]/80 hover:bg-[#3B281E]'
             }`}
           >
             <Save className="w-3.5 h-3.5" />
@@ -198,8 +198,8 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
       {/* SECTION: HERO & MILL RATES */}
       {section === 'hero' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-5">
-            <h2 className="text-base font-semibold text-[#12261B]">
+          <div className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-5">
+            <h2 className="text-base font-semibold text-[#1E1916]">
               {lang === 'en' ? 'Hero Banner Copy & Media' : 'হিরো ব্যানার ও ছবি'}
             </h2>
             <LocalizedInputs
@@ -235,7 +235,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#4A6355] mb-1">
+              <label className="block text-xs font-medium text-[#655A52] mb-1">
                 {lang === 'en' ? 'Hero Background Image URL' : 'হিরো ব্যাকগ্রাউন্ড ছবির লিংক'}
               </label>
               <input
@@ -244,14 +244,14 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
                 onChange={(e) =>
                   setDraft({ ...draft, hero: { ...draft.hero, image: e.target.value } })
                 }
-                className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg text-[#12261B]"
+                className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg text-[#1E1916]"
               />
             </div>
           </div>
 
           {/* Direct Mill Rates Panel */}
-          <div className="bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-5">
-            <h2 className="text-base font-semibold text-[#12261B]">
+          <div className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-5">
+            <h2 className="text-base font-semibold text-[#1E1916]">
               {lang === 'en' ? 'Featured Direct Mill Rates' : 'আজকের সরাসরি মিল দর কার্ড'}
             </h2>
             <LocalizedInputs
@@ -265,10 +265,10 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
               {draft.hero.featuredPicks.map((pick, idx) => (
                 <div
                   key={idx}
-                  className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-3.5 rounded-lg bg-[#F3FAF5] border border-[#CCE5D4]"
+                  className="grid grid-cols-1 sm:grid-cols-4 gap-3 p-3.5 rounded-lg bg-[#FAF7F2] border border-[#E5DDD0]"
                 >
                   <div>
-                    <label className="block text-[11px] text-[#4A6355] mb-1">Category</label>
+                    <label className="block text-[11px] text-[#655A52] mb-1">Category</label>
                     <select
                       value={pick.category}
                       onChange={(e) => {
@@ -276,7 +276,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
                         next[idx] = { ...pick, category: e.target.value as RiceCategory };
                         setDraft({ ...draft, hero: { ...draft.hero, featuredPicks: next } });
                       }}
-                      className="w-full px-2.5 py-2 text-xs bg-white border border-[#CCE5D4] rounded-md"
+                      className="w-full px-2.5 py-2 text-xs bg-white border border-[#E5DDD0] rounded-md"
                     >
                       {RICE_CATEGORIES.map((c) => (
                         <option key={c.value} value={c.value}>
@@ -286,7 +286,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#4A6355] mb-1">Name (EN)</label>
+                    <label className="block text-[11px] text-[#655A52] mb-1">Name (EN)</label>
                     <input
                       type="text"
                       value={pick.name.en}
@@ -295,11 +295,11 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
                         next[idx] = { ...pick, name: { ...pick.name, en: e.target.value } };
                         setDraft({ ...draft, hero: { ...draft.hero, featuredPicks: next } });
                       }}
-                      className="w-full px-2.5 py-2 text-xs bg-white border border-[#CCE5D4] rounded-md"
+                      className="w-full px-2.5 py-2 text-xs bg-white border border-[#E5DDD0] rounded-md"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#4A6355] mb-1">Name (বাংলা)</label>
+                    <label className="block text-[11px] text-[#655A52] mb-1">Name (বাংলা)</label>
                     <input
                       type="text"
                       value={pick.name.bn}
@@ -308,11 +308,11 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
                         next[idx] = { ...pick, name: { ...pick.name, bn: e.target.value } };
                         setDraft({ ...draft, hero: { ...draft.hero, featuredPicks: next } });
                       }}
-                      className="w-full px-2.5 py-2 text-xs bg-white border border-[#CCE5D4] rounded-md"
+                      className="w-full px-2.5 py-2 text-xs bg-white border border-[#E5DDD0] rounded-md"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] text-[#4A6355] mb-1">Rate (৳/kg)</label>
+                    <label className="block text-[11px] text-[#655A52] mb-1">Rate (৳/kg)</label>
                     <input
                       type="number"
                       min={1}
@@ -322,7 +322,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
                         next[idx] = { ...pick, rateBdt: Math.max(1, Number(e.target.value) || 1) };
                         setDraft({ ...draft, hero: { ...draft.hero, featuredPicks: next } });
                       }}
-                      className="w-full px-2.5 py-2 text-xs tabular-nums bg-white border border-[#CCE5D4] rounded-md"
+                      className="w-full px-2.5 py-2 text-xs tabular-nums bg-white border border-[#E5DDD0] rounded-md"
                     />
                   </div>
                 </div>
@@ -331,17 +331,17 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
           </div>
 
           {/* 4-Column Trust Strip */}
-          <div className="bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#12261B]">
+          <div className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-4">
+            <h2 className="text-base font-semibold text-[#1E1916]">
               {lang === 'en' ? 'Trust & Value Strip (4 Columns)' : 'ভ্যালু স্ট্রিপ (৪ কলাম)'}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {draft.hero.trustStrip.map((item, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-lg bg-[#F3FAF5] border border-[#CCE5D4] space-y-3"
+                  className="p-4 rounded-lg bg-[#FAF7F2] border border-[#E5DDD0] space-y-3"
                 >
-                  <p className="text-xs font-semibold text-[#257D4C]">Column {idx + 1}</p>
+                  <p className="text-xs font-semibold text-[#3B281E]">Column {idx + 1}</p>
                   <LocalizedInputs
                     label="Title"
                     value={item.label}
@@ -369,8 +369,8 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
 
       {/* SECTION: BRAND & ANNOUNCEMENT */}
       {section === 'banner' && (
-        <div className="bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-6">
-          <h2 className="text-base font-semibold text-[#12261B]">
+        <div className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-6">
+          <h2 className="text-base font-semibold text-[#1E1916]">
             {lang === 'en' ? 'Brand Wordmark & Announcement Bar' : 'ব্র্যান্ড ও ঘোষণা বার'}
           </h2>
 
@@ -380,13 +380,13 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
             onChange={(brand) => setDraft({ ...draft, brand })}
           />
 
-          <div className="pt-4 border-t border-[#CCE5D4] space-y-4">
+          <div className="pt-4 border-t border-[#E5DDD0] space-y-4">
             <div className="flex items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold text-[#12261B]">
+                <p className="text-sm font-semibold text-[#1E1916]">
                   {lang === 'en' ? 'Top Announcement Bar' : 'শীর্ষ ঘোষণা বার'}
                 </p>
-                <p className="text-xs text-[#4A6355]">
+                <p className="text-xs text-[#655A52]">
                   {lang === 'en'
                     ? 'Show a slim dark-green promo or harvest notice above the header.'
                     : 'হেডারের উপরে প্রোমো বা নতুন ফসলের ঘোষণা দেখান।'}
@@ -405,8 +405,8 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
                 }
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
                   draft.announcement.enabled
-                    ? 'bg-[#DFF2E5] text-[#257D4C] border-[#257D4C]/30'
-                    : 'bg-[#F3FAF5] text-[#4A6355] border-[#CCE5D4]'
+                    ? 'bg-[#EFE7DB] text-[#3B281E] border-[#3B281E]/30'
+                    : 'bg-[#FAF7F2] text-[#655A52] border-[#E5DDD0]'
                 }`}
               >
                 {draft.announcement.enabled
@@ -428,7 +428,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
             />
           </div>
 
-          <div className="pt-4 border-t border-[#CCE5D4]">
+          <div className="pt-4 border-t border-[#E5DDD0]">
             <LocalizedInputs
               label={lang === 'en' ? 'Sub-Page Utility Bar Text' : 'অন্যান্য পেজের সাব-বার লেখা'}
               value={draft.subBarText}
@@ -441,8 +441,8 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
       {/* SECTION: SOURCING & TESTIMONIALS */}
       {section === 'sourcing' && (
         <div className="space-y-6">
-          <div className="bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-5">
-            <h2 className="text-base font-semibold text-[#12261B]">
+          <div className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-5">
+            <h2 className="text-base font-semibold text-[#1E1916]">
               {lang === 'en' ? 'Sourcing Section Header & Steps' : 'উৎস পরিচিতি ও ধাপসমূহ'}
             </h2>
             <LocalizedInputs
@@ -463,9 +463,9 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
               {draft.sourcing.steps.map((step, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-lg bg-[#F3FAF5] border border-[#CCE5D4] space-y-3"
+                  className="p-4 rounded-lg bg-[#FAF7F2] border border-[#E5DDD0] space-y-3"
                 >
-                  <p className="text-xs font-semibold text-[#9A6B2F]">Step {step.index}</p>
+                  <p className="text-xs font-semibold text-[#8C6239]">Step {step.index}</p>
                   <LocalizedInputs
                     label="Step Title"
                     value={step.title}
@@ -490,17 +490,17 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-4">
-            <h2 className="text-base font-semibold text-[#12261B]">
+          <div className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-4">
+            <h2 className="text-base font-semibold text-[#1E1916]">
               {lang === 'en' ? 'Customer Testimonials' : 'ক্রেতাদের মতামত'}
             </h2>
             <div className="space-y-4">
               {draft.sourcing.testimonials.map((t, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-lg bg-[#F3FAF5] border border-[#CCE5D4] space-y-3"
+                  className="p-4 rounded-lg bg-[#FAF7F2] border border-[#E5DDD0] space-y-3"
                 >
-                  <p className="text-xs font-semibold text-[#257D4C]">Testimonial {idx + 1}</p>
+                  <p className="text-xs font-semibold text-[#3B281E]">Testimonial {idx + 1}</p>
                   <LocalizedInputs
                     label="Quote"
                     value={t.quote}
@@ -547,8 +547,8 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
 
       {/* SECTION: FOOTER & SUPPORT */}
       {section === 'footer' && (
-        <div className="bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-5">
-          <h2 className="text-base font-semibold text-[#12261B]">
+        <div className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-5">
+          <h2 className="text-base font-semibold text-[#1E1916]">
             {lang === 'en' ? 'Footer Copy & Support Info' : 'ফুটার ও যোগাযোগ তথ্য'}
           </h2>
           <LocalizedInputs
@@ -586,11 +586,11 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
 
       {/* SECTION: IMPORT / EXPORT */}
       {section === 'backup' && (
-        <div className="bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-4">
-          <h2 className="text-base font-semibold text-[#12261B]">
+        <div className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-4">
+          <h2 className="text-base font-semibold text-[#1E1916]">
             {lang === 'en' ? 'CMS Content Backup & Restore' : 'সিএমএস ব্যাকআপ ও রিস্টোর'}
           </h2>
-          <p className="text-sm text-[#4A6355]">
+          <p className="text-sm text-[#655A52]">
             {lang === 'en'
               ? 'Export your storefront content configuration as JSON, or import a previously saved JSON file.'
               : 'আপনার স্টোরের কনটেন্ট JSON হিসেবে ডাউনলোড করুন অথবা সংরক্ষিত JSON ফাইল আপলোড করুন।'}
@@ -599,12 +599,12 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-xs font-semibold cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>{lang === 'en' ? 'Export CMS JSON' : 'JSON ডাউনলোড'}</span>
             </button>
-            <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#CCE5D4] bg-[#F3FAF5] hover:bg-[#E6F4EA] text-[#12261B] text-xs font-semibold cursor-pointer">
+            <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] hover:bg-[#F3EDE2] text-[#1E1916] text-xs font-semibold cursor-pointer">
               <Upload className="w-4 h-4" />
               <span>{lang === 'en' ? 'Import CMS JSON' : 'JSON আপলোড'}</span>
               <input

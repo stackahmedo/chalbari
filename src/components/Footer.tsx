@@ -10,100 +10,121 @@ interface FooterProps {
 
 export function Footer({ lang, cms, onChangeLang, onNavigate }: FooterProps) {
   return (
-    <footer className="border-t border-[#CCE5D4] bg-white">
+    <footer className="border-t border-[#E5DDD0] bg-white pb-16 md:pb-0">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#CCE5D4]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-[#E5DDD0]">
           <div className="md:col-span-4">
             <button
               type="button"
               onClick={() => onNavigate({ page: 'home' })}
-              className="font-serif text-xl font-semibold text-[#12261B] cursor-pointer"
+              className="font-serif text-xl font-semibold text-[#1E1916] cursor-pointer"
             >
               {cms.brand[lang]}
             </button>
-            <p className="mt-3 text-sm leading-relaxed text-[#4A6355] max-w-sm">
+            <p className="mt-3 text-sm leading-relaxed text-[#655A52] max-w-sm">
               {cms.footer.tagline[lang]}
             </p>
           </div>
 
-          <div className="md:col-span-2 space-y-2.5 text-sm text-[#4A6355]">
-            <p className="text-xs font-semibold text-[#12261B]">
+          <div className="md:col-span-2 space-y-2.5 text-sm text-[#655A52]">
+            <p className="text-xs font-semibold text-[#1E1916]">
               {lang === 'en' ? 'Shop' : 'স্টোর'}
             </p>
             <div className="flex flex-col gap-2">
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'shop', initialCategory: 'all' })}
-                className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
+                className="text-left hover:text-[#1E1916] transition-colors w-fit cursor-pointer"
               >
-                {lang === 'en' ? 'All Rice' : 'সব চাল'}
+                {lang === 'en' ? 'All Rice' : 'সকল চাল'}
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate({ page: 'shop', initialCategory: 'fiber' })}
-                className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
+                onClick={() => onNavigate({ page: 'offers' })}
+                className="text-left hover:text-[#1E1916] transition-colors w-fit cursor-pointer"
               >
-                {UI_COPY.catalog.categories.fiber[lang]}
+                {lang === 'en' ? 'Special Offers' : 'বিশেষ অফার'}
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate({ page: 'shop', initialCategory: 'miniket' })}
-                className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
+                onClick={() => onNavigate({ page: 'why-chalbari' })}
+                className="text-left hover:text-[#1E1916] transition-colors w-fit cursor-pointer"
               >
-                {UI_COPY.catalog.categories.miniket[lang]}
+                {lang === 'en' ? 'Why Chalbari' : 'কেন চালবাড়ি'}
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate({ page: 'shop', initialCategory: 'chinigura' })}
-                className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
+                onClick={() => onNavigate({ page: 'wholesale' })}
+                className="text-left hover:text-[#1E1916] transition-colors w-fit cursor-pointer"
               >
-                {UI_COPY.catalog.categories.chinigura[lang]}
+                {lang === 'en' ? 'Wholesale & Corporate' : 'পাইকারি ও কর্পোরেট'}
               </button>
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-2.5 text-sm text-[#4A6355]">
-            <p className="text-xs font-semibold text-[#12261B]">
-              {lang === 'en' ? 'Customer Care' : 'গ্রাহক সেবা'}
+          <div className="md:col-span-3 space-y-2.5 text-sm text-[#655A52]">
+            <p className="text-xs font-semibold text-[#1E1916]">
+              {lang === 'en' ? 'Customer Care & Policies' : 'গ্রাহক সেবা ও নীতিমালা'}
             </p>
             <div className="flex flex-col gap-2">
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'track' })}
-                className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
+                className="text-left hover:text-[#1E1916] transition-colors w-fit cursor-pointer"
               >
-                {lang === 'en' ? 'Track Order' : 'অর্ডার ট্র্যাক করুন'}
+                {lang === 'en' ? 'Order Status' : 'অর্ডারের অবস্থা'}
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate({ page: 'wholesale' })}
-                className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
+                onClick={() => onNavigate({ page: 'delivery-info' })}
+                className="text-left hover:text-[#1E1916] transition-colors w-fit cursor-pointer"
               >
-                {lang === 'en' ? 'Wholesale & B2B' : 'পাইকারি ও কর্পোরেট'}
+                {lang === 'en' ? 'Delivery Information' : 'ডেলিভারি তথ্য'}
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate({ page: 'account', tab: 'orders' })}
-                className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
+                onClick={() => onNavigate({ page: 'return-policy' })}
+                className="text-left hover:text-[#1E1916] transition-colors w-fit cursor-pointer"
               >
-                {lang === 'en' ? 'My Account & Wishlist' : 'অ্যাকাউন্ট ও পছন্দতালিকা'}
+                {lang === 'en' ? 'Return & Refund Policy' : 'রিটার্ন ও রিফান্ড নীতি'}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate({ page: 'privacy' })}
+                className="text-left hover:text-[#1E1916] transition-colors w-fit cursor-pointer"
+              >
+                {lang === 'en' ? 'Privacy Policy' : 'গোপনীয়তা নীতি'}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate({ page: 'terms' })}
+                className="text-left hover:text-[#1E1916] transition-colors w-fit cursor-pointer"
+              >
+                {lang === 'en' ? 'Terms & Conditions' : 'শর্তাবলি'}
               </button>
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-2.5 text-sm text-[#4A6355]">
-            <p className="text-xs font-semibold text-[#12261B]">
+          <div className="md:col-span-3 space-y-2.5 text-sm text-[#655A52]">
+            <p className="text-xs font-semibold text-[#1E1916]">
               {lang === 'en' ? 'Dispatch & Support' : 'ডেলিভারি ও সহায়তা'}
             </p>
             <p>{cms.footer.hours[lang]}</p>
-            <p className="tabular-nums text-[#12261B] font-medium">
+            <p className="tabular-nums text-[#1E1916] font-medium">
               {cms.footer.support[lang]}
             </p>
-            <div className="pt-2">
+            <div className="pt-2 flex flex-col gap-2">
+              <button
+                type="button"
+                onClick={() => onNavigate({ page: 'contact' })}
+                className="text-left text-xs font-medium text-[#3B281E] hover:underline underline-offset-4 cursor-pointer w-fit"
+              >
+                {lang === 'en' ? 'Contact Us' : 'যোগাযোগ করুন'}
+              </button>
               <button
                 type="button"
                 onClick={() => onChangeLang(lang === 'en' ? 'bn' : 'en')}
-                className="text-xs font-medium text-[#257D4C] underline underline-offset-4 hover:text-[#1D663D] cursor-pointer"
+                className="text-left text-xs font-medium text-[#3B281E] underline underline-offset-4 hover:text-[#1E1916] cursor-pointer w-fit"
               >
                 {lang === 'en' ? 'বাংলা সংস্করণে দেখুন' : 'Switch to English'}
               </button>
@@ -111,7 +132,7 @@ export function Footer({ lang, cms, onChangeLang, onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#4A6355]">
+        <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#655A52]">
           <p>{cms.footer.copyright[lang]}</p>
           <p>{cms.footer.promoHint[lang]}</p>
         </div>

@@ -5,16 +5,16 @@
   --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
   --font-bn: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
 
-  --color-canvas: #F3FAF5;
+  --color-canvas: #FAF7F2;
   --color-surface: #FFFFFF;
-  --color-surface-muted: #E6F4EA;
-  --color-hairline: #CCE5D4;
-  --color-ink: #12261B;
-  --color-ink-muted: #4A6355;
-  --color-paddy: #257D4C;
-  --color-paddy-hover: #1D663D;
-  --color-paddy-tint: #DFF2E5;
-  --color-husk: #9A6B2F;
+  --color-surface-muted: #F3EDE2;
+  --color-hairline: #E5DDD0;
+  --color-ink: #1E1916;
+  --color-ink-muted: #655A52;
+  --color-paddy: #3B281E;
+  --color-paddy-hover: #261912;
+  --color-paddy-tint: #EFE7DB;
+  --color-husk: #8C6239;
 }
 
 @layer base {

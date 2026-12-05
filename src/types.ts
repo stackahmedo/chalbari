@@ -7,8 +7,15 @@ export interface LocalizedText {
 
 export type AppRoute =
   | { page: 'home' }
-  | { page: 'shop'; initialCategory?: RiceCategory }
+  | { page: 'shop'; initialCategory?: RiceCategory; initialSearch?: string }
   | { page: 'product'; slug: string }
+  | { page: 'offers' }
+  | { page: 'why-chalbari' }
+  | { page: 'contact' }
+  | { page: 'delivery-info' }
+  | { page: 'return-policy' }
+  | { page: 'privacy' }
+  | { page: 'terms' }
   | { page: 'checkout' }
   | { page: 'track'; orderId?: string }
   | { page: 'account'; tab?: 'profile' | 'orders' | 'wishlist' | 'addresses' }

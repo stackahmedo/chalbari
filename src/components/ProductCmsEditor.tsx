@@ -41,14 +41,14 @@ export function ProductCmsEditor({
 
   if (!draft) {
     return (
-      <div className="bg-white rounded-xl border border-[#CCE5D4] p-8 text-center text-sm text-[#4A6355]">
+      <div className="bg-white rounded-xl border border-[#E5DDD0] p-8 text-center text-sm text-[#655A52]">
         {lang === 'en' ? 'No products available to edit.' : 'সম্পাদনা করার জন্য কোনো পণ্য নেই।'}
       </div>
     );
   }
 
   const inputClass =
-    'w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg text-[#12261B] focus:outline-none focus:border-[#257D4C]';
+    'w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg text-[#1E1916] focus:outline-none focus:border-[#3B281E]';
 
   const updatePackPrice = (weightKg: number, priceBdt: number) => {
     const safePrice = Math.max(50, Math.round(priceBdt) || 50);
@@ -63,24 +63,24 @@ export function ProductCmsEditor({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Left: Product Selector List */}
-      <div className="lg:col-span-4 bg-white rounded-xl border border-[#CCE5D4] p-3 h-fit max-h-[680px] overflow-y-auto divide-y divide-[#E6F4EA]">
+      <div className="lg:col-span-4 bg-white rounded-xl border border-[#E5DDD0] p-3 h-fit max-h-[680px] overflow-y-auto divide-y divide-[#F3EDE2]">
         {products.map((p) => (
           <button
             key={p.id}
             type="button"
             onClick={() => setSelectedId(p.id)}
             className={`w-full text-left p-3 rounded-lg transition-colors flex items-center gap-3 cursor-pointer ${
-              draft.id === p.id ? 'bg-[#DFF2E5] text-[#12261B]' : 'hover:bg-[#F3FAF5]'
+              draft.id === p.id ? 'bg-[#EFE7DB] text-[#1E1916]' : 'hover:bg-[#FAF7F2]'
             }`}
           >
             <img
               src={p.image}
               alt={p.name[lang]}
-              className="w-11 h-11 rounded-md object-cover border border-[#CCE5D4] shrink-0 bg-[#E6F4EA]"
+              className="w-11 h-11 rounded-md object-cover border border-[#E5DDD0] shrink-0 bg-[#F3EDE2]"
             />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-[#12261B] truncate">{p.name[lang]}</p>
-              <p className="text-xs text-[#4A6355] truncate tabular-nums">
+              <p className="text-sm font-semibold text-[#1E1916] truncate">{p.name[lang]}</p>
+              <p className="text-xs text-[#655A52] truncate tabular-nums">
                 {p.origin[lang]} · {formatBDT(p.packs[0]?.priceBdt ?? 0, lang)}
               </p>
             </div>
@@ -89,13 +89,13 @@ export function ProductCmsEditor({
       </div>
 
       {/* Right: Full Product CMS Form */}
-      <div className="lg:col-span-8 bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#CCE5D4]">
+      <div className="lg:col-span-8 bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E5DDD0]">
           <div>
-            <p className="text-xs font-medium text-[#257D4C]">
+            <p className="text-xs font-medium text-[#3B281E]">
               {lang === 'en' ? 'Editing Product Content' : 'পণ্যের কনটেন্ট সম্পাদনা'}
             </p>
-            <h2 className="font-serif text-xl font-semibold text-[#12261B]">
+            <h2 className="font-serif text-xl font-semibold text-[#1E1916]">
               {draft.name[lang]}
             </h2>
           </div>
@@ -117,7 +117,7 @@ export function ProductCmsEditor({
             <button
               type="button"
               onClick={() => onSaveProduct(draft)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-xs font-semibold cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>{lang === 'en' ? 'Save Product' : 'সংরক্ষণ করুন'}</span>
@@ -128,7 +128,7 @@ export function ProductCmsEditor({
         {/* Name & Tagline */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Name (English)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Name (English)</label>
             <input
               type="text"
               value={draft.name.en}
@@ -137,7 +137,7 @@ export function ProductCmsEditor({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Name (বাংলা)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Name (বাংলা)</label>
             <input
               type="text"
               value={draft.name.bn}
@@ -146,7 +146,7 @@ export function ProductCmsEditor({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Tagline (English)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Tagline (English)</label>
             <input
               type="text"
               value={draft.tagline.en}
@@ -157,7 +157,7 @@ export function ProductCmsEditor({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Tagline (বাংলা)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Tagline (বাংলা)</label>
             <input
               type="text"
               value={draft.tagline.bn}
@@ -172,7 +172,7 @@ export function ProductCmsEditor({
         {/* Description */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Description (English)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Description (English)</label>
             <textarea
               rows={3}
               value={draft.description.en}
@@ -183,7 +183,7 @@ export function ProductCmsEditor({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Description (বাংলা)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Description (বাংলা)</label>
             <textarea
               rows={3}
               value={draft.description.bn}
@@ -198,7 +198,7 @@ export function ProductCmsEditor({
         {/* Category, Fiber Score, Image URL */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Category</label>
+            <label className="block text-xs text-[#655A52] mb-1">Category</label>
             <select
               value={draft.category}
               onChange={(e) =>
@@ -214,7 +214,7 @@ export function ProductCmsEditor({
             </select>
           </div>
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Fiber Score (0–100)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Fiber Score (0–100)</label>
             <input
               type="number"
               min={0}
@@ -230,7 +230,7 @@ export function ProductCmsEditor({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Stock (Sacks)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Stock (Sacks)</label>
             <input
               type="number"
               min={0}
@@ -245,7 +245,7 @@ export function ProductCmsEditor({
         </div>
 
         <div>
-          <label className="block text-xs text-[#4A6355] mb-1">Product Image URL</label>
+          <label className="block text-xs text-[#655A52] mb-1">Product Image URL</label>
           <input
             type="text"
             value={draft.image}
@@ -257,7 +257,7 @@ export function ProductCmsEditor({
         {/* Origin & Harvest */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Origin (EN)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Origin (EN)</label>
             <input
               type="text"
               value={draft.origin.en}
@@ -268,7 +268,7 @@ export function ProductCmsEditor({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Origin (বাংলা)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Origin (বাংলা)</label>
             <input
               type="text"
               value={draft.origin.bn}
@@ -279,7 +279,7 @@ export function ProductCmsEditor({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Diet / Highlight Badge (EN)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Diet / Highlight Badge (EN)</label>
             <input
               type="text"
               value={draft.dietNote.en}
@@ -290,7 +290,7 @@ export function ProductCmsEditor({
             />
           </div>
           <div>
-            <label className="block text-xs text-[#4A6355] mb-1">Diet / Highlight Badge (বাংলা)</label>
+            <label className="block text-xs text-[#655A52] mb-1">Diet / Highlight Badge (বাংলা)</label>
             <input
               type="text"
               value={draft.dietNote.bn}
@@ -303,14 +303,14 @@ export function ProductCmsEditor({
         </div>
 
         {/* Pack Pricing */}
-        <div className="pt-2 border-t border-[#CCE5D4]">
-          <p className="text-xs font-semibold text-[#12261B] mb-3">
+        <div className="pt-2 border-t border-[#E5DDD0]">
+          <p className="text-xs font-semibold text-[#1E1916] mb-3">
             {lang === 'en' ? 'Pack Pricing (BDT ৳)' : 'বস্তার মূল্য (টাকা ৳)'}
           </p>
           <div className="grid grid-cols-3 gap-3">
             {draft.packs.map((pack) => (
               <div key={pack.weightKg}>
-                <label className="block text-[11px] text-[#4A6355] mb-1">
+                <label className="block text-[11px] text-[#655A52] mb-1">
                   {pack.weightKg} kg Sack
                 </label>
                 <input

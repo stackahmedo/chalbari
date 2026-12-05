@@ -85,11 +85,11 @@ export function ProductDetailPage({
     <div className="py-8 sm:py-12">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#4A6355] mb-6">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#655A52] mb-6">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'shop' })}
-            className="inline-flex items-center gap-1.5 hover:text-[#12261B] cursor-pointer"
+            className="inline-flex items-center gap-1.5 hover:text-[#1E1916] cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{lang === 'en' ? 'Back to Shop' : 'চাল সম্ভারে ফিরুন'}</span>
@@ -97,7 +97,7 @@ export function ProductDetailPage({
           <span aria-hidden="true">/</span>
           <span>{UI_COPY.catalog.categories[product.category][lang]}</span>
           <span aria-hidden="true">/</span>
-          <span className="text-[#12261B] font-medium truncate">{product.name[lang]}</span>
+          <span className="text-[#1E1916] font-medium truncate">{product.name[lang]}</span>
         </nav>
 
         {/* Contiguous Two-Column PDP */}
@@ -108,37 +108,37 @@ export function ProductDetailPage({
               src={product.image}
               alt={product.name[lang]}
               title={product.name[lang]}
-              className="w-full aspect-[4/3] rounded-xl border border-[#CCE5D4]"
+              className="w-full aspect-[4/3] rounded-xl border border-[#E5DDD0]"
               imgClassName={product.imagePositionClass ?? ''}
             />
 
             {/* Kitchen & Cooking Guide Card */}
-            <div className="bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-4">
-              <h2 className="text-sm font-semibold text-[#12261B]">
+            <div className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-4">
+              <h2 className="text-sm font-semibold text-[#1E1916]">
                 {UI_COPY.detail.cookingGuide[lang]}
               </h2>
               <dl className="grid grid-cols-3 gap-4 text-xs">
                 <div>
-                  <dt className="text-[#4A6355]">{UI_COPY.detail.waterRatio[lang]}</dt>
-                  <dd className="mt-1 font-semibold text-[#12261B]">{product.waterRatio[lang]}</dd>
+                  <dt className="text-[#655A52]">{UI_COPY.detail.waterRatio[lang]}</dt>
+                  <dd className="mt-1 font-semibold text-[#1E1916]">{product.waterRatio[lang]}</dd>
                 </div>
                 <div>
-                  <dt className="text-[#4A6355]">{UI_COPY.detail.soakTime[lang]}</dt>
-                  <dd className="mt-1 font-semibold text-[#12261B]">{product.soakTime[lang]}</dd>
+                  <dt className="text-[#655A52]">{UI_COPY.detail.soakTime[lang]}</dt>
+                  <dd className="mt-1 font-semibold text-[#1E1916]">{product.soakTime[lang]}</dd>
                 </div>
                 <div>
-                  <dt className="text-[#4A6355]">{UI_COPY.detail.cookTime[lang]}</dt>
-                  <dd className="mt-1 font-semibold text-[#12261B]">{product.cookTime[lang]}</dd>
+                  <dt className="text-[#655A52]">{UI_COPY.detail.cookTime[lang]}</dt>
+                  <dd className="mt-1 font-semibold text-[#1E1916]">{product.cookTime[lang]}</dd>
                 </div>
               </dl>
-              <div className="pt-3 border-t border-[#CCE5D4] space-y-2 text-xs leading-relaxed">
-                <p className="text-[#4A6355]">
-                  <span className="font-semibold text-[#12261B]">
+              <div className="pt-3 border-t border-[#E5DDD0] space-y-2 text-xs leading-relaxed">
+                <p className="text-[#655A52]">
+                  <span className="font-semibold text-[#1E1916]">
                     {UI_COPY.detail.bestFor[lang]}:{' '}
                   </span>
                   {product.bestFor[lang]}
                 </p>
-                <p className="text-[#257D4C] bg-[#DFF2E5] rounded-lg px-3.5 py-2.5">
+                <p className="text-[#3B281E] bg-[#EFE7DB] rounded-lg px-3.5 py-2.5">
                   {product.cookingTip[lang]}
                 </p>
               </div>
@@ -146,40 +146,40 @@ export function ProductDetailPage({
           </div>
 
           {/* Right Contiguous Purchase Module */}
-          <div className="lg:col-span-6 bg-white rounded-xl border border-[#CCE5D4] p-6 sm:p-8 space-y-6">
+          <div className="lg:col-span-6 bg-white rounded-xl border border-[#E5DDD0] p-6 sm:p-8 space-y-6">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4A6355]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#655A52]">
                 <span>
                   {product.origin[lang]} · {product.harvestSeason[lang]} · {product.dietNote[lang]}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[#12261B] font-medium tabular-nums">
-                  <Star className="w-3.5 h-3.5 fill-[#9A6B2F] text-[#9A6B2F]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 text-[#1E1916] font-medium tabular-nums">
+                  <Star className="w-3.5 h-3.5 fill-[#8C6239] text-[#8C6239]" aria-hidden="true" />
                   {toLocaleDigits(summary.average, lang)} (
                   {toLocaleDigits(summary.count, lang)}{' '}
                   {lang === 'en' ? 'reviews' : 'রিভিউ'})
                 </span>
               </div>
 
-              <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#12261B]">
+              <h1 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-[#1E1916]">
                 {product.name[lang]}
               </h1>
-              <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#4A6355]">
+              <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#655A52]">
                 {product.description[lang]}
               </p>
             </div>
 
             {/* Price & Availability */}
-            <div className="py-5 border-t border-b border-[#CCE5D4] flex flex-wrap items-baseline justify-between gap-3">
+            <div className="py-5 border-t border-b border-[#E5DDD0] flex flex-wrap items-baseline justify-between gap-3">
               <div>
-                <span className="text-3xl font-semibold text-[#12261B] tabular-nums">
+                <span className="text-3xl font-semibold text-[#1E1916] tabular-nums">
                   {formatBDT(activePack.priceBdt * quantity, lang)}
                 </span>
-                <span className="ml-2.5 text-sm text-[#4A6355] tabular-nums">
+                <span className="ml-2.5 text-sm text-[#655A52] tabular-nums">
                   {formatBDT(currentPerKg, lang)}
                   {UI_COPY.catalog.perKg[lang]}
                 </span>
                 {totalSaving > 0 && (
-                  <p className="mt-1 text-xs font-medium text-[#9A6B2F] tabular-nums">
+                  <p className="mt-1 text-xs font-medium text-[#8C6239] tabular-nums">
                     {UI_COPY.detail.bulkSavings[lang]}: {formatBDT(totalSaving, lang)}
                   </p>
                 )}
@@ -187,7 +187,7 @@ export function ProductDetailPage({
 
               <div className="text-right text-xs">
                 {available ? (
-                  <span className="font-medium text-[#257D4C] tabular-nums">
+                  <span className="font-medium text-[#3B281E] tabular-nums">
                     {lang === 'en'
                       ? `In Stock · ${product.stockSacks} sacks ready`
                       : `স্টকে আছে · ${toLocaleDigits(product.stockSacks, lang)} বস্তা`}
@@ -203,7 +203,7 @@ export function ProductDetailPage({
             {/* Pack Size & Quantity */}
             <div className="space-y-4">
               <div>
-                <span className="block text-xs font-medium text-[#4A6355] mb-2">
+                <span className="block text-xs font-medium text-[#655A52] mb-2">
                   {UI_COPY.detail.selectPack[lang]}
                 </span>
                 <div className="grid grid-cols-3 gap-2.5">
@@ -217,14 +217,14 @@ export function ProductDetailPage({
                         aria-pressed={selected}
                         className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                           selected
-                            ? 'bg-[#DFF2E5]/60 border-[#257D4C] ring-1 ring-[#257D4C]'
-                            : 'bg-[#F3FAF5] border-[#CCE5D4] hover:border-[#257D4C]/40'
+                            ? 'bg-[#EFE7DB]/60 border-[#3B281E] ring-1 ring-[#3B281E]'
+                            : 'bg-[#FAF7F2] border-[#E5DDD0] hover:border-[#3B281E]/40'
                         }`}
                       >
-                        <p className="text-sm font-semibold text-[#12261B] tabular-nums">
+                        <p className="text-sm font-semibold text-[#1E1916] tabular-nums">
                           {formatWeight(pk.weightKg, lang)}
                         </p>
-                        <p className="mt-0.5 text-xs text-[#4A6355] tabular-nums">
+                        <p className="mt-0.5 text-xs text-[#655A52] tabular-nums">
                           {formatBDT(pk.priceBdt, lang)}
                         </p>
                       </button>
@@ -234,12 +234,12 @@ export function ProductDetailPage({
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <div className="inline-flex items-center border border-[#CCE5D4] rounded-lg bg-[#F3FAF5]">
+                <div className="inline-flex items-center border border-[#E5DDD0] rounded-lg bg-[#FAF7F2]">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Decrease quantity"
-                    className="w-11 h-11 flex items-center justify-center text-[#12261B] hover:bg-[#E6F4EA] rounded-l-lg cursor-pointer"
+                    className="w-11 h-11 flex items-center justify-center text-[#1E1916] hover:bg-[#F3EDE2] rounded-l-lg cursor-pointer"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
@@ -250,7 +250,7 @@ export function ProductDetailPage({
                     type="button"
                     onClick={() => setQuantity((q) => Math.min(20, q + 1))}
                     aria-label="Increase quantity"
-                    className="w-11 h-11 flex items-center justify-center text-[#12261B] hover:bg-[#E6F4EA] rounded-r-lg cursor-pointer"
+                    className="w-11 h-11 flex items-center justify-center text-[#1E1916] hover:bg-[#F3EDE2] rounded-r-lg cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -260,7 +260,7 @@ export function ProductDetailPage({
                   type="button"
                   disabled={!available}
                   onClick={() => onAddToCart(product, weight, quantity)}
-                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-lg bg-[#257D4C] hover:bg-[#1D663D] disabled:opacity-45 text-white text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-lg bg-[#3B281E] hover:bg-[#261912] disabled:opacity-45 text-white text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{UI_COPY.catalog.addToBag[lang]}</span>
@@ -273,8 +273,8 @@ export function ProductDetailPage({
                   aria-pressed={isWishlisted}
                   className={`w-11 h-11 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
                     isWishlisted
-                      ? 'border-[#9A6B2F] text-[#9A6B2F] bg-[#F3FAF5]'
-                      : 'border-[#CCE5D4] text-[#4A6355] hover:text-[#12261B]'
+                      ? 'border-[#8C6239] text-[#8C6239] bg-[#FAF7F2]'
+                      : 'border-[#E5DDD0] text-[#655A52] hover:text-[#1E1916]'
                   }`}
                 >
                   <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
@@ -285,39 +285,39 @@ export function ProductDetailPage({
                 type="button"
                 disabled={!available}
                 onClick={() => onBuyNow(product, weight, quantity)}
-                className="w-full py-3 px-5 min-h-[44px] rounded-lg border border-[#12261B] hover:bg-[#12261B] hover:text-white disabled:opacity-45 text-[#12261B] text-sm font-medium transition-colors cursor-pointer"
+                className="w-full py-3 px-5 min-h-[44px] rounded-lg border border-[#1E1916] hover:bg-[#1E1916] hover:text-white disabled:opacity-45 text-[#1E1916] text-sm font-medium transition-colors cursor-pointer"
               >
                 {lang === 'en' ? 'Buy Now — Go to Checkout' : 'এখনই কিনুন — চেকআউটে যান'}
               </button>
             </div>
 
             {/* Grain Metadata Table */}
-            <dl className="grid grid-cols-2 gap-4 pt-5 border-t border-[#CCE5D4] text-sm">
+            <dl className="grid grid-cols-2 gap-4 pt-5 border-t border-[#E5DDD0] text-sm">
               <div>
-                <dt className="text-xs text-[#4A6355]">{UI_COPY.detail.grainType[lang]}</dt>
-                <dd className="mt-0.5 font-medium text-[#12261B]">{product.grainType[lang]}</dd>
+                <dt className="text-xs text-[#655A52]">{UI_COPY.detail.grainType[lang]}</dt>
+                <dd className="mt-0.5 font-medium text-[#1E1916]">{product.grainType[lang]}</dd>
               </div>
               <div>
-                <dt className="text-xs text-[#4A6355]">{UI_COPY.detail.fiber[lang]}</dt>
-                <dd className="mt-0.5 font-medium text-[#12261B]">{product.fiberLevel[lang]}</dd>
+                <dt className="text-xs text-[#655A52]">{UI_COPY.detail.fiber[lang]}</dt>
+                <dd className="mt-0.5 font-medium text-[#1E1916]">{product.fiberLevel[lang]}</dd>
               </div>
               <div>
-                <dt className="text-xs text-[#4A6355]">
+                <dt className="text-xs text-[#655A52]">
                   {lang === 'en' ? 'Dhaka Dispatch' : 'ঢাকা ডেলিভারি'}
                 </dt>
-                <dd className="mt-0.5 font-medium text-[#12261B]">
+                <dd className="mt-0.5 font-medium text-[#1E1916]">
                   {lang === 'en' ? 'Same-day · Free ৳2,500+' : 'একই দিনে · ৳২,৫০০+ ফ্রি'}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#4A6355]">
+                <dt className="text-xs text-[#655A52]">
                   {lang === 'en' ? 'Wholesale Orders' : 'পাইকারি অর্ডার'}
                 </dt>
                 <dd className="mt-0.5">
                   <button
                     type="button"
                     onClick={() => onNavigate({ page: 'wholesale' })}
-                    className="font-medium text-[#257D4C] hover:underline cursor-pointer"
+                    className="font-medium text-[#3B281E] hover:underline cursor-pointer"
                   >
                     {lang === 'en' ? '50kg+ Bulk Rates →' : '৫০ কেজি+ পাইকারি দর →'}
                   </button>
@@ -328,14 +328,14 @@ export function ProductDetailPage({
         </div>
 
         {/* Customer Reviews Section */}
-        <section className="mt-14 pt-12 border-t border-[#CCE5D4]">
+        <section className="mt-14 pt-12 border-t border-[#E5DDD0]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-7 space-y-5">
               <div>
-                <h2 className="font-serif text-2xl font-semibold text-[#12261B]">
+                <h2 className="font-serif text-2xl font-semibold text-[#1E1916]">
                   {lang === 'en' ? 'Customer Reviews' : 'ক্রেতাদের মতামত'}
                 </h2>
-                <p className="mt-1 text-sm text-[#4A6355] tabular-nums">
+                <p className="mt-1 text-sm text-[#655A52] tabular-nums">
                   {toLocaleDigits(summary.average, lang)} / 5 ·{' '}
                   {toLocaleDigits(productReviews.length, lang)}{' '}
                   {lang === 'en' ? 'verified reviews' : 'যাচাইকৃত রিভিউ'}
@@ -343,7 +343,7 @@ export function ProductDetailPage({
               </div>
 
               {productReviews.length === 0 ? (
-                <p className="text-sm text-[#4A6355] py-6">
+                <p className="text-sm text-[#655A52] py-6">
                   {lang === 'en'
                     ? 'Be the first household to share cooking feedback on this variety.'
                     : 'এই চাল সম্পর্কে প্রথম রিভিউ দিন।'}
@@ -353,12 +353,12 @@ export function ProductDetailPage({
                   {productReviews.map((rev) => (
                     <article
                       key={rev.id}
-                      className="bg-white rounded-xl border border-[#CCE5D4] p-5"
+                      className="bg-white rounded-xl border border-[#E5DDD0] p-5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div>
-                          <p className="text-sm font-semibold text-[#12261B]">{rev.author}</p>
-                          <p className="text-xs text-[#4A6355]">
+                          <p className="text-sm font-semibold text-[#1E1916]">{rev.author}</p>
+                          <p className="text-xs text-[#655A52]">
                             {rev.location}
                             {rev.verified && (
                               <>
@@ -368,18 +368,18 @@ export function ProductDetailPage({
                             )}
                           </p>
                         </div>
-                        <div className="flex items-center gap-0.5 text-[#9A6B2F]">
+                        <div className="flex items-center gap-0.5 text-[#8C6239]">
                           {Array.from({ length: 5 }).map((_, i) => (
                             <Star
                               key={i}
                               className={`w-3.5 h-3.5 ${
-                                i < rev.rating ? 'fill-current' : 'text-[#CCE5D4]'
+                                i < rev.rating ? 'fill-current' : 'text-[#E5DDD0]'
                               }`}
                             />
                           ))}
                         </div>
                       </div>
-                      <p className="mt-3 text-sm leading-relaxed text-[#12261B]">{rev.comment}</p>
+                      <p className="mt-3 text-sm leading-relaxed text-[#1E1916]">{rev.comment}</p>
                     </article>
                   ))}
                 </div>
@@ -389,14 +389,14 @@ export function ProductDetailPage({
             {/* Write a Review Form */}
             <form
               onSubmit={handleReviewForm}
-              className="lg:col-span-5 bg-white rounded-xl border border-[#CCE5D4] p-6 space-y-4 self-start"
+              className="lg:col-span-5 bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-4 self-start"
             >
-              <h3 className="text-base font-semibold text-[#12261B]">
+              <h3 className="text-base font-semibold text-[#1E1916]">
                 {lang === 'en' ? 'Write a Review' : 'আপনার মতামত লিখুন'}
               </h3>
 
               {reviewSubmitted && (
-                <p className="text-xs font-medium text-[#257D4C] bg-[#DFF2E5] px-3.5 py-2.5 rounded-lg">
+                <p className="text-xs font-medium text-[#3B281E] bg-[#EFE7DB] px-3.5 py-2.5 rounded-lg">
                   {lang === 'en'
                     ? 'Thank you — your review is now live.'
                     : 'ধন্যবাদ — আপনার রিভিউ প্রকাশিত হয়েছে।'}
@@ -404,7 +404,7 @@ export function ProductDetailPage({
               )}
 
               <div>
-                <span className="block text-xs text-[#4A6355] mb-1.5">
+                <span className="block text-xs text-[#655A52] mb-1.5">
                   {lang === 'en' ? 'Rating' : 'রেটিং'}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -419,8 +419,8 @@ export function ProductDetailPage({
                       <Star
                         className={`w-5 h-5 ${
                           star <= reviewRating
-                            ? 'fill-[#9A6B2F] text-[#9A6B2F]'
-                            : 'text-[#CCE5D4]'
+                            ? 'fill-[#8C6239] text-[#8C6239]'
+                            : 'text-[#E5DDD0]'
                         }`}
                       />
                     </button>
@@ -430,7 +430,7 @@ export function ProductDetailPage({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="rev-name" className="block text-xs text-[#4A6355] mb-1">
+                  <label htmlFor="rev-name" className="block text-xs text-[#655A52] mb-1">
                     {lang === 'en' ? 'Your Name' : 'আপনার নাম'}
                   </label>
                   <input
@@ -440,11 +440,11 @@ export function ProductDetailPage({
                     value={reviewAuthor}
                     onChange={(e) => setReviewAuthor(e.target.value)}
                     placeholder={lang === 'en' ? 'e.g. Nusrat Jahan' : 'যেমন: নুসরাত জাহান'}
-                    className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg focus:outline-none focus:border-[#257D4C]"
+                    className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg focus:outline-none focus:border-[#3B281E]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="rev-loc" className="block text-xs text-[#4A6355] mb-1">
+                  <label htmlFor="rev-loc" className="block text-xs text-[#655A52] mb-1">
                     {lang === 'en' ? 'Area / City' : 'এলাকা / শহর'}
                   </label>
                   <input
@@ -453,13 +453,13 @@ export function ProductDetailPage({
                     value={reviewLocation}
                     onChange={(e) => setReviewLocation(e.target.value)}
                     placeholder="Dhanmondi, Dhaka"
-                    className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg focus:outline-none focus:border-[#257D4C]"
+                    className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg focus:outline-none focus:border-[#3B281E]"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="rev-comment" className="block text-xs text-[#4A6355] mb-1">
+                <label htmlFor="rev-comment" className="block text-xs text-[#655A52] mb-1">
                   {lang === 'en' ? 'Cooking & Taste Notes' : 'ভাত ও স্বাদ সম্পর্কে মতামত'}
                 </label>
                 <textarea
@@ -473,13 +473,13 @@ export function ProductDetailPage({
                       ? 'How did the grains cook? Texture, aroma, delivery...'
                       : 'চালটি রান্নায় কেমন হলো? স্বাদ ও ডেলিভারি অভিজ্ঞতা লিখুন...'
                   }
-                  className="w-full px-3 py-2 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg focus:outline-none focus:border-[#257D4C]"
+                  className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg focus:outline-none focus:border-[#3B281E]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 px-4 min-h-[42px] rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-sm font-medium transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 min-h-[42px] rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-sm font-medium transition-colors cursor-pointer"
               >
                 {lang === 'en' ? 'Submit Review' : 'রিভিউ জমা দিন'}
               </button>
@@ -488,8 +488,8 @@ export function ProductDetailPage({
         </section>
 
         {/* Related Varieties — 4 Cards in One Row */}
-        <section className="mt-14 pt-12 border-t border-[#CCE5D4]">
-          <h2 className="font-serif text-2xl font-semibold text-[#12261B] mb-6">
+        <section className="mt-14 pt-12 border-t border-[#E5DDD0]">
+          <h2 className="font-serif text-2xl font-semibold text-[#1E1916] mb-6">
             {lang === 'en' ? 'More From the Harvest' : 'আরও বাছাইকৃত চাল'}
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">

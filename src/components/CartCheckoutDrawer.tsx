@@ -51,18 +51,18 @@ export function CartCheckoutDrawer({
       aria-modal="true"
       aria-label={UI_COPY.cart.title[lang]}
     >
-      <div className="fixed inset-0 bg-[#12261B]/40 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="fixed inset-0 bg-[#1E1916]/40 backdrop-blur-[2px]" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-md bg-[#F3FAF5] h-full flex flex-col border-l border-[#CCE5D4] shadow-xl">
-        <div className="flex items-center justify-between px-6 py-4 bg-white border-b border-[#CCE5D4]">
-          <h2 className="font-serif text-xl font-semibold text-[#12261B]">
+      <div className="relative z-10 w-full max-w-md bg-[#FAF7F2] h-full flex flex-col border-l border-[#E5DDD0] shadow-xl">
+        <div className="flex items-center justify-between px-6 py-4 bg-white border-b border-[#E5DDD0]">
+          <h2 className="font-serif text-xl font-semibold text-[#1E1916]">
             {UI_COPY.cart.title[lang]}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close bag"
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-[#4A6355] hover:text-[#12261B] hover:bg-[#E6F4EA] cursor-pointer"
+            className="w-9 h-9 rounded-lg flex items-center justify-center text-[#655A52] hover:text-[#1E1916] hover:bg-[#F3EDE2] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -70,25 +70,25 @@ export function CartCheckoutDrawer({
 
         {items.length === 0 ? (
           <div className="flex-1 flex flex-col items-center justify-center px-8 text-center">
-            <p className="font-serif text-xl font-semibold text-[#12261B]">
+            <p className="font-serif text-xl font-semibold text-[#1E1916]">
               {UI_COPY.cart.emptyTitle[lang]}
             </p>
-            <p className="mt-2 text-sm text-[#4A6355]">{UI_COPY.cart.emptyDesc[lang]}</p>
+            <p className="mt-2 text-sm text-[#655A52]">{UI_COPY.cart.emptyDesc[lang]}</p>
             <button
               type="button"
               onClick={() => {
                 onClose();
                 onNavigate({ page: 'shop' });
               }}
-              className="mt-6 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-sm font-medium cursor-pointer"
+              className="mt-6 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-sm font-medium cursor-pointer"
             >
               {UI_COPY.cart.browseBtn[lang]}
             </button>
           </div>
         ) : (
           <>
-            <div className="px-6 py-3.5 bg-white border-b border-[#CCE5D4]">
-              <p className="text-xs font-medium text-[#12261B]">
+            <div className="px-6 py-3.5 bg-white border-b border-[#E5DDD0]">
+              <p className="text-xs font-medium text-[#1E1916]">
                 {isFreeDhaka
                   ? UI_COPY.cart.freeDeliveryUnlocked[lang]
                   : UI_COPY.cart.freeDeliveryRemaining[lang].replace(
@@ -96,9 +96,9 @@ export function CartCheckoutDrawer({
                       formatBDT(remainingForFree, lang)
                     )}
               </p>
-              <div className="mt-2 h-1.5 w-full rounded-full bg-[#E6F4EA] overflow-hidden">
+              <div className="mt-2 h-1.5 w-full rounded-full bg-[#F3EDE2] overflow-hidden">
                 <div
-                  className="h-full bg-[#257D4C] transition-transform duration-300 origin-left"
+                  className="h-full bg-[#3B281E] transition-transform duration-300 origin-left"
                   style={{ transform: `scaleX(${freeProgress / 100})` }}
                 />
               </div>
@@ -111,7 +111,7 @@ export function CartCheckoutDrawer({
                 return (
                   <div
                     key={item.key}
-                    className="flex gap-3.5 bg-white rounded-xl border border-[#CCE5D4] p-3.5"
+                    className="flex gap-3.5 bg-white rounded-xl border border-[#E5DDD0] p-3.5"
                   >
                     <button
                       type="button"
@@ -131,30 +131,30 @@ export function CartCheckoutDrawer({
                     </button>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="text-sm font-semibold text-[#12261B] truncate">
+                        <h3 className="text-sm font-semibold text-[#1E1916] truncate">
                           {product.name[lang]}
                         </h3>
                         <button
                           type="button"
                           onClick={() => onRemoveItem(item.key)}
                           aria-label={`Remove ${product.name[lang]}`}
-                          className="p-1 text-[#4A6355] hover:text-red-700 cursor-pointer"
+                          className="p-1 text-[#655A52] hover:text-red-700 cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
 
-                      <p className="mt-0.5 text-xs text-[#4A6355] tabular-nums">
+                      <p className="mt-0.5 text-xs text-[#655A52] tabular-nums">
                         {formatWeight(item.weightKg, lang)}
                       </p>
 
                       <div className="mt-2.5 flex items-center justify-between">
-                        <div className="inline-flex items-center border border-[#CCE5D4] rounded-md bg-[#F3FAF5]">
+                        <div className="inline-flex items-center border border-[#E5DDD0] rounded-md bg-[#FAF7F2]">
                           <button
                             type="button"
                             onClick={() => onUpdateQty(item.key, -1)}
                             aria-label="Decrease quantity"
-                            className="w-7 h-7 flex items-center justify-center text-[#12261B] hover:bg-[#E6F4EA] cursor-pointer"
+                            className="w-7 h-7 flex items-center justify-center text-[#1E1916] hover:bg-[#F3EDE2] cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
@@ -165,13 +165,13 @@ export function CartCheckoutDrawer({
                             type="button"
                             onClick={() => onUpdateQty(item.key, 1)}
                             aria-label="Increase quantity"
-                            className="w-7 h-7 flex items-center justify-center text-[#12261B] hover:bg-[#E6F4EA] cursor-pointer"
+                            className="w-7 h-7 flex items-center justify-center text-[#1E1916] hover:bg-[#F3EDE2] cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
                         </div>
 
-                        <span className="text-sm font-semibold text-[#12261B] tabular-nums">
+                        <span className="text-sm font-semibold text-[#1E1916] tabular-nums">
                           {formatBDT(item.unitPriceBdt * item.quantity, lang)}
                         </span>
                       </div>
@@ -181,14 +181,14 @@ export function CartCheckoutDrawer({
               })}
             </div>
 
-            <div className="bg-white border-t border-[#CCE5D4] px-6 py-5 space-y-2.5">
-              <div className="flex items-center justify-between text-sm text-[#4A6355]">
+            <div className="bg-white border-t border-[#E5DDD0] px-6 py-5 space-y-2.5">
+              <div className="flex items-center justify-between text-sm text-[#655A52]">
                 <span>{UI_COPY.cart.subtotal[lang]}</span>
-                <span className="font-medium text-[#12261B] tabular-nums">
+                <span className="font-medium text-[#1E1916] tabular-nums">
                   {formatBDT(subtotal, lang)}
                 </span>
               </div>
-              <div className="flex items-center justify-between text-xs text-[#4A6355]">
+              <div className="flex items-center justify-between text-xs text-[#655A52]">
                 <span>
                   {UI_COPY.cart.delivery[lang]} ({UI_COPY.cart.dhakaZone[lang]})
                 </span>
@@ -198,16 +198,16 @@ export function CartCheckoutDrawer({
                     : formatBDT(DHAKA_DELIVERY_FEE_BDT, lang)}
                 </span>
               </div>
-              <div className="pt-2.5 border-t border-[#CCE5D4] flex items-center justify-between">
-                <span className="text-sm font-semibold text-[#12261B]">
+              <div className="pt-2.5 border-t border-[#E5DDD0] flex items-center justify-between">
+                <span className="text-sm font-semibold text-[#1E1916]">
                   {UI_COPY.cart.total[lang]}
                 </span>
-                <span className="text-xl font-semibold text-[#12261B] tabular-nums">
+                <span className="text-xl font-semibold text-[#1E1916] tabular-nums">
                   {formatBDT(subtotal + (isFreeDhaka ? 0 : DHAKA_DELIVERY_FEE_BDT), lang)}
                 </span>
               </div>
 
-              <p className="text-[11px] text-[#4A6355]">
+              <p className="text-[11px] text-[#655A52]">
                 {lang === 'en'
                   ? 'Apply promo codes (CHALBARI10, FIBER150) at checkout.'
                   : 'চেকআউটে প্রোমো কোড (CHALBARI10, FIBER150) ব্যবহার করতে পারবেন।'}
@@ -216,7 +216,7 @@ export function CartCheckoutDrawer({
               <button
                 type="button"
                 onClick={onProceedToCheckout}
-                className="mt-1 w-full inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[46px] rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-sm font-medium transition-colors cursor-pointer"
+                className="mt-1 w-full inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[46px] rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-sm font-medium transition-colors cursor-pointer"
               >
                 <span>{UI_COPY.cart.proceedCheckout[lang]}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
