@@ -117,14 +117,14 @@ export function Footer({ lang, cms, onChangeLang, onNavigate }: FooterProps) {
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'contact' })}
-                className="text-left text-xs font-medium text-[#1A73E8] hover:underline underline-offset-4 cursor-pointer w-fit"
+                className="text-left text-xs font-medium text-[#137333] hover:underline underline-offset-4 cursor-pointer w-fit"
               >
                 {lang === 'en' ? 'Contact Us' : 'যোগাযোগ করুন'}
               </button>
               <button
                 type="button"
                 onClick={() => onChangeLang(lang === 'en' ? 'bn' : 'en')}
-                className="text-left text-xs font-medium text-[#1A73E8] underline underline-offset-4 hover:text-[#202124] cursor-pointer w-fit"
+                className="text-left text-xs font-medium text-[#137333] underline underline-offset-4 hover:text-[#202124] cursor-pointer w-fit"
               >
                 {lang === 'en' ? 'বাংলা সংস্করণে দেখুন' : 'Switch to English'}
               </button>

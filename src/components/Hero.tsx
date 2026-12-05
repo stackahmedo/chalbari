@@ -23,7 +23,7 @@ export function Hero({ lang, cms, onChangeLang, onNavigate }: HeroProps) {
           <div
             role="group"
             aria-label="Language switcher"
-            className="inline-flex items-center p-0.5 rounded-lg bg-[#F0F4F9] border border-[#DADCE0]"
+            className="inline-flex items-center p-0.5 rounded-lg bg-[#F8F9FA] border border-[#DADCE0]"
           >
             <button
               type="button"
@@ -52,8 +52,8 @@ export function Hero({ lang, cms, onChangeLang, onNavigate }: HeroProps) {
           </div>
         </div>
 
-        {/* Warm Cream Editorial Hero Banner (Material 3 Feature Container) */}
-        <div className="relative overflow-hidden rounded-[24px] border border-[#DADCE0] min-h-[360px] sm:min-h-[410px] flex flex-col justify-between bg-[#F8F6F0]">
+        {/* Soft Green Material 3 Hero Container */}
+        <div className="relative overflow-hidden rounded-[24px] border border-[#DADCE0] min-h-[360px] sm:min-h-[400px] flex flex-col justify-between bg-[#E6F4EA]">
           {/* Studio Background Photo */}
           <div className="absolute inset-0">
             <ProductImage
@@ -65,7 +65,7 @@ export function Hero({ lang, cms, onChangeLang, onNavigate }: HeroProps) {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-[#F8F6F0]/88 lg:bg-gradient-to-r lg:from-[#F8F6F0]/95 lg:via-[#F8F6F0]/85 lg:to-[#F8F6F0]/35"
+              className="absolute inset-0 bg-[#E6F4EA]/90"
             />
           </div>
 
@@ -85,7 +85,7 @@ export function Hero({ lang, cms, onChangeLang, onNavigate }: HeroProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'shop' })}
-                  className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#1A73E8]"
+                  className="inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#137333]"
                 >
                   <span>{cms.hero.primaryCta[lang]}</span>
                   <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function Hero({ lang, cms, onChangeLang, onNavigate }: HeroProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'wholesale' })}
-                  className="inline-flex items-center px-6 py-3 min-h-[44px] rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] text-[#174EA6] text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center px-6 py-3 min-h-[44px] rounded-full bg-[#FFFFFF] border border-[#DADCE0] hover:bg-[#F8F9FA] text-[#137333] text-sm font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {cms.hero.secondaryCta[lang]}
                 </button>
@@ -104,11 +104,11 @@ export function Hero({ lang, cms, onChangeLang, onNavigate }: HeroProps) {
             {/* Right Quick-Jump Mill Rates Panel */}
             <div className="lg:col-span-5 lg:justify-self-end w-full lg:max-w-sm">
               <div className="rounded-2xl bg-[#FFFFFF] border border-[#DADCE0] p-4 sm:p-5 text-[#202124] shadow-xs">
-                <p className="text-xs font-semibold text-[#174EA6] pb-2.5 border-b border-[#DADCE0]">
+                <p className="text-xs font-semibold text-[#137333] pb-2.5 border-b border-[#DADCE0]">
                   {cms.hero.millRatesTitle[lang]}
                 </p>
 
-                <div className="divide-y divide-[#F0F4F9]">
+                <div className="divide-y divide-[#F8F9FA]">
                   {cms.hero.featuredPicks.map((item, idx) => (
                     <button
                       key={`${item.category}-${idx}`}
@@ -118,10 +118,10 @@ export function Hero({ lang, cms, onChangeLang, onNavigate }: HeroProps) {
                       }
                       className="w-full py-2.5 min-h-[44px] flex items-center justify-between gap-3 text-left group cursor-pointer"
                     >
-                      <span className="text-xs sm:text-sm font-medium text-[#202124] group-hover:text-[#1A73E8] transition-colors">
+                      <span className="text-xs sm:text-sm font-medium text-[#202124] group-hover:text-[#137333] transition-colors">
                         {item.name[lang]}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A73E8] tabular-nums shrink-0">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#137333] tabular-nums shrink-0">
                         <span>
                           {formatBDT(item.rateBdt, lang)}
                           {UI_COPY.catalog.perKg[lang]}

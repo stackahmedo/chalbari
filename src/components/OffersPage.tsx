@@ -27,7 +27,7 @@ export function OffersPage({ lang, promos, onNavigate }: OffersPageProps) {
     <div className="py-10 sm:py-16">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="max-w-2xl space-y-2">
-          <p className="text-xs font-semibold text-[#C49A45] uppercase tracking-wider">
+          <p className="text-xs font-semibold text-[#137333] uppercase tracking-wider">
             {lang === 'en' ? 'Special Offers' : 'বিশেষ অফার'}
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#202124]">
@@ -54,7 +54,7 @@ export function OffersPage({ lang, promos, onNavigate }: OffersPageProps) {
                 className="bg-white rounded-xl border border-[#DADCE0] p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F0F4F9] text-xs font-semibold text-[#1A73E8]">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8F9FA] text-xs font-semibold text-[#137333]">
                     <Tag className="w-3.5 h-3.5" strokeWidth={1.6} aria-hidden="true" />
                     <span>{promo.code}</span>
                   </div>
@@ -69,11 +69,11 @@ export function OffersPage({ lang, promos, onNavigate }: OffersPageProps) {
                 <button
                   type="button"
                   onClick={() => handleCopy(promo.code)}
-                  className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-[#DADCE0] bg-[#F8F9FA] hover:bg-[#F0F4F9] text-xs font-semibold text-[#202124] cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg border border-[#DADCE0] bg-[#F8F9FA] hover:bg-[#F8F9FA] text-xs font-semibold text-[#202124] cursor-pointer"
                 >
                   {copiedCode === promo.code ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[#1A73E8]" strokeWidth={1.6} aria-hidden="true" />
+                      <Check className="w-3.5 h-3.5 text-[#137333]" strokeWidth={1.6} aria-hidden="true" />
                       <span>{lang === 'en' ? 'Copied' : 'কপি হয়েছে'}</span>
                     </>
                   ) : (
@@ -104,7 +104,7 @@ export function OffersPage({ lang, promos, onNavigate }: OffersPageProps) {
           <button
             type="button"
             onClick={() => onNavigate({ page: 'shop' })}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-[#F8F9FA] text-sm font-semibold cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-[#F8F9FA] text-sm font-semibold cursor-pointer"
           >
             <span>{lang === 'en' ? 'Shop All Rice' : 'সকল চাল দেখুন'}</span>
             <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />

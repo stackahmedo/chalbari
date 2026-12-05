@@ -138,7 +138,7 @@ export function ProductDetailPage({
                   </span>
                   {product.bestFor[lang]}
                 </p>
-                <p className="text-[#1A73E8] bg-[#E8F0FE] rounded-lg px-3.5 py-2.5">
+                <p className="text-[#137333] bg-[#E6F4EA] rounded-lg px-3.5 py-2.5">
                   {product.cookingTip[lang]}
                 </p>
               </div>
@@ -153,7 +153,7 @@ export function ProductDetailPage({
                   {product.origin[lang]} · {product.harvestSeason[lang]} · {product.dietNote[lang]}
                 </span>
                 <span className="inline-flex items-center gap-1 text-[#202124] font-medium tabular-nums">
-                  <Star className="w-3.5 h-3.5 fill-[#C49A45] text-[#C49A45]" aria-hidden="true" />
+                  <Star className="w-3.5 h-3.5 fill-[#137333] text-[#137333]" aria-hidden="true" />
                   {toLocaleDigits(summary.average, lang)} (
                   {toLocaleDigits(summary.count, lang)}{' '}
                   {lang === 'en' ? 'reviews' : 'রিভিউ'})
@@ -179,7 +179,7 @@ export function ProductDetailPage({
                   {UI_COPY.catalog.perKg[lang]}
                 </span>
                 {totalSaving > 0 && (
-                  <p className="mt-1 text-xs font-medium text-[#C49A45] tabular-nums">
+                  <p className="mt-1 text-xs font-medium text-[#137333] tabular-nums">
                     {UI_COPY.detail.bulkSavings[lang]}: {formatBDT(totalSaving, lang)}
                   </p>
                 )}
@@ -187,7 +187,7 @@ export function ProductDetailPage({
 
               <div className="text-right text-xs">
                 {available ? (
-                  <span className="font-medium text-[#1A73E8] tabular-nums">
+                  <span className="font-medium text-[#137333] tabular-nums">
                     {lang === 'en'
                       ? `In Stock · ${product.stockSacks} sacks ready`
                       : `স্টকে আছে · ${toLocaleDigits(product.stockSacks, lang)} বস্তা`}
@@ -217,8 +217,8 @@ export function ProductDetailPage({
                         aria-pressed={selected}
                         className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                           selected
-                            ? 'bg-[#E8F0FE]/60 border-[#1A73E8] ring-1 ring-[#1A73E8]'
-                            : 'bg-[#F8F9FA] border-[#DADCE0] hover:border-[#1A73E8]/40'
+                            ? 'bg-[#E6F4EA]/60 border-[#137333] ring-1 ring-[#137333]'
+                            : 'bg-[#F8F9FA] border-[#DADCE0] hover:border-[#137333]/40'
                         }`}
                       >
                         <p className="text-sm font-semibold text-[#202124] tabular-nums">
@@ -239,7 +239,7 @@ export function ProductDetailPage({
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Decrease quantity"
-                    className="w-11 h-11 flex items-center justify-center text-[#202124] hover:bg-[#F0F4F9] rounded-l-lg cursor-pointer"
+                    className="w-11 h-11 flex items-center justify-center text-[#202124] hover:bg-[#F8F9FA] rounded-l-lg cursor-pointer"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
@@ -250,7 +250,7 @@ export function ProductDetailPage({
                     type="button"
                     onClick={() => setQuantity((q) => Math.min(20, q + 1))}
                     aria-label="Increase quantity"
-                    className="w-11 h-11 flex items-center justify-center text-[#202124] hover:bg-[#F0F4F9] rounded-r-lg cursor-pointer"
+                    className="w-11 h-11 flex items-center justify-center text-[#202124] hover:bg-[#F8F9FA] rounded-r-lg cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -260,7 +260,7 @@ export function ProductDetailPage({
                   type="button"
                   disabled={!available}
                   onClick={() => onAddToCart(product, weight, quantity)}
-                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] disabled:opacity-45 text-white text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[44px] rounded-lg bg-[#137333] hover:bg-[#0D652D] disabled:opacity-45 text-white text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
                   <span>{UI_COPY.catalog.addToBag[lang]}</span>
@@ -273,7 +273,7 @@ export function ProductDetailPage({
                   aria-pressed={isWishlisted}
                   className={`w-11 h-11 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
                     isWishlisted
-                      ? 'border-[#C49A45] text-[#C49A45] bg-[#F8F9FA]'
+                      ? 'border-[#137333] text-[#137333] bg-[#F8F9FA]'
                       : 'border-[#DADCE0] text-[#5F6368] hover:text-[#202124]'
                   }`}
                 >
@@ -317,7 +317,7 @@ export function ProductDetailPage({
                   <button
                     type="button"
                     onClick={() => onNavigate({ page: 'wholesale' })}
-                    className="font-medium text-[#1A73E8] hover:underline cursor-pointer"
+                    className="font-medium text-[#137333] hover:underline cursor-pointer"
                   >
                     {lang === 'en' ? '50kg+ Bulk Rates →' : '৫০ কেজি+ পাইকারি দর →'}
                   </button>
@@ -368,7 +368,7 @@ export function ProductDetailPage({
                             )}
                           </p>
                         </div>
-                        <div className="flex items-center gap-0.5 text-[#C49A45]">
+                        <div className="flex items-center gap-0.5 text-[#137333]">
                           {Array.from({ length: 5 }).map((_, i) => (
                             <Star
                               key={i}
@@ -396,7 +396,7 @@ export function ProductDetailPage({
               </h3>
 
               {reviewSubmitted && (
-                <p className="text-xs font-medium text-[#1A73E8] bg-[#E8F0FE] px-3.5 py-2.5 rounded-lg">
+                <p className="text-xs font-medium text-[#137333] bg-[#E6F4EA] px-3.5 py-2.5 rounded-lg">
                   {lang === 'en'
                     ? 'Thank you — your review is now live.'
                     : 'ধন্যবাদ — আপনার রিভিউ প্রকাশিত হয়েছে।'}
@@ -419,7 +419,7 @@ export function ProductDetailPage({
                       <Star
                         className={`w-5 h-5 ${
                           star <= reviewRating
-                            ? 'fill-[#C49A45] text-[#C49A45]'
+                            ? 'fill-[#137333] text-[#137333]'
                             : 'text-[#DADCE0]'
                         }`}
                       />
@@ -440,7 +440,7 @@ export function ProductDetailPage({
                     value={reviewAuthor}
                     onChange={(e) => setReviewAuthor(e.target.value)}
                     placeholder={lang === 'en' ? 'e.g. Nusrat Jahan' : 'যেমন: নুসরাত জাহান'}
-                    className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                    className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                   />
                 </div>
                 <div>
@@ -453,7 +453,7 @@ export function ProductDetailPage({
                     value={reviewLocation}
                     onChange={(e) => setReviewLocation(e.target.value)}
                     placeholder="Dhanmondi, Dhaka"
-                    className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                    className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                   />
                 </div>
               </div>
@@ -473,13 +473,13 @@ export function ProductDetailPage({
                       ? 'How did the grains cook? Texture, aroma, delivery...'
                       : 'চালটি রান্নায় কেমন হলো? স্বাদ ও ডেলিভারি অভিজ্ঞতা লিখুন...'
                   }
-                  className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                  className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2.5 px-4 min-h-[42px] rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 min-h-[42px] rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium transition-colors cursor-pointer"
               >
                 {lang === 'en' ? 'Submit Review' : 'রিভিউ জমা দিন'}
               </button>

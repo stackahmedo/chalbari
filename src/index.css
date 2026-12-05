@@ -1,30 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  /* Primary Brand (Material Design 3 Blue) */
-  --cb-primary: #1A73E8;
-  --cb-primary-hover: #1557B0;
-  --cb-primary-light: #E8F0FE;
-  --cb-primary-ink: #174EA6;
+  /* Brand & Primary Actions (Google Green Material Design 3) */
+  --cb-brand-primary: #34A853;
+  --cb-primary-button: #137333;
+  --cb-primary-hover: #0D652D;
+  --cb-primary-container: #E6F4EA;
 
   /* Surfaces & Backgrounds */
   --cb-bg: #FFFFFF;
-  --cb-cream: #F8F6F0;
   --cb-surface-secondary: #F8F9FA;
-  --cb-surface-blue: #F0F4F9;
 
   /* Typography */
   --cb-text: #202124;
   --cb-text-secondary: #5F6368;
-  --cb-text-muted: #70757A;
 
-  /* Accents & Borders */
-  --cb-gold: #C49A45;
-  --cb-gold-ink: #8A6820;
-  --cb-red: #EA4335;
-  --cb-red-ink: #C5221F;
-  --cb-yellow: #FBBC04;
+  /* Borders & Promotional */
   --cb-border: #DADCE0;
+  --cb-promo: #EA4335;
+  --cb-promo-ink: #C5221F;
 
   /* Radii */
   --cb-radius-sm: 8px;
@@ -33,9 +27,8 @@
   --cb-radius-xl: 24px;
   --cb-radius-pill: 9999px;
 
-  /* Elevation */
-  --cb-shadow-sm: 0 1px 2px rgba(32, 33, 36, 0.06);
-  --cb-shadow-md: 0 4px 12px rgba(32, 33, 36, 0.08);
+  /* Subtle Elevation */
+  --cb-shadow-sm: 0 1px 2px rgba(32, 33, 36, 0.05);
 }
 
 @theme {
@@ -49,11 +42,11 @@
   --color-hairline: var(--cb-border);
   --color-ink: var(--cb-text);
   --color-ink-muted: var(--cb-text-secondary);
-  --color-primary: var(--cb-primary);
+  --color-primary: var(--cb-primary-button);
   --color-primary-hover: var(--cb-primary-hover);
-  --color-primary-tint: var(--cb-primary-light);
-  --color-cream: var(--cb-cream);
-  --color-gold: var(--cb-gold);
+  --color-primary-container: var(--cb-primary-container);
+  --color-brand: var(--cb-brand-primary);
+  --color-promo: var(--cb-promo);
 }
 
 @layer base {

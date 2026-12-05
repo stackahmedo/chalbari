@@ -250,11 +250,11 @@ export function AdminDashboardPage({
             className="bg-white rounded-2xl border border-[#DADCE0] p-6 sm:p-8 space-y-5 shadow-xs"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#E8F0FE] text-[#1A73E8] flex items-center justify-center shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#E6F4EA] text-[#137333] flex items-center justify-center shrink-0">
                 <Lock className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs font-medium text-[#1A73E8]">
+                <p className="text-xs font-medium text-[#137333]">
                   {lang === 'en' ? 'Chalbari Back Office' : 'চালবাড়ি অ্যাডমিন'}
                 </p>
                 <h1 className="font-serif text-2xl font-semibold text-[#202124]">
@@ -279,7 +279,7 @@ export function AdminDashboardPage({
                   value={loginUser}
                   onChange={(e) => setLoginUser(e.target.value)}
                   placeholder="tohriyo"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1A73E8]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#137333]"
                 />
               </div>
 
@@ -299,7 +299,7 @@ export function AdminDashboardPage({
                     value={loginPass}
                     onChange={(e) => setLoginPass(e.target.value)}
                     placeholder="••••"
-                    className="w-full pl-3.5 pr-10 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1A73E8]"
+                    className="w-full pl-3.5 pr-10 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#137333]"
                   />
                   <button
                     type="button"
@@ -333,7 +333,7 @@ export function AdminDashboardPage({
 
             <button
               type="submit"
-              className="w-full py-2.5 px-4 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-semibold transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-semibold transition-colors cursor-pointer"
             >
               {lang === 'en' ? 'Sign In to CMS' : 'সিএমএস-এ প্রবেশ করুন'}
             </button>
@@ -356,7 +356,7 @@ export function AdminDashboardPage({
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-medium text-[#1A73E8]">
+            <p className="text-xs font-medium text-[#137333]">
               {lang === 'en' ? 'Chalbari Back Office & CMS' : 'চালবাড়ি পরিচালনা ও সিএমএস'}
             </p>
             <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#202124]">
@@ -367,7 +367,7 @@ export function AdminDashboardPage({
             <button
               type="button"
               onClick={() => onNavigate({ page: 'home' })}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#DADCE0] bg-white hover:bg-[#F0F4F9] text-xs font-semibold text-[#202124] cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#DADCE0] bg-white hover:bg-[#F8F9FA] text-xs font-semibold text-[#202124] cursor-pointer"
             >
               <span>{lang === 'en' ? 'Preview Storefront' : 'স্টোর দেখুন'}</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -418,7 +418,7 @@ export function AdminDashboardPage({
         </div>
 
         {/* Tabs */}
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F0F4F9] border border-[#DADCE0] w-fit">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F8F9FA] border border-[#DADCE0] w-fit">
           {(
             [
               { id: 'cms', label: lang === 'en' ? 'Site Content CMS' : 'সাইট কনটেন্ট (CMS)' },
@@ -434,7 +434,7 @@ export function AdminDashboardPage({
               onClick={() => setTab(item.id)}
               className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 tab === item.id
-                  ? 'bg-[#1A73E8] text-white'
+                  ? 'bg-[#137333] text-white'
                   : 'text-[#5F6368] hover:text-[#202124]'
               }`}
             >
@@ -502,7 +502,7 @@ export function AdminDashboardPage({
                         onChange={(e) =>
                           onUpdateOrderStatus(order.id, e.target.value as OrderStatus)
                         }
-                        className="py-1.5 px-2.5 text-xs font-medium bg-[#F8F9FA] border border-[#DADCE0] rounded-md text-[#202124] focus:outline-none focus:border-[#1A73E8] cursor-pointer"
+                        className="py-1.5 px-2.5 text-xs font-medium bg-[#F8F9FA] border border-[#DADCE0] rounded-md text-[#202124] focus:outline-none focus:border-[#137333] cursor-pointer"
                       >
                         {ORDER_STATUSES.map((st) => (
                           <option key={st} value={st}>
@@ -525,7 +525,7 @@ export function AdminDashboardPage({
               <button
                 type="button"
                 onClick={() => setShowAddProduct((v) => !v)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-medium cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-xs font-medium cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>{lang === 'en' ? 'Add Rice Variety' : 'নতুন চাল যোগ করুন'}</span>
@@ -608,7 +608,7 @@ export function AdminDashboardPage({
                   />
                   <button
                     type="submit"
-                    className="flex-1 py-2 px-3 rounded-lg bg-[#1A73E8] text-white text-xs font-medium cursor-pointer"
+                    className="flex-1 py-2 px-3 rounded-lg bg-[#137333] text-white text-xs font-medium cursor-pointer"
                   >
                     Publish
                   </button>
@@ -650,7 +650,7 @@ export function AdminDashboardPage({
                           <button
                             type="button"
                             onClick={() => onUpdateProductStock(prod.id, -5)}
-                            className="w-7 h-7 flex items-center justify-center hover:bg-[#F0F4F9] cursor-pointer"
+                            className="w-7 h-7 flex items-center justify-center hover:bg-[#F8F9FA] cursor-pointer"
                             aria-label="Decrease stock by 5"
                           >
                             <Minus className="w-3 h-3" />
@@ -661,7 +661,7 @@ export function AdminDashboardPage({
                           <button
                             type="button"
                             onClick={() => onUpdateProductStock(prod.id, 5)}
-                            className="w-7 h-7 flex items-center justify-center hover:bg-[#F0F4F9] cursor-pointer"
+                            className="w-7 h-7 flex items-center justify-center hover:bg-[#F8F9FA] cursor-pointer"
                             aria-label="Increase stock by 5"
                           >
                             <Plus className="w-3 h-3" />
@@ -674,7 +674,7 @@ export function AdminDashboardPage({
                           onClick={() => onToggleProductStockFlag(prod.id)}
                           className={`px-3 py-1 rounded-md text-xs font-medium border cursor-pointer ${
                             prod.inStock && prod.stockSacks > 0
-                              ? 'bg-[#E8F0FE] text-[#1A73E8] border-[#1A73E8]/30'
+                              ? 'bg-[#E6F4EA] text-[#137333] border-[#137333]/30'
                               : 'bg-red-50 text-red-700 border-red-200'
                           }`}
                         >
@@ -746,7 +746,7 @@ export function AdminDashboardPage({
                 </div>
                 <button
                   type="submit"
-                  className="col-span-2 sm:col-span-1 py-1.5 px-3 rounded-md bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold cursor-pointer"
+                  className="col-span-2 sm:col-span-1 py-1.5 px-3 rounded-md bg-[#137333] hover:bg-[#0D652D] text-white text-xs font-semibold cursor-pointer"
                 >
                   {lang === 'en' ? 'Add' : 'যোগ'}
                 </button>
@@ -763,8 +763,8 @@ export function AdminDashboardPage({
                       onClick={() => onTogglePromo(promo.code)}
                       className={`px-3 py-1.5 rounded-md text-xs font-medium border cursor-pointer ${
                         promo.active
-                          ? 'bg-[#E8F0FE] text-[#1A73E8] border-[#1A73E8]/30'
-                          : 'bg-[#F0F4F9] text-[#5F6368] border-[#DADCE0]'
+                          ? 'bg-[#E6F4EA] text-[#137333] border-[#137333]/30'
+                          : 'bg-[#F8F9FA] text-[#5F6368] border-[#DADCE0]'
                       }`}
                     >
                       {promo.active ? 'Active' : 'Paused'}

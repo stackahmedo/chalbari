@@ -48,7 +48,7 @@ export function ProductCmsEditor({
   }
 
   const inputClass =
-    'w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1A73E8]';
+    'w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#137333]';
 
   const updatePackPrice = (weightKg: number, priceBdt: number) => {
     const safePrice = Math.max(50, Math.round(priceBdt) || 50);
@@ -63,20 +63,20 @@ export function ProductCmsEditor({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Left: Product Selector List */}
-      <div className="lg:col-span-4 bg-white rounded-xl border border-[#DADCE0] p-3 h-fit max-h-[680px] overflow-y-auto divide-y divide-[#F0F4F9]">
+      <div className="lg:col-span-4 bg-white rounded-xl border border-[#DADCE0] p-3 h-fit max-h-[680px] overflow-y-auto divide-y divide-[#F8F9FA]">
         {products.map((p) => (
           <button
             key={p.id}
             type="button"
             onClick={() => setSelectedId(p.id)}
             className={`w-full text-left p-3 rounded-lg transition-colors flex items-center gap-3 cursor-pointer ${
-              draft.id === p.id ? 'bg-[#E8F0FE] text-[#202124]' : 'hover:bg-[#F8F9FA]'
+              draft.id === p.id ? 'bg-[#E6F4EA] text-[#202124]' : 'hover:bg-[#F8F9FA]'
             }`}
           >
             <img
               src={p.image}
               alt={p.name[lang]}
-              className="w-11 h-11 rounded-md object-cover border border-[#DADCE0] shrink-0 bg-[#F0F4F9]"
+              className="w-11 h-11 rounded-md object-cover border border-[#DADCE0] shrink-0 bg-[#F8F9FA]"
             />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-[#202124] truncate">{p.name[lang]}</p>
@@ -92,7 +92,7 @@ export function ProductCmsEditor({
       <div className="lg:col-span-8 bg-white rounded-xl border border-[#DADCE0] p-6 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#DADCE0]">
           <div>
-            <p className="text-xs font-medium text-[#1A73E8]">
+            <p className="text-xs font-medium text-[#137333]">
               {lang === 'en' ? 'Editing Product Content' : 'পণ্যের কনটেন্ট সম্পাদনা'}
             </p>
             <h2 className="font-serif text-xl font-semibold text-[#202124]">
@@ -117,7 +117,7 @@ export function ProductCmsEditor({
             <button
               type="button"
               onClick={() => onSaveProduct(draft)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-xs font-semibold cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>{lang === 'en' ? 'Save Product' : 'সংরক্ষণ করুন'}</span>

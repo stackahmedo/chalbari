@@ -26,7 +26,7 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
     <div className="py-10 sm:py-16">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-2 mb-8">
-          <p className="text-xs font-semibold text-[#C49A45] uppercase tracking-wider">
+          <p className="text-xs font-semibold text-[#137333] uppercase tracking-wider">
             {lang === 'en' ? 'Contact & Customer Care' : 'যোগাযোগ ও গ্রাহক সেবা'}
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#202124]">
@@ -38,7 +38,7 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
           <div className="lg:col-span-5 space-y-4">
             <div className="bg-white rounded-xl border border-[#DADCE0] p-6 space-y-4">
               <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#1A73E8] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                <Phone className="w-5 h-5 text-[#137333] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-[#202124]">
                     {lang === 'en' ? 'Hotline & WhatsApp' : 'হটলাইন ও হোয়াটসঅ্যাপ'}
@@ -50,7 +50,7 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
               </div>
 
               <div className="flex items-start gap-3 pt-3 border-t border-[#DADCE0]">
-                <Clock className="w-5 h-5 text-[#1A73E8] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                <Clock className="w-5 h-5 text-[#137333] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-[#202124]">
                     {lang === 'en' ? 'Dispatch & Support Hours' : 'ডেলিভারি ও সেবার সময়'}
@@ -60,7 +60,7 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
               </div>
 
               <div className="flex items-start gap-3 pt-3 border-t border-[#DADCE0]">
-                <MapPin className="w-5 h-5 text-[#1A73E8] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                <MapPin className="w-5 h-5 text-[#137333] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-[#202124]">
                     {lang === 'en' ? 'Service Coverage' : 'ডেলিভারি এলাকা'}
@@ -74,7 +74,7 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
               </div>
 
               <div className="flex items-start gap-3 pt-3 border-t border-[#DADCE0]">
-                <Mail className="w-5 h-5 text-[#1A73E8] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                <Mail className="w-5 h-5 text-[#137333] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-[#202124]">
                     {lang === 'en' ? 'Email' : 'ইমেইল'}
@@ -95,7 +95,7 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
               </h2>
 
               {sent && (
-                <div className="p-3.5 rounded-lg bg-[#E8F0FE] border border-[#DADCE0] text-xs font-medium text-[#202124]">
+                <div className="p-3.5 rounded-lg bg-[#E6F4EA] border border-[#DADCE0] text-xs font-medium text-[#202124]">
                   {lang === 'en'
                     ? 'Thank you! Your message has been recorded. Our support team will contact you shortly.'
                     : 'ধন্যবাদ! আপনার বার্তা গ্রহণ করা হয়েছে। আমাদের টিম শীঘ্রই যোগাযোগ করবে।'}
@@ -112,7 +112,7 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1A73E8]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#137333]"
                   />
                 </div>
                 <div>
@@ -125,7 +125,7 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="017XXXXXXXX"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] tabular-nums focus:outline-none focus:border-[#1A73E8]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] tabular-nums focus:outline-none focus:border-[#137333]"
                   />
                 </div>
               </div>
@@ -139,13 +139,13 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1A73E8]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#137333]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-[#F8F9FA] text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-[#F8F9FA] text-sm font-semibold cursor-pointer"
               >
                 <Send className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
                 <span>{lang === 'en' ? 'Send Message' : 'বার্তা পাঠান'}</span>

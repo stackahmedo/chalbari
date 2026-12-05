@@ -113,7 +113,7 @@ export function Header({
           <button
             type="button"
             onClick={() => handleNav({ page: 'home' })}
-            className="text-xl sm:text-[22px] font-semibold tracking-tight text-[#202124] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8] rounded-lg px-1 py-1"
+            className="text-xl sm:text-[22px] font-semibold tracking-tight text-[#202124] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#137333] rounded-lg px-1 py-1"
           >
             {cms.brand[lang]}
           </button>
@@ -130,7 +130,7 @@ export function Header({
                 onClick={() => handleNav(item.target)}
                 className={`whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center border-b-2 transition-colors cursor-pointer hover:text-[#202124] ${
                   item.isActive
-                    ? 'text-[#1A73E8] border-[#1A73E8] font-semibold'
+                    ? 'text-[#137333] border-[#34A853] font-semibold'
                     : 'border-transparent'
                 }`}
               >
@@ -171,7 +171,7 @@ export function Header({
                 aria-haspopup="menu"
                 className={`w-11 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                   accountOpen || route.page === 'account'
-                    ? 'bg-[#E8F0FE] text-[#174EA6]'
+                    ? 'bg-[#E6F4EA] text-[#137333]'
                     : 'text-[#202124] hover:bg-[#F8F9FA]'
                 }`}
               >
@@ -182,7 +182,7 @@ export function Header({
                 <div
                   role="menu"
                   aria-label={lang === 'en' ? 'Account options' : 'অ্যাকাউন্ট অপশন'}
-                  className="absolute right-0 mt-2 w-60 rounded-xl bg-white border border-[#DADCE0] shadow-lg py-2 z-50"
+                  className="absolute right-0 mt-2 w-60 rounded-xl bg-white border border-[#DADCE0] shadow-sm py-2 z-50"
                 >
                   {account.isSignedIn ? (
                     <>
@@ -260,7 +260,7 @@ export function Header({
                             setAccountOpen(false);
                             onSignOut();
                           }}
-                          className="w-full px-4 py-2 text-left text-xs font-medium text-[#1A73E8] hover:bg-[#F8F9FA] flex items-center gap-2.5 cursor-pointer"
+                          className="w-full px-4 py-2 text-left text-xs font-medium text-[#137333] hover:bg-[#F8F9FA] flex items-center gap-2.5 cursor-pointer"
                         >
                           <LogOut className="w-4 h-4 text-[#5F6368]" strokeWidth={1.6} aria-hidden="true" />
                           <span>{lang === 'en' ? 'Sign Out' : 'সাইন আউট'}</span>
@@ -273,9 +273,9 @@ export function Header({
                         type="button"
                         role="menuitem"
                         onClick={() => handleNav({ page: 'account', tab: 'profile' })}
-                        className="w-full px-4 py-2.5 text-left text-xs font-semibold text-[#1A73E8] hover:bg-[#F8F9FA] flex items-center gap-2.5 cursor-pointer"
+                        className="w-full px-4 py-2.5 text-left text-xs font-semibold text-[#137333] hover:bg-[#F8F9FA] flex items-center gap-2.5 cursor-pointer"
                       >
-                        <LogIn className="w-4 h-4 text-[#1A73E8]" strokeWidth={1.6} aria-hidden="true" />
+                        <LogIn className="w-4 h-4 text-[#137333]" strokeWidth={1.6} aria-hidden="true" />
                         <span>{lang === 'en' ? 'Sign In' : 'সাইন ইন'}</span>
                       </button>
                       <button
@@ -319,7 +319,7 @@ export function Header({
             >
               <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.6} aria-hidden="true" />
               {cartCount > 0 && (
-                <span className="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#1A73E8] text-white text-[10px] font-semibold leading-none flex items-center justify-center tabular-nums">
+                <span className="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-[#137333] text-white text-[10px] font-semibold leading-none flex items-center justify-center tabular-nums">
                   {toLocaleDigits(cartCount, lang)}
                 </span>
               )}
@@ -350,7 +350,7 @@ export function Header({
               />
               <button
                 type="submit"
-                className="px-3.5 py-1.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-[#F8F9FA] text-xs font-medium cursor-pointer"
+                className="px-3.5 py-1.5 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-[#F8F9FA] text-xs font-medium cursor-pointer"
               >
                 {lang === 'en' ? 'Search' : 'খুঁজুন'}
               </button>

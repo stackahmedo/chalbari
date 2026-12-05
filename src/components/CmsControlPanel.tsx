@@ -36,7 +36,7 @@ function LocalizedInputs({
   onChange: (next: LocalizedText) => void;
 }) {
   const inputClass =
-    'w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1A73E8]';
+    'w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#137333]';
 
   return (
     <div className="space-y-1.5">
@@ -156,7 +156,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
               onClick={() => setSection(item.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 section === item.id
-                  ? 'bg-[#E8F0FE] text-[#1A73E8] border border-[#1A73E8]/30'
+                  ? 'bg-[#E6F4EA] text-[#137333] border border-[#137333]/30'
                   : 'text-[#5F6368] hover:bg-[#F8F9FA]'
               }`}
             >
@@ -169,7 +169,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
           <button
             type="button"
             onClick={onResetCms}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#DADCE0] bg-[#F8F9FA] hover:bg-[#F0F4F9] text-xs font-medium text-[#5F6368] cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#DADCE0] bg-[#F8F9FA] hover:bg-[#F8F9FA] text-xs font-medium text-[#5F6368] cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>{lang === 'en' ? 'Reset Defaults' : 'ডিফল্ট'}</span>
@@ -178,7 +178,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
             type="button"
             onClick={handleSave}
             className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white transition-colors cursor-pointer ${
-              isDirty ? 'bg-[#1A73E8] hover:bg-[#1557B0]' : 'bg-[#1A73E8]/80 hover:bg-[#1A73E8]'
+              isDirty ? 'bg-[#137333] hover:bg-[#0D652D]' : 'bg-[#137333]/80 hover:bg-[#137333]'
             }`}
           >
             <Save className="w-3.5 h-3.5" />
@@ -341,7 +341,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
                   key={idx}
                   className="p-4 rounded-lg bg-[#F8F9FA] border border-[#DADCE0] space-y-3"
                 >
-                  <p className="text-xs font-semibold text-[#1A73E8]">Column {idx + 1}</p>
+                  <p className="text-xs font-semibold text-[#137333]">Column {idx + 1}</p>
                   <LocalizedInputs
                     label="Title"
                     value={item.label}
@@ -405,7 +405,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
                 }
                 className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
                   draft.announcement.enabled
-                    ? 'bg-[#E8F0FE] text-[#1A73E8] border-[#1A73E8]/30'
+                    ? 'bg-[#E6F4EA] text-[#137333] border-[#137333]/30'
                     : 'bg-[#F8F9FA] text-[#5F6368] border-[#DADCE0]'
                 }`}
               >
@@ -465,7 +465,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
                   key={idx}
                   className="p-4 rounded-lg bg-[#F8F9FA] border border-[#DADCE0] space-y-3"
                 >
-                  <p className="text-xs font-semibold text-[#C49A45]">Step {step.index}</p>
+                  <p className="text-xs font-semibold text-[#137333]">Step {step.index}</p>
                   <LocalizedInputs
                     label="Step Title"
                     value={step.title}
@@ -500,7 +500,7 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
                   key={idx}
                   className="p-4 rounded-lg bg-[#F8F9FA] border border-[#DADCE0] space-y-3"
                 >
-                  <p className="text-xs font-semibold text-[#1A73E8]">Testimonial {idx + 1}</p>
+                  <p className="text-xs font-semibold text-[#137333]">Testimonial {idx + 1}</p>
                   <LocalizedInputs
                     label="Quote"
                     value={t.quote}
@@ -599,12 +599,12 @@ export function CmsControlPanel({ lang, cms, onSaveCms, onResetCms }: CmsControl
             <button
               type="button"
               onClick={handleExportJson}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-xs font-semibold cursor-pointer"
             >
               <Download className="w-4 h-4" />
               <span>{lang === 'en' ? 'Export CMS JSON' : 'JSON ডাউনলোড'}</span>
             </button>
-            <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#DADCE0] bg-[#F8F9FA] hover:bg-[#F0F4F9] text-[#202124] text-xs font-semibold cursor-pointer">
+            <label className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#DADCE0] bg-[#F8F9FA] hover:bg-[#F8F9FA] text-[#202124] text-xs font-semibold cursor-pointer">
               <Upload className="w-4 h-4" />
               <span>{lang === 'en' ? 'Import CMS JSON' : 'JSON আপলোড'}</span>
               <input

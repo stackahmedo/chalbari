@@ -53,7 +53,7 @@ export function CartCheckoutDrawer({
     >
       <div className="fixed inset-0 bg-[#202124]/40 " onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-md bg-[#F8F9FA] h-full flex flex-col border-l border-[#DADCE0] shadow-xl">
+      <div className="relative z-10 w-full max-w-md bg-[#F8F9FA] h-full flex flex-col border-l border-[#DADCE0] shadow-sm">
         <div className="flex items-center justify-between px-6 py-4 bg-white border-b border-[#DADCE0]">
           <h2 className="font-serif text-xl font-semibold text-[#202124]">
             {UI_COPY.cart.title[lang]}
@@ -62,7 +62,7 @@ export function CartCheckoutDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close bag"
-            className="w-9 h-9 rounded-lg flex items-center justify-center text-[#5F6368] hover:text-[#202124] hover:bg-[#F0F4F9] cursor-pointer"
+            className="w-9 h-9 rounded-lg flex items-center justify-center text-[#5F6368] hover:text-[#202124] hover:bg-[#F8F9FA] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -80,7 +80,7 @@ export function CartCheckoutDrawer({
                 onClose();
                 onNavigate({ page: 'shop' });
               }}
-              className="mt-6 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium cursor-pointer"
+              className="mt-6 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium cursor-pointer"
             >
               {UI_COPY.cart.browseBtn[lang]}
             </button>
@@ -96,9 +96,9 @@ export function CartCheckoutDrawer({
                       formatBDT(remainingForFree, lang)
                     )}
               </p>
-              <div className="mt-2 h-1.5 w-full rounded-full bg-[#F0F4F9] overflow-hidden">
+              <div className="mt-2 h-1.5 w-full rounded-full bg-[#F8F9FA] overflow-hidden">
                 <div
-                  className="h-full bg-[#1A73E8] transition-transform duration-300 origin-left"
+                  className="h-full bg-[#137333] transition-transform duration-300 origin-left"
                   style={{ transform: `scaleX(${freeProgress / 100})` }}
                 />
               </div>
@@ -154,7 +154,7 @@ export function CartCheckoutDrawer({
                             type="button"
                             onClick={() => onUpdateQty(item.key, -1)}
                             aria-label="Decrease quantity"
-                            className="w-7 h-7 flex items-center justify-center text-[#202124] hover:bg-[#F0F4F9] cursor-pointer"
+                            className="w-7 h-7 flex items-center justify-center text-[#202124] hover:bg-[#F8F9FA] cursor-pointer"
                           >
                             <Minus className="w-3 h-3" />
                           </button>
@@ -165,7 +165,7 @@ export function CartCheckoutDrawer({
                             type="button"
                             onClick={() => onUpdateQty(item.key, 1)}
                             aria-label="Increase quantity"
-                            className="w-7 h-7 flex items-center justify-center text-[#202124] hover:bg-[#F0F4F9] cursor-pointer"
+                            className="w-7 h-7 flex items-center justify-center text-[#202124] hover:bg-[#F8F9FA] cursor-pointer"
                           >
                             <Plus className="w-3 h-3" />
                           </button>
@@ -216,7 +216,7 @@ export function CartCheckoutDrawer({
               <button
                 type="button"
                 onClick={onProceedToCheckout}
-                className="mt-1 w-full inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[46px] rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium transition-colors cursor-pointer"
+                className="mt-1 w-full inline-flex items-center justify-center gap-2 py-3 px-5 min-h-[46px] rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium transition-colors cursor-pointer"
               >
                 <span>{UI_COPY.cart.proceedCheckout[lang]}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

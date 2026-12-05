@@ -59,7 +59,7 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
     <div className="py-10 sm:py-14">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium text-[#1A73E8]">
+          <p className="text-xs font-medium text-[#137333]">
             {lang === 'en' ? 'Restaurants · Catering · Corporate Pantries' : 'রেস্টুরেন্ট · ক্যাটারিং · কর্পোরেট'}
           </p>
           <h1 className="mt-1.5 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#202124]">
@@ -85,7 +85,7 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
                 id="wh-product"
                 value={productId}
                 onChange={(e) => setProductId(e.target.value)}
-                className="w-full px-3.5 py-2.5 min-h-[44px] text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                className="w-full px-3.5 py-2.5 min-h-[44px] text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
               >
                 {products.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -99,7 +99,7 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
               <span className="block text-xs font-medium text-[#5F6368] mb-2">
                 {lang === 'en' ? 'Order Volume (kg)' : 'পরিমাণ (কেজি)'}
               </span>
-              <div className="grid grid-cols-5 gap-1.5 p-1 rounded-lg bg-[#F0F4F9]">
+              <div className="grid grid-cols-5 gap-1.5 p-1 rounded-lg bg-[#F8F9FA]">
                 {QUANTITY_TIERS.map((tier) => (
                   <button
                     key={tier}
@@ -129,7 +129,7 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
                     {lang === 'en' ? '/kg' : '/কেজি'}
                   </span>
                 </p>
-                <p className="mt-1 text-xs font-medium text-[#1A73E8] tabular-nums">
+                <p className="mt-1 text-xs font-medium text-[#137333] tabular-nums">
                   {toLocaleDigits(pricing.discountPct, lang)}%{' '}
                   {lang === 'en' ? 'below retail 25kg rate' : 'কম ২৫ কেজি খুচরা দরের চেয়ে'}
                 </p>
@@ -142,7 +142,7 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
                 <p className="mt-1 font-serif text-3xl font-semibold text-[#202124] tabular-nums">
                   {formatBDT(pricing.total, lang)}
                 </p>
-                <p className="mt-1 text-xs font-medium text-[#C49A45] tabular-nums">
+                <p className="mt-1 text-xs font-medium text-[#137333] tabular-nums">
                   {lang === 'en' ? 'Save' : 'সাশ্রয়'} {formatBDT(pricing.saved, lang)}
                 </p>
               </div>
@@ -168,7 +168,7 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
           <div className="lg:col-span-6 bg-white rounded-xl border border-[#DADCE0] p-6 sm:p-7">
             {submittedQuote ? (
               <div className="py-6 space-y-4">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#1A73E8]">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#137333]">
                   <Check className="w-4 h-4" />
                   <span>{lang === 'en' ? 'Wholesale Quote Logged' : 'পাইকারি অনুরোধ গৃহীত'}</span>
                 </div>
@@ -183,7 +183,7 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
                 <button
                   type="button"
                   onClick={() => setSubmittedQuote(null)}
-                  className="px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium cursor-pointer"
+                  className="px-5 py-2.5 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium cursor-pointer"
                 >
                   {lang === 'en' ? 'Request Another Quote' : 'আরেকটি কোটেশন নিন'}
                 </button>
@@ -206,7 +206,7 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
                       value={businessName}
                       onChange={(e) => setBusinessName(e.target.value)}
                       placeholder="e.g. Dhaka Spice House"
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                     />
                   </div>
                   <div>
@@ -219,7 +219,7 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
                       required
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                     />
                   </div>
                 </div>
@@ -236,7 +236,7 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="017XXXXXXXX"
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg tabular-nums focus:outline-none focus:border-[#1A73E8]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg tabular-nums focus:outline-none focus:border-[#137333]"
                     />
                   </div>
                   <div>
@@ -249,7 +249,7 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
                       required
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                     />
                   </div>
                 </div>
@@ -268,13 +268,13 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
                         ? 'e.g. Need 10 × 25kg sacks delivered on the 1st of every month...'
                         : 'যেমন: প্রতি মাসের ১ তারিখে ১০ বস্তা ২৫ কেজি চাল প্রয়োজন...'
                     }
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3 px-5 min-h-[46px] rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium cursor-pointer tabular-nums"
+                  className="w-full py-3 px-5 min-h-[46px] rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium cursor-pointer tabular-nums"
                 >
                   {lang === 'en'
                     ? `Submit Quote · ${quantityKg}kg (${formatBDT(pricing.total, lang)})`

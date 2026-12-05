@@ -54,11 +54,6 @@ export function ProductCard({
   const reviewStats = getReviewSummary(product.id, reviews);
   const isAvailable = product.inStock && product.stockSacks > 0;
   const cookingCue = product.waterRatio[lang].replace(/\s*\([^)]*\)\s*/g, '').trim();
-  const isPremiumVariety =
-    product.category === 'chinigura' ||
-    product.category === 'basmati' ||
-    product.category === 'katari' ||
-    product.category === 'black';
 
   const handleQuickAdd = () => {
     if (!isAvailable) return;
@@ -68,7 +63,7 @@ export function ProductCard({
   };
 
   return (
-    <article className="group flex flex-col bg-[#FFFFFF] rounded-xl border border-[#DADCE0] p-2.5 sm:p-4 transition-colors duration-150 hover:border-[#BDC1C6] min-w-0">
+    <article className="group flex flex-col bg-[#FFFFFF] rounded-xl border border-[#DADCE0] p-2.5 sm:p-4 transition-colors duration-150 hover:border-[#34A853] min-w-0">
       {/* 1. Product Photo */}
       <div className="relative">
         <button
@@ -79,7 +74,7 @@ export function ProductCard({
               ? `View details for ${product.name.en}`
               : `${product.name.bn} বিস্তারিত দেখুন`
           }
-          className="block w-full text-left rounded-lg overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
+          className="block w-full text-left rounded-lg overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#137333]"
         >
           <ProductImage
             src={product.image}
@@ -90,13 +85,6 @@ export function ProductCard({
             imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
         </button>
-
-        {/* Subtle Gold Premium Indicator (no decorative green) */}
-        {isPremiumVariety && (
-          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#FDF8EC] border border-[#C49A45]/45 text-[10px] font-semibold text-[#8A6820]">
-            {lang === 'en' ? 'Heritage' : 'বিশেষ জাত'}
-          </span>
-        )}
 
         {/* Quiet Top-Right Compare & Wishlist Controls */}
         <div className="absolute top-2 right-2 flex items-center gap-1.5">
@@ -116,7 +104,7 @@ export function ProductCard({
             title={lang === 'en' ? 'Compare' : 'তুলনা'}
             className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
               isCompared
-                ? 'bg-[#E8F0FE] text-[#174EA6] border-[#1A73E8]'
+                ? 'bg-[#E6F4EA] text-[#137333] border-[#137333]'
                 : 'bg-white text-[#5F6368] border-[#DADCE0] hover:text-[#202124]'
             }`}
           >
@@ -155,7 +143,7 @@ export function ProductCard({
         onClick={() => onOpenProduct(product.slug)}
         className="mt-2.5 sm:mt-3 text-left cursor-pointer focus-visible:outline-none focus-visible:underline"
       >
-        <h3 className="text-[13px] sm:text-base font-semibold leading-snug text-[#202124] group-hover:text-[#1A73E8] transition-colors line-clamp-2 min-h-[2.3rem] sm:min-h-0">
+        <h3 className="text-[13px] sm:text-base font-semibold leading-snug text-[#202124] group-hover:text-[#137333] transition-colors line-clamp-2 min-h-[2.3rem] sm:min-h-0">
           {product.name[lang]}
         </h3>
       </button>
@@ -180,7 +168,7 @@ export function ProductCard({
             }
           >
             <Star
-              className="w-3 h-3 fill-[#C49A45] text-[#C49A45]"
+              className="w-3 h-3 fill-[#137333] text-[#137333]"
               aria-hidden="true"
             />
             <span>{toLocaleDigits(reviewStats.average, lang)}</span>
@@ -192,7 +180,7 @@ export function ProductCard({
       </div>
 
       {/* 4. Pack Selector */}
-      <div className="mt-2.5 sm:mt-3.5 pt-2.5 sm:pt-3 border-t border-[#F0F4F9] flex-1 flex flex-col justify-end">
+      <div className="mt-2.5 sm:mt-3.5 pt-2.5 sm:pt-3 border-t border-[#F8F9FA] flex-1 flex flex-col justify-end">
         <div
           role="group"
           aria-label={
@@ -217,13 +205,13 @@ export function ProductCard({
                 onClick={() => setActiveWeight(pack.weightKg)}
                 className={`inline-flex items-center justify-center gap-0.5 sm:gap-1 py-1 sm:py-1.5 px-1 sm:px-1.5 text-[10px] sm:text-xs rounded-lg transition-colors whitespace-nowrap cursor-pointer tabular-nums ${
                   isSelected
-                    ? 'border-2 border-[#1A73E8] bg-[#E8F0FE] text-[#174EA6] font-semibold'
-                    : 'border border-[#DADCE0] bg-white text-[#5F6368] hover:border-[#1A73E8]/50 hover:text-[#202124] font-medium'
+                    ? 'border-2 border-[#137333] bg-[#E6F4EA] text-[#137333] font-semibold'
+                    : 'border border-[#DADCE0] bg-white text-[#5F6368] hover:border-[#137333]/50 hover:text-[#202124] font-medium'
                 }`}
               >
                 {isSelected && (
                   <Check
-                    className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 text-[#1A73E8]"
+                    className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 text-[#137333]"
                     strokeWidth={2.5}
                     aria-hidden="true"
                   />
@@ -274,8 +262,8 @@ export function ProductCard({
           onClick={handleQuickAdd}
           className={`mt-2.5 sm:mt-3.5 w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-2 sm:px-3 min-h-[44px] rounded-lg text-[11px] sm:text-[13px] font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
             justAdded
-              ? 'bg-[#E8F0FE] text-[#174EA6] border border-[#1A73E8]/40'
-              : 'bg-[#1A73E8] hover:bg-[#1557B0] text-white'
+              ? 'bg-[#E6F4EA] text-[#137333] border border-[#137333]/40'
+              : 'bg-[#137333] hover:bg-[#0D652D] text-white'
           }`}
         >
           {justAdded ? (

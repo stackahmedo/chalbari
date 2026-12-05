@@ -64,7 +64,7 @@ export function TrackOrderPage({
     <div className="py-10 sm:py-14">
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
-          <p className="text-xs font-medium text-[#1A73E8]">
+          <p className="text-xs font-medium text-[#137333]">
             {lang === 'en' ? 'Live Dispatch Status' : 'লাইভ ডেলিভারি স্ট্যাটাস'}
           </p>
           <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-[#202124]">
@@ -91,12 +91,12 @@ export function TrackOrderPage({
               placeholder={
                 lang === 'en' ? 'Order ID (CB-4821) or 017XXXXXXXX' : 'অর্ডার আইডি বা মোবাইল নম্বর'
               }
-              className="w-full pl-10 pr-4 py-3 min-h-[46px] text-sm bg-white border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+              className="w-full pl-10 pr-4 py-3 min-h-[46px] text-sm bg-white border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
             />
           </div>
           <button
             type="submit"
-            className="px-6 py-3 min-h-[46px] rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
+            className="px-6 py-3 min-h-[46px] rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
           >
             {lang === 'en' ? 'Track Order' : 'খুঁজুন'}
           </button>
@@ -117,8 +117,8 @@ export function TrackOrderPage({
                 }}
                 className={`px-2.5 py-1 rounded-md border tabular-nums transition-colors cursor-pointer ${
                   activeOrder?.id === o.id
-                    ? 'bg-[#1A73E8] text-white border-[#1A73E8]'
-                    : 'bg-white border-[#DADCE0] text-[#202124] hover:border-[#1A73E8]'
+                    ? 'bg-[#137333] text-white border-[#137333]'
+                    : 'bg-white border-[#DADCE0] text-[#202124] hover:border-[#137333]'
                 }`}
               >
                 #{o.id}
@@ -159,7 +159,7 @@ export function TrackOrderPage({
                 <h2 className="mt-1 font-serif text-2xl font-semibold text-[#202124] tabular-nums">
                   #{activeOrder.id}
                 </h2>
-                <p className="mt-1 text-sm font-medium text-[#1A73E8]">
+                <p className="mt-1 text-sm font-medium text-[#137333]">
                   {getOrderStatusLabel(activeOrder.status, lang)} ·{' '}
                   {activeOrder.estimatedDelivery[lang]}
                 </p>
@@ -169,7 +169,7 @@ export function TrackOrderPage({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#DADCE0] text-xs font-medium text-[#202124] hover:bg-[#F0F4F9] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#DADCE0] text-xs font-medium text-[#202124] hover:bg-[#F8F9FA] cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>{lang === 'en' ? 'Print' : 'প্রিন্ট'}</span>
@@ -177,7 +177,7 @@ export function TrackOrderPage({
                 <button
                   type="button"
                   onClick={() => onReorder(activeOrder)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-xs font-medium cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>{UI_COPY.ordersDrawer.reorder[lang]}</span>
@@ -202,7 +202,7 @@ export function TrackOrderPage({
                       key={st}
                       className={`p-3.5 rounded-lg border ${
                         current
-                          ? 'border-[#1A73E8] bg-[#E8F0FE]/50'
+                          ? 'border-[#137333] bg-[#E6F4EA]/50'
                           : done
                           ? 'border-[#DADCE0] bg-[#F8F9FA]'
                           : 'border-[#DADCE0] bg-white opacity-60'
@@ -212,7 +212,7 @@ export function TrackOrderPage({
                         <span className="text-xs font-medium text-[#5F6368] tabular-nums">
                           0{idx + 1}
                         </span>
-                        {done && <Check className="w-4 h-4 text-[#1A73E8]" aria-hidden="true" />}
+                        {done && <Check className="w-4 h-4 text-[#137333]" aria-hidden="true" />}
                       </div>
                       <p className="mt-2 text-sm font-semibold text-[#202124]">
                         {getOrderStatusLabel(st, lang)}
@@ -256,7 +256,7 @@ export function TrackOrderPage({
                   );
                 })}
                 {activeOrder.discountBdt > 0 && (
-                  <div className="flex justify-between text-[#1A73E8]">
+                  <div className="flex justify-between text-[#137333]">
                     <span>
                       {lang === 'en' ? 'Discount' : 'ছাড়'} ({activeOrder.promoCode})
                     </span>
@@ -285,7 +285,7 @@ export function TrackOrderPage({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'admin' })}
-                className="text-[#1A73E8] font-medium underline underline-offset-2 cursor-pointer"
+                className="text-[#137333] font-medium underline underline-offset-2 cursor-pointer"
               >
                 {lang === 'en' ? 'Store Manager' : 'স্টোর ম্যানেজার'}
               </button>

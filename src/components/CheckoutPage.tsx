@@ -162,7 +162,7 @@ export function CheckoutPage({
           <div className="bg-white rounded-xl border border-[#DADCE0] p-6 sm:p-8 space-y-6">
             <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[#DADCE0]">
               <div>
-                <p className="text-xs font-medium text-[#1A73E8]">
+                <p className="text-xs font-medium text-[#137333]">
                   {UI_COPY.cart.receiptTitle[lang]}
                 </p>
                 <h1 className="mt-1 font-serif text-3xl font-semibold text-[#202124] tabular-nums">
@@ -184,15 +184,15 @@ export function CheckoutPage({
                     setCopied(true);
                     window.setTimeout(() => setCopied(false), 1600);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#DADCE0] text-xs font-medium text-[#202124] hover:bg-[#F0F4F9] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#DADCE0] text-xs font-medium text-[#202124] hover:bg-[#F8F9FA] cursor-pointer"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-[#1A73E8]" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-[#137333]" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? UI_COPY.cart.copied[lang] : UI_COPY.cart.copyId[lang]}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#DADCE0] text-xs font-medium text-[#202124] hover:bg-[#F0F4F9] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#DADCE0] text-xs font-medium text-[#202124] hover:bg-[#F8F9FA] cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>{lang === 'en' ? 'Print Invoice' : 'ইনভয়েস প্রিন্ট'}</span>
@@ -246,7 +246,7 @@ export function CheckoutPage({
               })}
 
               {confirmedReceipt.discountBdt > 0 && (
-                <div className="flex justify-between text-[#1A73E8]">
+                <div className="flex justify-between text-[#137333]">
                   <span>
                     {lang === 'en' ? 'Promo Discount' : 'প্রোমো ছাড়'} ({confirmedReceipt.promoCode})
                   </span>
@@ -275,14 +275,14 @@ export function CheckoutPage({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'track', orderId: confirmedReceipt.id })}
-                className="flex-1 py-3 px-5 min-h-[44px] rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium cursor-pointer"
+                className="flex-1 py-3 px-5 min-h-[44px] rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium cursor-pointer"
               >
                 {lang === 'en' ? 'Track This Order' : 'অর্ডার ট্র্যাক করুন'}
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'shop' })}
-                className="flex-1 py-3 px-5 min-h-[44px] rounded-lg border border-[#DADCE0] hover:border-[#1A73E8]/40 text-sm font-medium text-[#202124] cursor-pointer"
+                className="flex-1 py-3 px-5 min-h-[44px] rounded-lg border border-[#DADCE0] hover:border-[#137333]/40 text-sm font-medium text-[#202124] cursor-pointer"
               >
                 {UI_COPY.cart.continueShopping[lang]}
               </button>
@@ -303,7 +303,7 @@ export function CheckoutPage({
         <button
           type="button"
           onClick={() => onNavigate({ page: 'shop' })}
-          className="mt-6 px-6 py-3 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium cursor-pointer"
+          className="mt-6 px-6 py-3 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium cursor-pointer"
         >
           {UI_COPY.cart.browseBtn[lang]}
         </button>
@@ -353,8 +353,8 @@ export function CheckoutPage({
                       onClick={() => applySavedAddress(addr)}
                       className={`text-left p-3.5 rounded-lg border transition-colors cursor-pointer ${
                         address === addr.address
-                          ? 'border-[#1A73E8] bg-[#E8F0FE]/40'
-                          : 'border-[#DADCE0] hover:border-[#1A73E8]/40'
+                          ? 'border-[#137333] bg-[#E6F4EA]/40'
+                          : 'border-[#DADCE0] hover:border-[#137333]/40'
                       }`}
                     >
                       <p className="text-xs font-semibold text-[#202124]">{addr.label}</p>
@@ -383,7 +383,7 @@ export function CheckoutPage({
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder={UI_COPY.cart.fullNamePlaceholder[lang]}
-                    className="w-full px-3.5 py-2.5 min-h-[42px] text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                    className="w-full px-3.5 py-2.5 min-h-[42px] text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                   />
                 </div>
                 <div>
@@ -397,7 +397,7 @@ export function CheckoutPage({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="017XXXXXXXX"
-                    className="w-full px-3.5 py-2.5 min-h-[42px] text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg tabular-nums focus:outline-none focus:border-[#1A73E8]"
+                    className="w-full px-3.5 py-2.5 min-h-[42px] text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg tabular-nums focus:outline-none focus:border-[#137333]"
                   />
                 </div>
               </div>
@@ -413,7 +413,7 @@ export function CheckoutPage({
                     aria-pressed={zone === 'dhaka'}
                     className={`p-3.5 rounded-lg border text-left transition-colors cursor-pointer ${
                       zone === 'dhaka'
-                        ? 'bg-[#E8F0FE]/50 border-[#1A73E8] ring-1 ring-[#1A73E8]'
+                        ? 'bg-[#E6F4EA]/50 border-[#137333] ring-1 ring-[#137333]'
                         : 'bg-[#F8F9FA] border-[#DADCE0]'
                     }`}
                   >
@@ -434,7 +434,7 @@ export function CheckoutPage({
                     aria-pressed={zone === 'nationwide'}
                     className={`p-3.5 rounded-lg border text-left transition-colors cursor-pointer ${
                       zone === 'nationwide'
-                        ? 'bg-[#E8F0FE]/50 border-[#1A73E8] ring-1 ring-[#1A73E8]'
+                        ? 'bg-[#E6F4EA]/50 border-[#137333] ring-1 ring-[#137333]'
                         : 'bg-[#F8F9FA] border-[#DADCE0]'
                     }`}
                   >
@@ -460,7 +460,7 @@ export function CheckoutPage({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder={UI_COPY.cart.addressPlaceholder[lang]}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                 />
               </div>
 
@@ -469,7 +469,7 @@ export function CheckoutPage({
                   type="checkbox"
                   checked={saveAddressChecked}
                   onChange={(e) => setSaveAddressChecked(e.target.checked)}
-                  className="accent-[#1A73E8]"
+                  className="accent-[#137333]"
                 />
                 <span>
                   {lang === 'en'
@@ -500,8 +500,8 @@ export function CheckoutPage({
                     aria-pressed={paymentMethod === m.id}
                     className={`py-3 px-3 min-h-[44px] rounded-lg border text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                       paymentMethod === m.id
-                        ? 'bg-[#1A73E8] text-white border-[#1A73E8]'
-                        : 'bg-[#F8F9FA] text-[#202124] border-[#DADCE0] hover:border-[#1A73E8]/40'
+                        ? 'bg-[#137333] text-white border-[#137333]'
+                        : 'bg-[#F8F9FA] text-[#202124] border-[#DADCE0] hover:border-[#137333]/40'
                     }`}
                   >
                     {m.label}
@@ -530,7 +530,7 @@ export function CheckoutPage({
                         value={walletNumber}
                         onChange={(e) => setWalletNumber(e.target.value)}
                         placeholder="01XXXXXXXXX"
-                        className="w-full px-3 py-2 text-sm bg-white border border-[#DADCE0] rounded-lg tabular-nums focus:outline-none focus:border-[#1A73E8]"
+                        className="w-full px-3 py-2 text-sm bg-white border border-[#DADCE0] rounded-lg tabular-nums focus:outline-none focus:border-[#137333]"
                       />
                     </div>
                     <div>
@@ -544,7 +544,7 @@ export function CheckoutPage({
                         value={transactionId}
                         onChange={(e) => setTransactionId(e.target.value)}
                         placeholder="e.g. BKA89X42LM"
-                        className="w-full px-3 py-2 text-sm uppercase bg-white border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                        className="w-full px-3 py-2 text-sm uppercase bg-white border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                       />
                     </div>
                   </div>
@@ -600,7 +600,7 @@ export function CheckoutPage({
                     value={promoInput}
                     onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
                     placeholder={lang === 'en' ? 'Promo code (e.g. CHALBARI10)' : 'প্রোমো কোড দিন'}
-                    className="w-full pl-8 pr-3 py-2 text-xs uppercase bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                    className="w-full pl-8 pr-3 py-2 text-xs uppercase bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                   />
                 </div>
                 <button
@@ -615,7 +615,7 @@ export function CheckoutPage({
               {promoFeedback && (
                 <p
                   className={`text-xs ${
-                    totals.promoResult.valid ? 'text-[#1A73E8] font-medium' : 'text-red-700'
+                    totals.promoResult.valid ? 'text-[#137333] font-medium' : 'text-red-700'
                   }`}
                 >
                   {promoFeedback}
@@ -632,7 +632,7 @@ export function CheckoutPage({
                       key={p.code}
                       type="button"
                       onClick={() => handleApplyPromo(p.code)}
-                      className="underline underline-offset-2 hover:text-[#1A73E8] font-medium cursor-pointer"
+                      className="underline underline-offset-2 hover:text-[#137333] font-medium cursor-pointer"
                     >
                       {p.code}
                     </button>
@@ -649,7 +649,7 @@ export function CheckoutPage({
                 </span>
               </div>
               {totals.discountBdt > 0 && (
-                <div className="flex justify-between text-[#1A73E8] font-medium">
+                <div className="flex justify-between text-[#137333] font-medium">
                   <span>
                     {lang === 'en' ? 'Discount' : 'ছাড়'} ({appliedPromo})
                   </span>
@@ -674,7 +674,7 @@ export function CheckoutPage({
 
             <button
               type="submit"
-              className="w-full py-3.5 px-5 min-h-[48px] rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium transition-colors cursor-pointer tabular-nums"
+              className="w-full py-3.5 px-5 min-h-[48px] rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium transition-colors cursor-pointer tabular-nums"
             >
               {UI_COPY.cart.placeOrder[lang]} · {formatBDT(totals.totalBdt, lang)}
             </button>

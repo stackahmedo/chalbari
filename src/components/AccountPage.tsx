@@ -138,7 +138,7 @@ export function AccountPage({
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#DADCE0]">
           <div>
-            <p className="text-xs font-medium text-[#1A73E8]">
+            <p className="text-xs font-medium text-[#137333]">
               {account.isSignedIn
                 ? lang === 'en'
                   ? `Signed in · ${account.phone}`
@@ -161,7 +161,7 @@ export function AccountPage({
               <button
                 type="button"
                 onClick={onSignOut}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DADCE0] bg-white hover:bg-[#F0F4F9] text-xs font-medium text-[#5F6368] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DADCE0] bg-white hover:bg-[#F8F9FA] text-xs font-medium text-[#5F6368] cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>{lang === 'en' ? 'Sign Out' : 'সাইন আউট'}</span>
@@ -177,7 +177,7 @@ export function AccountPage({
             className="mt-6 bg-white rounded-xl border border-[#DADCE0] p-6 space-y-4"
           >
             <div className="flex items-center gap-2">
-              <UserCheck className="w-4 h-4 text-[#1A73E8]" />
+              <UserCheck className="w-4 h-4 text-[#137333]" />
               <h2 className="text-base font-semibold text-[#202124]">
                 {lang === 'en'
                   ? 'Sign In or Create Customer Account'
@@ -243,7 +243,7 @@ export function AccountPage({
               </div>
               <button
                 type="submit"
-                className="py-2.5 px-4 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold cursor-pointer"
+                className="py-2.5 px-4 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-xs font-semibold cursor-pointer"
               >
                 {lang === 'en' ? 'Sign In' : 'সাইন ইন'}
               </button>
@@ -253,7 +253,7 @@ export function AccountPage({
         <>
 
         {/* Clean Segmented Tabs */}
-        <div className="mt-6 inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F0F4F9] border border-[#DADCE0]">
+        <div className="mt-6 inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F8F9FA] border border-[#DADCE0]">
           {(
             [
               {
@@ -280,7 +280,7 @@ export function AccountPage({
               onClick={() => setTab(item.id)}
               className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer tabular-nums ${
                 tab === item.id
-                  ? 'bg-[#1A73E8] text-white'
+                  ? 'bg-[#137333] text-white'
                   : 'text-[#5F6368] hover:text-[#202124]'
               }`}
             >
@@ -337,7 +337,7 @@ export function AccountPage({
                 </h2>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-xs font-semibold cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{lang === 'en' ? 'Save Profile' : 'সংরক্ষণ করুন'}</span>
@@ -455,7 +455,7 @@ export function AccountPage({
                         #{order.id}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-medium text-[#1A73E8]">
+                      <span className="font-medium text-[#137333]">
                         {getOrderStatusLabel(order.status, lang)}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -485,14 +485,14 @@ export function AccountPage({
                     <button
                       type="button"
                       onClick={() => onNavigate({ page: 'track', orderId: order.id })}
-                      className="px-3.5 py-2 rounded-lg border border-[#DADCE0] hover:border-[#1A73E8] text-xs font-medium text-[#202124] cursor-pointer"
+                      className="px-3.5 py-2 rounded-lg border border-[#DADCE0] hover:border-[#137333] text-xs font-medium text-[#202124] cursor-pointer"
                     >
                       {lang === 'en' ? 'Track' : 'ট্র্যাক'}
                     </button>
                     <button
                       type="button"
                       onClick={() => onReorder(order)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-medium cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-xs font-medium cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{UI_COPY.ordersDrawer.reorder[lang]}</span>
@@ -520,7 +520,7 @@ export function AccountPage({
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'shop' })}
-                  className="mt-5 px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium cursor-pointer"
+                  className="mt-5 px-5 py-2.5 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium cursor-pointer"
                 >
                   {lang === 'en' ? 'Browse Catalog' : 'চাল দেখুন'}
                 </button>
@@ -559,7 +559,7 @@ export function AccountPage({
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-sm font-semibold text-[#202124]">{addr.label}</p>
                       {addr.isDefault && (
-                        <span className="text-xs font-medium text-[#1A73E8]">
+                        <span className="text-xs font-medium text-[#137333]">
                           {lang === 'en' ? 'Default' : 'ডিফল্ট'}
                         </span>
                       )}
@@ -574,7 +574,7 @@ export function AccountPage({
                       <button
                         type="button"
                         onClick={() => onSetDefaultAddress(addr.id)}
-                        className="font-medium text-[#1A73E8] hover:underline cursor-pointer"
+                        className="font-medium text-[#137333] hover:underline cursor-pointer"
                       >
                         {lang === 'en' ? 'Set as Default' : 'ডিফল্ট করুন'}
                       </button>
@@ -600,7 +600,7 @@ export function AccountPage({
               <button
                 type="button"
                 onClick={() => setShowAddrForm((v) => !v)}
-                className="min-h-[160px] rounded-xl border border-dashed border-[#DADCE0] hover:border-[#1A73E8] bg-white/50 flex flex-col items-center justify-center gap-2 text-sm font-medium text-[#5F6368] hover:text-[#1A73E8] transition-colors cursor-pointer"
+                className="min-h-[160px] rounded-xl border border-dashed border-[#DADCE0] hover:border-[#137333] bg-white/50 flex flex-col items-center justify-center gap-2 text-sm font-medium text-[#5F6368] hover:text-[#137333] transition-colors cursor-pointer"
               >
                 <Plus className="w-5 h-5" />
                 <span>{lang === 'en' ? 'Add New Address' : 'নতুন ঠিকানা যোগ করুন'}</span>
@@ -622,7 +622,7 @@ export function AccountPage({
                     value={label}
                     onChange={(e) => setLabel(e.target.value)}
                     placeholder={lang === 'en' ? 'Label (e.g. Office — Gulshan)' : 'নাম (যেমন: অফিস)'}
-                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                   />
                   <input
                     type="text"
@@ -630,7 +630,7 @@ export function AccountPage({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder={UI_COPY.cart.fullName[lang]}
-                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -640,12 +640,12 @@ export function AccountPage({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="017XXXXXXXX"
-                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg tabular-nums focus:outline-none focus:border-[#1A73E8]"
+                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg tabular-nums focus:outline-none focus:border-[#137333]"
                   />
                   <select
                     value={zone}
                     onChange={(e) => setZone(e.target.value as DeliveryZone)}
-                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                   >
                     <option value="dhaka">{UI_COPY.cart.dhakaZone[lang]}</option>
                     <option value="nationwide">{UI_COPY.cart.nationwideZone[lang]}</option>
@@ -657,12 +657,12 @@ export function AccountPage({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder={UI_COPY.cart.addressPlaceholder[lang]}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#137333]"
                 />
                 <div className="flex items-center gap-2">
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium cursor-pointer"
+                    className="px-5 py-2.5 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-white text-sm font-medium cursor-pointer"
                   >
                     {lang === 'en' ? 'Save Address' : 'সংরক্ষণ করুন'}
                   </button>

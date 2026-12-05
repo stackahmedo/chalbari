@@ -618,7 +618,7 @@ export default function App() {
             <div
               role="group"
               aria-label="Language switcher"
-              className="inline-flex items-center p-0.5 rounded-lg bg-[#F0F4F9] border border-[#DADCE0]"
+              className="inline-flex items-center p-0.5 rounded-lg bg-[#F8F9FA] border border-[#DADCE0]"
             >
               <button
                 type="button"
@@ -827,7 +827,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-[#202124] text-white text-xs sm:text-sm px-4 py-3 rounded-lg shadow-lg border border-white/10 max-w-sm"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-[#202124] text-white text-xs sm:text-sm px-4 py-3 rounded-lg shadow-sm border border-white/10 max-w-sm"
         >
           <span className="truncate">{toast.text}</span>
           {toast.actionLabel && toast.onAction && (

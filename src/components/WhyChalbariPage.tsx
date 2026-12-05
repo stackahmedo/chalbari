@@ -105,7 +105,7 @@ export function WhyChalbariPage({ lang, onNavigate }: WhyChalbariPageProps) {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header */}
         <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-semibold text-[#C49A45] uppercase tracking-wider">
+          <p className="text-xs font-semibold text-[#137333] uppercase tracking-wider">
             {lang === 'en' ? 'Why Chalbari' : 'কেন চালবাড়ি'}
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#202124]">
@@ -129,7 +129,7 @@ export function WhyChalbariPage({ lang, onNavigate }: WhyChalbariPageProps) {
                 key={idx}
                 className="bg-white rounded-xl border border-[#DADCE0] p-6 space-y-3"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#F8F9FA] border border-[#DADCE0] flex items-center justify-center text-[#1A73E8]">
+                <div className="w-10 h-10 rounded-lg bg-[#F8F9FA] border border-[#DADCE0] flex items-center justify-center text-[#137333]">
                   <Icon className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
                 </div>
                 <h2 className="text-base font-semibold text-[#202124]">{item.title[lang]}</h2>
@@ -165,7 +165,7 @@ export function WhyChalbariPage({ lang, onNavigate }: WhyChalbariPageProps) {
         </div>
 
         {/* CTA */}
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-[#F0F4F9] rounded-2xl border border-[#DADCE0] p-6 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 bg-[#F8F9FA] rounded-2xl border border-[#DADCE0] p-6 sm:p-8">
           <div>
             <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#202124]">
               {lang === 'en'
@@ -181,7 +181,7 @@ export function WhyChalbariPage({ lang, onNavigate }: WhyChalbariPageProps) {
           <button
             type="button"
             onClick={() => onNavigate({ page: 'shop' })}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-[#F8F9FA] text-sm font-semibold cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#137333] hover:bg-[#0D652D] text-[#F8F9FA] text-sm font-semibold cursor-pointer"
           >
             <span>{lang === 'en' ? 'Browse All Rice' : 'সকল চাল দেখুন'}</span>
             <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
