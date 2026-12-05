@@ -4,6 +4,7 @@ interface ProductImageProps {
   src: string;
   alt: string;
   title: string;
+  priority?: boolean;
   className?: string;
   imgClassName?: string;
 }
@@ -12,6 +13,7 @@ export function ProductImage({
   src,
   alt,
   title,
+  priority = false,
   className = '',
   imgClassName = '',
 }: ProductImageProps) {
@@ -51,7 +53,9 @@ export function ProductImage({
         src={src}
         alt={alt}
         referrerPolicy="no-referrer"
-        loading="lazy"
+        loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchPriority={priority ? 'high' : 'auto'}
         onError={() => setFailed(true)}
         className={`w-full h-full object-cover ${imgClassName}`}
       />

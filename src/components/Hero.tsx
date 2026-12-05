@@ -80,8 +80,9 @@ export function Hero({ lang, onChangeLang, onNavigate }: HeroProps) {
           <div className="absolute inset-0">
             <ProductImage
               src={HERO_IMAGE_PATH}
-              alt="Three stoneware bowls of Chal Bari BD red fiber rice, fine white Miniket rice, and aromatic Chinigura rice on sunlit travertine"
+              alt="Three stoneware bowls of চালবাড়ি red fiber rice, fine white Miniket rice, and aromatic Chinigura rice on sunlit travertine"
               title={UI_COPY.brand[lang]}
+              priority
               className="w-full h-full"
               imgClassName="object-center"
             />

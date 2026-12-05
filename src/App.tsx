@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import {
   AppRoute,
   CartItem,
@@ -33,21 +33,44 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { CatalogSection } from './components/CatalogSection';
 import { SourcingSection } from './components/SourcingSection';
-import { ProductDetailPage } from './components/ProductDetailPage';
-import { CheckoutPage } from './components/CheckoutPage';
-import { TrackOrderPage } from './components/TrackOrderPage';
-import { AccountPage } from './components/AccountPage';
-import { WholesalePage } from './components/WholesalePage';
-import { HowToOrderPage } from './components/HowToOrderPage';
-import { ContactPage } from './components/ContactPage';
-import { AuthModal } from './components/AuthModal';
-import { LoginPage } from './components/LoginPage';
-import { SignUpPage } from './components/SignUpPage';
-import { AdminDashboardPage } from './components/AdminDashboardPage';
-import { CartCheckoutDrawer } from './components/CartCheckoutDrawer';
 import { Footer } from './components/Footer';
-import { HowToOrderPage } from './components/HowToOrderPage';
-import { ContactPage } from './components/ContactPage';
+
+const ProductDetailPage = lazy(() =>
+  import('./components/ProductDetailPage').then((m) => ({ default: m.ProductDetailPage }))
+);
+const CheckoutPage = lazy(() =>
+  import('./components/CheckoutPage').then((m) => ({ default: m.CheckoutPage }))
+);
+const TrackOrderPage = lazy(() =>
+  import('./components/TrackOrderPage').then((m) => ({ default: m.TrackOrderPage }))
+);
+const AccountPage = lazy(() =>
+  import('./components/AccountPage').then((m) => ({ default: m.AccountPage }))
+);
+const WholesalePage = lazy(() =>
+  import('./components/WholesalePage').then((m) => ({ default: m.WholesalePage }))
+);
+const HowToOrderPage = lazy(() =>
+  import('./components/HowToOrderPage').then((m) => ({ default: m.HowToOrderPage }))
+);
+const ContactPage = lazy(() =>
+  import('./components/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const AuthModal = lazy(() =>
+  import('./components/AuthModal').then((m) => ({ default: m.AuthModal }))
+);
+const LoginPage = lazy(() =>
+  import('./components/LoginPage').then((m) => ({ default: m.LoginPage }))
+);
+const SignUpPage = lazy(() =>
+  import('./components/SignUpPage').then((m) => ({ default: m.SignUpPage }))
+);
+const AdminDashboardPage = lazy(() =>
+  import('./components/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage }))
+);
+const CartCheckoutDrawer = lazy(() =>
+  import('./components/CartCheckoutDrawer').then((m) => ({ default: m.CartCheckoutDrawer }))
+);
 
 const STORAGE_KEYS = {
   lang: 'chalbari_lang_v3',
@@ -624,6 +647,13 @@ export default function App() {
       )}
 
       <main className="flex-1">
+        <Suspense
+          fallback={
+            <div className="py-20 text-center text-sm text-[#4A6355]">
+              {lang === 'en' ? 'Loading...' : 'লোড হচ্ছে...'}
+            </div>
+          }
+        >
         {route.page === 'home' && (
           <>
             <Hero lang={lang} onChangeLang={setLang} onNavigate={navigate} />
@@ -746,14 +776,6 @@ export default function App() {
           />
         )}
 
-        {route.page === 'how-to-order' && (
-          <HowToOrderPage lang={lang} onNavigate={navigate} />
-        )}
-
-        {route.page === 'contact' && (
-          <ContactPage lang={lang} onNavigate={navigate} />
-        )}
-
         {route.page === 'admin' && (
           <AdminDashboardPage
             lang={lang}
@@ -770,33 +792,40 @@ export default function App() {
             onUpdateWholesaleStatus={handleUpdateWholesaleStatus}
           />
         )}
+        </Suspense>
       </main>
 
       <Footer lang={lang} onChangeLang={setLang} onNavigate={navigate} />
 
-      <CartCheckoutDrawer
-        lang={lang}
-        isOpen={cartOpen}
-        items={cart}
-        products={products}
-        onClose={() => setCartOpen(false)}
-        onUpdateQty={handleUpdateQty}
-        onRemoveItem={handleRemoveItem}
-        onProceedToCheckout={() => {
-          setCartOpen(false);
-          navigate({ page: 'checkout' });
-        }}
-        onNavigate={navigate}
-      />
+      <Suspense fallback={null}>
+        {cartOpen && (
+          <CartCheckoutDrawer
+            lang={lang}
+            isOpen={cartOpen}
+            items={cart}
+            products={products}
+            onClose={() => setCartOpen(false)}
+            onUpdateQty={handleUpdateQty}
+            onRemoveItem={handleRemoveItem}
+            onProceedToCheckout={() => {
+              setCartOpen(false);
+              navigate({ page: 'checkout' });
+            }}
+            onNavigate={navigate}
+          />
+        )}
 
-      <AuthModal
-        lang={lang}
-        isOpen={authModalOpen}
-        currentUser={currentUser}
-        onClose={() => setAuthModalOpen(false)}
-        onNavigate={navigate}
-        onLogout={handleLogout}
-      />
+        {authModalOpen && (
+          <AuthModal
+            lang={lang}
+            isOpen={authModalOpen}
+            currentUser={currentUser}
+            onClose={() => setAuthModalOpen(false)}
+            onNavigate={navigate}
+            onLogout={handleLogout}
+          />
+        )}
+      </Suspense>
 
       {/* Quiet Toast Feedback */}
       {toast && (

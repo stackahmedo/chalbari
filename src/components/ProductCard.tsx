@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Check, Heart, Plus, Scale, Star } from 'lucide-react';
 import { Lang, PackWeight, ProductReview, RiceProduct } from '../types';
 import { formatBDT, toLocaleDigits, UI_COPY } from '../data/translations';
@@ -17,7 +17,7 @@ interface ProductCardProps {
   onAddToCart: (product: RiceProduct, weightKg: PackWeight) => void;
 }
 
-export function ProductCard({
+export const ProductCard = memo(function ProductCard({
   lang,
   product,
   reviews,
@@ -205,4 +205,4 @@ export function ProductCard({
       </div>
     </article>
   );
-}
+});
