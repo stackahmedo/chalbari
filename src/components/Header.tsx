@@ -29,6 +29,11 @@ export function Header({
 
   const navItems: { label: string; target: AppRoute; isActive: boolean }[] = [
     {
+      label: lang === 'en' ? 'Home' : 'হোম',
+      target: { page: 'home' },
+      isActive: route.page === 'home',
+    },
+    {
       label: UI_COPY.nav.allProducts[lang],
       target: { page: 'shop' },
       isActive: route.page === 'shop' || route.page === 'product',
