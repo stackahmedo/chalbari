@@ -37,8 +37,8 @@ export const UI_COPY = {
       bn: 'দিনাজপুর · নওগাঁ · শেরপুর · সরাসরি মিল থেকে',
     },
     title: {
-      en: 'Pure Bangladeshi rice, milled fresh for your daily table.',
-      bn: 'খাঁটি দেশি চাল, সরাসরি মিল থেকে আপনার প্রতিদিনের টেবিলে।',
+      en: 'Trust in purity, a promise of quality.',
+      bn: 'বিশুদ্ধতায় আস্থা, গুণগত মানের প্রতিশ্রুতি',
     },
     subtitle: {
       en: 'Unpolished fiber-rich red rice, zero-chemical daily Miniket, and aged Dinajpur Chinigura—packed cleanly in 5kg, 10kg, and 25kg sacks with same-day Dhaka dispatch.',
