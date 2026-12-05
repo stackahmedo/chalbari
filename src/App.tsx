@@ -45,7 +45,7 @@ import { Footer } from './components/Footer';
 
 const STORAGE_KEYS = {
   lang: 'chalbari_lang_v3',
-  products: 'chalbari_products_v5',
+  products: 'chalbari_products_v6',
   cart: 'chalbari_cart_v2',
   orders: 'chalbari_orders_v2',
   reviews: 'chalbari_reviews_v2',

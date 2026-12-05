@@ -1,4 +1,5 @@
 import { OrderReceipt, ProductReview, PromoCode, RiceProduct, SavedAddress, WholesaleInquiry } from '../types';
+import { buildHomeFeaturedProducts } from './homeFeaturedProducts';
 import { buildImportedProducts } from './importedProducts';
 
 export const HERO_IMAGE_PATH = '/src/assets/images/hero_chalbari_harvest_1795860158039.jpg';
@@ -7,7 +8,7 @@ export const FREE_DELIVERY_THRESHOLD_BDT = 2500;
 export const DHAKA_DELIVERY_FEE_BDT = 60;
 export const NATIONWIDE_DELIVERY_FEE_BDT = 130;
 
-export const INITIAL_RICE_PRODUCTS: RiceProduct[] = [
+const CURATED_RICE_PRODUCTS: RiceProduct[] = [
   {
     id: 'amon-full-fiber',
     slug: 'amon-full-fiber-red-rice',
@@ -832,7 +833,12 @@ export const INITIAL_RICE_PRODUCTS: RiceProduct[] = [
     inStock: true,
     stockSacks: 44,
   },
-  ...buildImportedProducts(13),
+];
+
+export const INITIAL_RICE_PRODUCTS: RiceProduct[] = [
+  ...buildHomeFeaturedProducts(),
+  ...CURATED_RICE_PRODUCTS.map((p, idx) => ({ ...p, featuredRank: 19 + idx })),
+  ...buildImportedProducts(19 + CURATED_RICE_PRODUCTS.length),
 ];
 
 export const INITIAL_PROMO_CODES: PromoCode[] = [

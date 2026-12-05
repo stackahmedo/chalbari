@@ -63,7 +63,7 @@ export function ProductCard({
   };
 
   return (
-    <article className="group flex flex-col bg-[#FCFDFB] rounded-xl border border-[#CCE5D4] p-3.5 sm:p-4 transition-transform duration-200 ease-out hover:-translate-y-0.5 min-w-0">
+    <article className="group flex flex-col bg-[#FCFDFB] rounded-xl border border-[#CCE5D4] p-2.5 sm:p-4 transition-transform duration-200 ease-out hover:-translate-y-0.5 min-w-0">
       {/* 1. Product Photo */}
       <div className="relative">
         <button
@@ -141,19 +141,19 @@ export function ProductCard({
       <button
         type="button"
         onClick={() => onOpenProduct(product.slug)}
-        className="mt-3 text-left cursor-pointer focus-visible:outline-none focus-visible:underline"
+        className="mt-2.5 sm:mt-3 text-left cursor-pointer focus-visible:outline-none focus-visible:underline"
       >
-        <h3 className="text-[15px] sm:text-base font-semibold leading-snug text-[#12261B] group-hover:text-[#257D4C] transition-colors line-clamp-2">
+        <h3 className="text-[13px] sm:text-base font-semibold leading-snug text-[#12261B] group-hover:text-[#257D4C] transition-colors line-clamp-2 min-h-[2.3rem] sm:min-h-0">
           {product.name[lang]}
         </h3>
       </button>
 
       {/* 3. Origin & One Useful Cooking Characteristic (+ Genuine Rating if available) */}
-      <div className="mt-1.5 flex items-center justify-between gap-2 text-xs text-[#4A6355]">
+      <div className="mt-1 sm:mt-1.5 flex items-center justify-between gap-1.5 text-[11px] sm:text-xs text-[#4A6355]">
         <p className="truncate">
           <span className="font-medium text-[#2F4A3B]">{product.origin[lang]}</span>
-          <span aria-hidden="true"> · </span>
-          <span>
+          <span className="hidden sm:inline">
+            <span aria-hidden="true"> · </span>
             {lang === 'en' ? `Water ${cookingCue}` : `পানি ${cookingCue}`}
           </span>
         </p>
@@ -180,7 +180,7 @@ export function ProductCard({
       </div>
 
       {/* 4. Pack Selector */}
-      <div className="mt-3.5 pt-3 border-t border-[#E6F4EA] flex-1 flex flex-col justify-end">
+      <div className="mt-2.5 sm:mt-3.5 pt-2.5 sm:pt-3 border-t border-[#E6F4EA] flex-1 flex flex-col justify-end">
         <div
           role="group"
           aria-label={
@@ -188,7 +188,7 @@ export function ProductCard({
               ? `Pack size for ${product.name.en}`
               : `${product.name.bn} প্যাকেটের ওজন`
           }
-          className="grid grid-cols-3 gap-1.5"
+          className="grid grid-cols-3 gap-1 sm:gap-1.5"
         >
           {product.packs.map((pack) => {
             const isSelected = activePack.weightKg === pack.weightKg;
@@ -203,7 +203,7 @@ export function ProductCard({
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setActiveWeight(pack.weightKg)}
-                className={`inline-flex items-center justify-center gap-1 py-1.5 px-1.5 text-xs rounded-lg transition-colors whitespace-nowrap cursor-pointer tabular-nums ${
+                className={`inline-flex items-center justify-center gap-0.5 sm:gap-1 py-1 sm:py-1.5 px-1 sm:px-1.5 text-[10px] sm:text-xs rounded-lg transition-colors whitespace-nowrap cursor-pointer tabular-nums ${
                   isSelected
                     ? 'border-2 border-[#257D4C] bg-[#DFF2E5] text-[#12261B] font-semibold'
                     : 'border border-[#CCE5D4] bg-white text-[#4A6355] hover:border-[#257D4C]/50 hover:text-[#12261B] font-medium'
@@ -211,7 +211,7 @@ export function ProductCard({
               >
                 {isSelected && (
                   <Check
-                    className="w-3 h-3 shrink-0 text-[#257D4C]"
+                    className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 text-[#257D4C]"
                     strokeWidth={2.5}
                     aria-hidden="true"
                   />
@@ -223,29 +223,30 @@ export function ProductCard({
         </div>
 
         {/* 5. Price: Total + Selected Pack Weight, and Unit Price immediately beneath */}
-        <div className="mt-3">
-          <div className="flex items-baseline justify-between gap-2">
-            <p className="text-[15px] sm:text-base font-semibold text-[#12261B] tabular-nums">
+        <div className="mt-2.5 sm:mt-3">
+          <div className="flex items-baseline justify-between gap-1">
+            <p className="text-[13px] sm:text-base font-semibold text-[#12261B] tabular-nums truncate">
               {formatBDT(activePack.priceBdt, lang)}
-              <span className="font-normal text-xs sm:text-[13px] text-[#4A6355]">
+              <span className="font-normal text-[10px] sm:text-[13px] text-[#4A6355]">
                 {' '}
                 · {toLocaleDigits(activePack.weightKg, lang)}{' '}
-                {lang === 'en' ? 'kg pack' : 'কেজি প্যাক'}
+                {lang === 'en' ? 'kg' : 'কেজি'}
+                <span className="hidden sm:inline">{lang === 'en' ? ' pack' : ' প্যাক'}</span>
               </span>
             </p>
             {!isAvailable && (
-              <span className="text-xs font-medium text-red-700 whitespace-nowrap shrink-0">
-                {lang === 'en' ? 'Out of stock' : 'স্টক শেষ'}
+              <span className="text-[10px] sm:text-xs font-medium text-red-700 whitespace-nowrap shrink-0">
+                {lang === 'en' ? 'Out' : 'শেষ'}
               </span>
             )}
           </div>
 
-          <div className="mt-0.5 flex items-baseline justify-between gap-2 text-xs tabular-nums">
+          <div className="mt-0.5 flex items-baseline justify-between gap-1 text-[11px] sm:text-xs tabular-nums">
             <p className="font-medium text-[#2F4A3B]">
               {formatBDT(currentPerKg, lang)} / {lang === 'en' ? 'kg' : 'কেজি'}
             </p>
             {isAvailable && perKgSaving > 0 && (
-              <p className="text-[11px] font-medium text-[#9A6B2F] whitespace-nowrap">
+              <p className="hidden sm:block text-[11px] font-medium text-[#9A6B2F] whitespace-nowrap">
                 {lang === 'en'
                   ? `Save ${formatBDT(perKgSaving, lang)}/kg vs ${smallestPack.weightKg} kg`
                   : `${toLocaleDigits(smallestPack.weightKg, lang)} কেজির চেয়ে কেজিতে ${formatBDT(perKgSaving, lang)} সাশ্রয়`}
@@ -259,7 +260,7 @@ export function ProductCard({
           type="button"
           disabled={!isAvailable}
           onClick={handleQuickAdd}
-          className={`mt-3.5 w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-3 min-h-[40px] rounded-lg text-xs sm:text-[13px] font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+          className={`mt-2.5 sm:mt-3.5 w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-2.5 px-2 sm:px-3 min-h-[36px] sm:min-h-[40px] rounded-lg text-[11px] sm:text-[13px] font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
             justAdded
               ? 'bg-[#DFF2E5] text-[#257D4C] border border-[#257D4C]/40'
               : 'bg-[#257D4C] hover:bg-[#1D663D] text-white'

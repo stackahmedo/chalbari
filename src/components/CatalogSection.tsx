@@ -142,6 +142,11 @@ export function CatalogSection({
   const hasAnyActiveFilter =
     category !== 'all' || originFilter !== 'all' || inStockOnly || search.trim() !== '';
 
+  const visibleProducts =
+    mode === 'home' && !hasAnyActiveFilter && sortBy === 'featured'
+      ? filteredProducts.slice(0, 18)
+      : filteredProducts;
+
   const resetFilters = () => {
     setSearch('');
     setCategory('all');
@@ -529,7 +534,7 @@ export function CatalogSection({
         )}
 
         {/* Responsive Product Grid: 1 col @ 360-390px, 2 cols @ 768px, 4 cols @ 1280px */}
-        {filteredProducts.length === 0 ? (
+        {visibleProducts.length === 0 ? (
           <div className="py-16 text-center">
             <p className="font-serif text-xl font-semibold text-[#12261B]">
               {UI_COPY.catalog.emptyTitle[lang]}
@@ -544,23 +549,42 @@ export function CatalogSection({
             </button>
           </div>
         ) : (
-          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-            {filteredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                lang={lang}
-                product={product}
-                reviews={reviews}
-                initialWeight={25}
-                isWishlisted={wishlistIds.includes(product.id)}
-                isCompared={compareIds.includes(product.id)}
-                onToggleWishlist={onToggleWishlist}
-                onToggleCompare={onToggleCompare}
-                onOpenProduct={(slug) => onNavigate({ page: 'product', slug })}
-                onAddToCart={onAddToCart}
-              />
-            ))}
-          </div>
+          <>
+            <div className="mt-7 grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-5">
+              {visibleProducts.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  lang={lang}
+                  product={product}
+                  reviews={reviews}
+                  initialWeight={25}
+                  isWishlisted={wishlistIds.includes(product.id)}
+                  isCompared={compareIds.includes(product.id)}
+                  onToggleWishlist={onToggleWishlist}
+                  onToggleCompare={onToggleCompare}
+                  onOpenProduct={(slug) => onNavigate({ page: 'product', slug })}
+                  onAddToCart={onAddToCart}
+                />
+              ))}
+            </div>
+
+            {mode === 'home' && filteredProducts.length > visibleProducts.length && (
+              <div className="mt-8 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => onNavigate({ page: 'shop' })}
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#257D4C] bg-white hover:bg-[#DFF2E5] text-sm font-semibold text-[#12261B] transition-colors cursor-pointer"
+                >
+                  <span>
+                    {lang === 'en'
+                      ? `View All ${filteredProducts.length} Varieties`
+                      : `সব ${toLocaleDigits(filteredProducts.length, lang)}টি চাল দেখুন`}
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-[#257D4C]" aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
 
