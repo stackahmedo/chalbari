@@ -136,9 +136,9 @@ export function AccountPage({
   return (
     <div className="py-10 sm:py-14">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E5DDD0]">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#DADCE0]">
           <div>
-            <p className="text-xs font-medium text-[#3B281E]">
+            <p className="text-xs font-medium text-[#1A73E8]">
               {account.isSignedIn
                 ? lang === 'en'
                   ? `Signed in · ${account.phone}`
@@ -147,7 +147,7 @@ export function AccountPage({
                 ? 'Customer Hub'
                 : 'গ্রাহক ড্যাশবোর্ড'}
             </p>
-            <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#1E1916]">
+            <h1 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#202124]">
               {account.isSignedIn
                 ? account.fullName
                 : lang === 'en'
@@ -161,7 +161,7 @@ export function AccountPage({
               <button
                 type="button"
                 onClick={onSignOut}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5DDD0] bg-white hover:bg-[#F3EDE2] text-xs font-medium text-[#655A52] cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DADCE0] bg-white hover:bg-[#F0F4F9] text-xs font-medium text-[#5F6368] cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>{lang === 'en' ? 'Sign Out' : 'সাইন আউট'}</span>
@@ -174,24 +174,24 @@ export function AccountPage({
         {!account.isSignedIn ? (
           <form
             onSubmit={handleAuthSubmit}
-            className="mt-6 bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-4"
+            className="mt-6 bg-white rounded-xl border border-[#DADCE0] p-6 space-y-4"
           >
             <div className="flex items-center gap-2">
-              <UserCheck className="w-4 h-4 text-[#3B281E]" />
-              <h2 className="text-base font-semibold text-[#1E1916]">
+              <UserCheck className="w-4 h-4 text-[#1A73E8]" />
+              <h2 className="text-base font-semibold text-[#202124]">
                 {lang === 'en'
                   ? 'Sign In or Create Customer Account'
                   : 'সাইন ইন করুন বা নতুন অ্যাকাউন্ট খুলুন'}
               </h2>
             </div>
-            <p className="text-xs text-[#655A52]">
+            <p className="text-xs text-[#5F6368]">
               {lang === 'en'
                 ? 'Sign in to view your profile, order history, saved wishlist, and delivery addresses.'
                 : 'আপনার প্রোফাইল, অর্ডার ইতিহাস, পছন্দের তালিকা ও ঠিকানা দেখতে সাইন ইন করুন।'}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
               <div>
-                <label className="block text-xs text-[#655A52] mb-1">
+                <label className="block text-xs text-[#5F6368] mb-1">
                   {UI_COPY.cart.fullName[lang]}
                 </label>
                 <input
@@ -200,11 +200,11 @@ export function AccountPage({
                   value={authName}
                   onChange={(e) => setAuthName(e.target.value)}
                   placeholder={UI_COPY.cart.fullNamePlaceholder[lang]}
-                  className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg"
+                  className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#655A52] mb-1">
+                <label className="block text-xs text-[#5F6368] mb-1">
                   {UI_COPY.cart.phone[lang]}
                 </label>
                 <input
@@ -213,11 +213,11 @@ export function AccountPage({
                   value={authPhone}
                   onChange={(e) => setAuthPhone(e.target.value)}
                   placeholder="017XXXXXXXX"
-                  className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg tabular-nums"
+                  className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg tabular-nums"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#655A52] mb-1">
+                <label className="block text-xs text-[#5F6368] mb-1">
                   {lang === 'en' ? 'Email (Optional)' : 'ইমেইল (ঐচ্ছিক)'}
                 </label>
                 <input
@@ -225,17 +225,17 @@ export function AccountPage({
                   value={authEmail}
                   onChange={(e) => setAuthEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg"
+                  className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#655A52] mb-1">
+                <label className="block text-xs text-[#5F6368] mb-1">
                   {UI_COPY.cart.zoneLabel[lang]}
                 </label>
                 <select
                   value={authZone}
                   onChange={(e) => setAuthZone(e.target.value as DeliveryZone)}
-                  className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg"
+                  className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg"
                 >
                   <option value="dhaka">{UI_COPY.cart.dhakaZone[lang]}</option>
                   <option value="nationwide">{UI_COPY.cart.nationwideZone[lang]}</option>
@@ -243,7 +243,7 @@ export function AccountPage({
               </div>
               <button
                 type="submit"
-                className="py-2.5 px-4 rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-xs font-semibold cursor-pointer"
+                className="py-2.5 px-4 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold cursor-pointer"
               >
                 {lang === 'en' ? 'Sign In' : 'সাইন ইন'}
               </button>
@@ -253,7 +253,7 @@ export function AccountPage({
         <>
 
         {/* Clean Segmented Tabs */}
-        <div className="mt-6 inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F3EDE2] border border-[#E5DDD0]">
+        <div className="mt-6 inline-flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#F0F4F9] border border-[#DADCE0]">
           {(
             [
               {
@@ -280,8 +280,8 @@ export function AccountPage({
               onClick={() => setTab(item.id)}
               className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer tabular-nums ${
                 tab === item.id
-                  ? 'bg-[#3B281E] text-white'
-                  : 'text-[#655A52] hover:text-[#1E1916]'
+                  ? 'bg-[#1A73E8] text-white'
+                  : 'text-[#5F6368] hover:text-[#202124]'
               }`}
             >
               {item.label}
@@ -292,36 +292,36 @@ export function AccountPage({
         {/* TAB 0: PROFILE & PREFERENCES */}
         {tab === 'profile' && (
           <div className="mt-8 space-y-6">
-            <div className="grid grid-cols-2 lg:grid-cols-4 bg-white rounded-xl border border-[#E5DDD0] divide-y lg:divide-y-0 lg:divide-x divide-[#E5DDD0]">
+            <div className="grid grid-cols-2 lg:grid-cols-4 bg-white rounded-xl border border-[#DADCE0] divide-y lg:divide-y-0 lg:divide-x divide-[#DADCE0]">
               <div className="p-5">
-                <p className="text-xs text-[#655A52]">
+                <p className="text-xs text-[#5F6368]">
                   {lang === 'en' ? 'Total Orders' : 'মোট অর্ডার'}
                 </p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-[#1E1916] tabular-nums">
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#202124] tabular-nums">
                   {toLocaleDigits(orders.length, lang)}
                 </p>
               </div>
               <div className="p-5">
-                <p className="text-xs text-[#655A52]">
+                <p className="text-xs text-[#5F6368]">
                   {lang === 'en' ? 'Total Spent' : 'মোট খরচ'}
                 </p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-[#1E1916] tabular-nums">
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#202124] tabular-nums">
                   {formatBDT(totalSpent, lang)}
                 </p>
               </div>
               <div className="p-5">
-                <p className="text-xs text-[#655A52]">
+                <p className="text-xs text-[#5F6368]">
                   {lang === 'en' ? 'Saved Varieties' : 'পছন্দের চাল'}
                 </p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-[#1E1916] tabular-nums">
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#202124] tabular-nums">
                   {toLocaleDigits(wishlistProducts.length, lang)}
                 </p>
               </div>
               <div className="p-5">
-                <p className="text-xs text-[#655A52]">
+                <p className="text-xs text-[#5F6368]">
                   {lang === 'en' ? 'Saved Addresses' : 'সংরক্ষিত ঠিকানা'}
                 </p>
-                <p className="mt-1 font-serif text-2xl font-semibold text-[#1E1916] tabular-nums">
+                <p className="mt-1 font-serif text-2xl font-semibold text-[#202124] tabular-nums">
                   {toLocaleDigits(savedAddresses.length, lang)}
                 </p>
               </div>
@@ -329,15 +329,15 @@ export function AccountPage({
 
             <form
               onSubmit={handleProfileSave}
-              className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-5"
+              className="bg-white rounded-xl border border-[#DADCE0] p-6 space-y-5"
             >
               <div className="flex items-center justify-between gap-4">
-                <h2 className="text-base font-semibold text-[#1E1916]">
+                <h2 className="text-base font-semibold text-[#202124]">
                   {lang === 'en' ? 'Account Details & Checkout Preferences' : 'প্রোফাইল ও পেমেন্ট পছন্দ'}
                 </h2>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-xs font-semibold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-semibold cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{lang === 'en' ? 'Save Profile' : 'সংরক্ষণ করুন'}</span>
@@ -346,7 +346,7 @@ export function AccountPage({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs text-[#655A52] mb-1">
+                  <label className="block text-xs text-[#5F6368] mb-1">
                     {UI_COPY.cart.fullName[lang]}
                   </label>
                   <input
@@ -357,11 +357,11 @@ export function AccountPage({
                       setProfileDraft({ ...profileDraft, fullName: e.target.value })
                     }
                     placeholder={UI_COPY.cart.fullNamePlaceholder[lang]}
-                    className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[#655A52] mb-1">
+                  <label className="block text-xs text-[#5F6368] mb-1">
                     {UI_COPY.cart.phone[lang]}
                   </label>
                   <input
@@ -372,11 +372,11 @@ export function AccountPage({
                       setProfileDraft({ ...profileDraft, phone: e.target.value })
                     }
                     placeholder="017XXXXXXXX"
-                    className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg tabular-nums"
+                    className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg tabular-nums"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[#655A52] mb-1">
+                  <label className="block text-xs text-[#5F6368] mb-1">
                     {lang === 'en' ? 'Email' : 'ইমেইল'}
                   </label>
                   <input
@@ -386,11 +386,11 @@ export function AccountPage({
                       setProfileDraft({ ...profileDraft, email: e.target.value })
                     }
                     placeholder="you@example.com"
-                    className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[#655A52] mb-1">
+                  <label className="block text-xs text-[#5F6368] mb-1">
                     {UI_COPY.cart.zoneLabel[lang]}
                   </label>
                   <select
@@ -401,14 +401,14 @@ export function AccountPage({
                         defaultZone: e.target.value as DeliveryZone,
                       })
                     }
-                    className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg"
                   >
                     <option value="dhaka">{UI_COPY.cart.dhakaZone[lang]}</option>
                     <option value="nationwide">{UI_COPY.cart.nationwideZone[lang]}</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-[#655A52] mb-1">
+                  <label className="block text-xs text-[#5F6368] mb-1">
                     {UI_COPY.cart.paymentMethod[lang]}
                   </label>
                   <select
@@ -419,7 +419,7 @@ export function AccountPage({
                         preferredPayment: e.target.value as PaymentMethod,
                       })
                     }
-                    className="w-full px-3 py-2 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg"
                   >
                     <option value="cod">{UI_COPY.cart.codLabel[lang]}</option>
                     <option value="bkash">bKash</option>
@@ -435,11 +435,11 @@ export function AccountPage({
         {tab === 'orders' && (
           <div className="mt-8 space-y-4">
             {orders.length === 0 ? (
-              <div className="bg-white rounded-xl border border-[#E5DDD0] p-12 text-center">
-                <p className="font-serif text-xl font-semibold text-[#1E1916]">
+              <div className="bg-white rounded-xl border border-[#DADCE0] p-12 text-center">
+                <p className="font-serif text-xl font-semibold text-[#202124]">
                   {UI_COPY.ordersDrawer.emptyTitle[lang]}
                 </p>
-                <p className="mt-2 text-sm text-[#655A52]">
+                <p className="mt-2 text-sm text-[#5F6368]">
                   {UI_COPY.ordersDrawer.emptyDesc[lang]}
                 </p>
               </div>
@@ -447,15 +447,15 @@ export function AccountPage({
               orders.map((order) => (
                 <article
                   key={order.id}
-                  className="bg-white rounded-xl border border-[#E5DDD0] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5"
+                  className="bg-white rounded-xl border border-[#DADCE0] p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5"
                 >
                   <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#655A52]">
-                      <span className="font-semibold text-sm text-[#1E1916] tabular-nums">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#5F6368]">
+                      <span className="font-semibold text-sm text-[#202124] tabular-nums">
                         #{order.id}
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span className="font-medium text-[#3B281E]">
+                      <span className="font-medium text-[#1A73E8]">
                         {getOrderStatusLabel(order.status, lang)}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -467,7 +467,7 @@ export function AccountPage({
                       </span>
                     </div>
 
-                    <p className="text-sm text-[#1E1916]">
+                    <p className="text-sm text-[#202124]">
                       {order.items
                         .map((i) => {
                           const p = products.find((prod) => prod.id === i.productId);
@@ -475,24 +475,24 @@ export function AccountPage({
                         })
                         .join(' · ')}
                     </p>
-                    <p className="text-xs text-[#655A52]">{order.address}</p>
+                    <p className="text-xs text-[#5F6368]">{order.address}</p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3 shrink-0">
-                    <span className="text-lg font-semibold text-[#1E1916] tabular-nums mr-2">
+                    <span className="text-lg font-semibold text-[#202124] tabular-nums mr-2">
                       {formatBDT(order.totalBdt, lang)}
                     </span>
                     <button
                       type="button"
                       onClick={() => onNavigate({ page: 'track', orderId: order.id })}
-                      className="px-3.5 py-2 rounded-lg border border-[#E5DDD0] hover:border-[#3B281E] text-xs font-medium text-[#1E1916] cursor-pointer"
+                      className="px-3.5 py-2 rounded-lg border border-[#DADCE0] hover:border-[#1A73E8] text-xs font-medium text-[#202124] cursor-pointer"
                     >
                       {lang === 'en' ? 'Track' : 'ট্র্যাক'}
                     </button>
                     <button
                       type="button"
                       onClick={() => onReorder(order)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-xs font-medium cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-medium cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{UI_COPY.ordersDrawer.reorder[lang]}</span>
@@ -508,11 +508,11 @@ export function AccountPage({
         {tab === 'wishlist' && (
           <div className="mt-8">
             {wishlistProducts.length === 0 ? (
-              <div className="bg-white rounded-xl border border-[#E5DDD0] p-12 text-center">
-                <p className="font-serif text-xl font-semibold text-[#1E1916]">
+              <div className="bg-white rounded-xl border border-[#DADCE0] p-12 text-center">
+                <p className="font-serif text-xl font-semibold text-[#202124]">
                   {lang === 'en' ? 'No saved rice varieties yet.' : 'পছন্দতালিকায় এখনো কোনো চাল নেই।'}
                 </p>
-                <p className="mt-2 text-sm text-[#655A52]">
+                <p className="mt-2 text-sm text-[#5F6368]">
                   {lang === 'en'
                     ? 'Tap the heart icon on any product card to save favorites for quick reordering.'
                     : 'যেকোনো চালের কার্ডে হার্ট আইকনে ক্লিক করে এখানে সংরক্ষণ করুন।'}
@@ -520,7 +520,7 @@ export function AccountPage({
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'shop' })}
-                  className="mt-5 px-5 py-2.5 rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-sm font-medium cursor-pointer"
+                  className="mt-5 px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium cursor-pointer"
                 >
                   {lang === 'en' ? 'Browse Catalog' : 'চাল দেখুন'}
                 </button>
@@ -553,33 +553,33 @@ export function AccountPage({
               {savedAddresses.map((addr) => (
                 <div
                   key={addr.id}
-                  className="bg-white rounded-xl border border-[#E5DDD0] p-5 flex flex-col justify-between gap-4"
+                  className="bg-white rounded-xl border border-[#DADCE0] p-5 flex flex-col justify-between gap-4"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-semibold text-[#1E1916]">{addr.label}</p>
+                      <p className="text-sm font-semibold text-[#202124]">{addr.label}</p>
                       {addr.isDefault && (
-                        <span className="text-xs font-medium text-[#3B281E]">
+                        <span className="text-xs font-medium text-[#1A73E8]">
                           {lang === 'en' ? 'Default' : 'ডিফল্ট'}
                         </span>
                       )}
                     </div>
-                    <p className="mt-2 text-sm text-[#1E1916]">{addr.fullName}</p>
-                    <p className="text-xs text-[#655A52] tabular-nums">{addr.phone}</p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#655A52]">{addr.address}</p>
+                    <p className="mt-2 text-sm text-[#202124]">{addr.fullName}</p>
+                    <p className="text-xs text-[#5F6368] tabular-nums">{addr.phone}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#5F6368]">{addr.address}</p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-[#E5DDD0] text-xs">
+                  <div className="flex items-center justify-between pt-3 border-t border-[#DADCE0] text-xs">
                     {!addr.isDefault ? (
                       <button
                         type="button"
                         onClick={() => onSetDefaultAddress(addr.id)}
-                        className="font-medium text-[#3B281E] hover:underline cursor-pointer"
+                        className="font-medium text-[#1A73E8] hover:underline cursor-pointer"
                       >
                         {lang === 'en' ? 'Set as Default' : 'ডিফল্ট করুন'}
                       </button>
                     ) : (
-                      <span className="text-[#655A52]">
+                      <span className="text-[#5F6368]">
                         {addr.zone === 'dhaka'
                           ? UI_COPY.cart.dhakaZone[lang]
                           : UI_COPY.cart.nationwideZone[lang]}
@@ -589,7 +589,7 @@ export function AccountPage({
                       type="button"
                       onClick={() => onDeleteAddress(addr.id)}
                       aria-label={`Delete ${addr.label}`}
-                      className="p-1 text-[#655A52] hover:text-red-700 cursor-pointer"
+                      className="p-1 text-[#5F6368] hover:text-red-700 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -600,7 +600,7 @@ export function AccountPage({
               <button
                 type="button"
                 onClick={() => setShowAddrForm((v) => !v)}
-                className="min-h-[160px] rounded-xl border border-dashed border-[#E5DDD0] hover:border-[#3B281E] bg-white/50 flex flex-col items-center justify-center gap-2 text-sm font-medium text-[#655A52] hover:text-[#3B281E] transition-colors cursor-pointer"
+                className="min-h-[160px] rounded-xl border border-dashed border-[#DADCE0] hover:border-[#1A73E8] bg-white/50 flex flex-col items-center justify-center gap-2 text-sm font-medium text-[#5F6368] hover:text-[#1A73E8] transition-colors cursor-pointer"
               >
                 <Plus className="w-5 h-5" />
                 <span>{lang === 'en' ? 'Add New Address' : 'নতুন ঠিকানা যোগ করুন'}</span>
@@ -610,9 +610,9 @@ export function AccountPage({
             {showAddrForm && (
               <form
                 onSubmit={handleCreateAddress}
-                className="max-w-xl bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-4"
+                className="max-w-xl bg-white rounded-xl border border-[#DADCE0] p-6 space-y-4"
               >
-                <h2 className="text-base font-semibold text-[#1E1916]">
+                <h2 className="text-base font-semibold text-[#202124]">
                   {lang === 'en' ? 'New Delivery Address' : 'নতুন ডেলিভারি ঠিকানা'}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -622,7 +622,7 @@ export function AccountPage({
                     value={label}
                     onChange={(e) => setLabel(e.target.value)}
                     placeholder={lang === 'en' ? 'Label (e.g. Office — Gulshan)' : 'নাম (যেমন: অফিস)'}
-                    className="px-3.5 py-2.5 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg focus:outline-none focus:border-[#3B281E]"
+                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
                   />
                   <input
                     type="text"
@@ -630,7 +630,7 @@ export function AccountPage({
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder={UI_COPY.cart.fullName[lang]}
-                    className="px-3.5 py-2.5 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg focus:outline-none focus:border-[#3B281E]"
+                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
                   />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -640,12 +640,12 @@ export function AccountPage({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="017XXXXXXXX"
-                    className="px-3.5 py-2.5 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg tabular-nums focus:outline-none focus:border-[#3B281E]"
+                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg tabular-nums focus:outline-none focus:border-[#1A73E8]"
                   />
                   <select
                     value={zone}
                     onChange={(e) => setZone(e.target.value as DeliveryZone)}
-                    className="px-3.5 py-2.5 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg focus:outline-none focus:border-[#3B281E]"
+                    className="px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
                   >
                     <option value="dhaka">{UI_COPY.cart.dhakaZone[lang]}</option>
                     <option value="nationwide">{UI_COPY.cart.nationwideZone[lang]}</option>
@@ -657,19 +657,19 @@ export function AccountPage({
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder={UI_COPY.cart.addressPlaceholder[lang]}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg focus:outline-none focus:border-[#3B281E]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
                 />
                 <div className="flex items-center gap-2">
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-sm font-medium cursor-pointer"
+                    className="px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium cursor-pointer"
                   >
                     {lang === 'en' ? 'Save Address' : 'সংরক্ষণ করুন'}
                   </button>
                   <button
                     type="button"
                     onClick={() => setShowAddrForm(false)}
-                    className="px-4 py-2.5 rounded-lg text-sm text-[#655A52] hover:text-[#1E1916] cursor-pointer"
+                    className="px-4 py-2.5 rounded-lg text-sm text-[#5F6368] hover:text-[#202124] cursor-pointer"
                   >
                     {lang === 'en' ? 'Cancel' : 'বাতিল'}
                   </button>

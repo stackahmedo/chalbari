@@ -23,7 +23,7 @@ export function ProductImage({
   if (!src || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-[#F6F1E5] border border-[#E6DEC8] text-[#655A52] p-5 select-none ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#F8F6F0] border border-[#DADCE0] text-[#5F6368] p-5 select-none ${className}`}
         role="img"
         aria-label={alt}
       >
@@ -33,7 +33,7 @@ export function ProductImage({
           viewBox="0 0 48 48"
           fill="none"
           aria-hidden="true"
-          className="text-[#8C6239]/70 mb-2.5"
+          className="text-[#C49A45]/70 mb-2.5"
         >
           <path
             d="M24 40V10M24 16C18 16 14 12 14 7C20 7 24 11 24 16ZM24 23C30 23 34 19 34 14C28 14 24 18 24 23ZM24 30C18 30 14 26 14 21C20 21 24 25 24 30ZM24 35C30 35 34 31 34 26C28 26 24 30 24 35Z"
@@ -43,10 +43,10 @@ export function ProductImage({
             strokeLinejoin="round"
           />
         </svg>
-        <span className="text-xs font-semibold text-center text-[#1E1916] line-clamp-1">
+        <span className="text-xs font-semibold text-center text-[#202124] line-clamp-1">
           {title}
         </span>
-        <span className="mt-1 text-[11px] text-[#6B5B45] text-center">
+        <span className="mt-1 text-[11px] text-[#5F6368] text-center">
           {lang === 'en' ? 'Verified photo pending' : 'আসল ছবি শীঘ্রই যুক্ত হবে'}
         </span>
       </div>
@@ -54,7 +54,7 @@ export function ProductImage({
   }
 
   return (
-    <div className={`overflow-hidden bg-[#F6F1E5] ${className}`}>
+    <div className={`overflow-hidden bg-[#F8F6F0] ${className}`}>
       <img
         src={src}
         alt={alt}

@@ -64,13 +64,13 @@ export function TrackOrderPage({
     <div className="py-10 sm:py-14">
       <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div>
-          <p className="text-xs font-medium text-[#3B281E]">
+          <p className="text-xs font-medium text-[#1A73E8]">
             {lang === 'en' ? 'Live Dispatch Status' : 'লাইভ ডেলিভারি স্ট্যাটাস'}
           </p>
-          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-[#1E1916]">
+          <h1 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-[#202124]">
             {lang === 'en' ? 'Track Your Order' : 'আপনার অর্ডার ট্র্যাক করুন'}
           </h1>
-          <p className="mt-2 text-sm text-[#655A52]">
+          <p className="mt-2 text-sm text-[#5F6368]">
             {lang === 'en'
               ? 'Enter your Chalbari order ID (e.g. CB-4821) or mobile number to see live milling and delivery progress.'
               : 'আপনার অর্ডার আইডি (যেমন CB-4821) বা মোবাইল নম্বর দিয়ে ডেলিভারির সর্বশেষ অবস্থা জানুন।'}
@@ -81,7 +81,7 @@ export function TrackOrderPage({
         <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search
-              className="w-4 h-4 text-[#655A52] absolute left-3.5 top-1/2 -translate-y-1/2"
+              className="w-4 h-4 text-[#5F6368] absolute left-3.5 top-1/2 -translate-y-1/2"
               aria-hidden="true"
             />
             <input
@@ -91,12 +91,12 @@ export function TrackOrderPage({
               placeholder={
                 lang === 'en' ? 'Order ID (CB-4821) or 017XXXXXXXX' : 'অর্ডার আইডি বা মোবাইল নম্বর'
               }
-              className="w-full pl-10 pr-4 py-3 min-h-[46px] text-sm bg-white border border-[#E5DDD0] rounded-lg focus:outline-none focus:border-[#3B281E]"
+              className="w-full pl-10 pr-4 py-3 min-h-[46px] text-sm bg-white border border-[#DADCE0] rounded-lg focus:outline-none focus:border-[#1A73E8]"
             />
           </div>
           <button
             type="submit"
-            className="px-6 py-3 min-h-[46px] rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
+            className="px-6 py-3 min-h-[46px] rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
           >
             {lang === 'en' ? 'Track Order' : 'খুঁজুন'}
           </button>
@@ -104,7 +104,7 @@ export function TrackOrderPage({
 
         {/* Quick Select Recent Orders */}
         {orders.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#655A52]">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[#5F6368]">
             <span>{lang === 'en' ? 'Recent orders:' : 'সাম্প্রতিক অর্ডার:'}</span>
             {orders.slice(0, 5).map((o) => (
               <button
@@ -117,8 +117,8 @@ export function TrackOrderPage({
                 }}
                 className={`px-2.5 py-1 rounded-md border tabular-nums transition-colors cursor-pointer ${
                   activeOrder?.id === o.id
-                    ? 'bg-[#3B281E] text-white border-[#3B281E]'
-                    : 'bg-white border-[#E5DDD0] text-[#1E1916] hover:border-[#3B281E]'
+                    ? 'bg-[#1A73E8] text-white border-[#1A73E8]'
+                    : 'bg-white border-[#DADCE0] text-[#202124] hover:border-[#1A73E8]'
                 }`}
               >
                 #{o.id}
@@ -128,11 +128,11 @@ export function TrackOrderPage({
         )}
 
         {notFound && (
-          <div className="bg-white rounded-xl border border-[#E5DDD0] p-8 text-center">
-            <p className="font-serif text-lg font-semibold text-[#1E1916]">
+          <div className="bg-white rounded-xl border border-[#DADCE0] p-8 text-center">
+            <p className="font-serif text-lg font-semibold text-[#202124]">
               {lang === 'en' ? 'Order not found.' : 'এই নম্বরে কোনো অর্ডার পাওয়া যায়নি।'}
             </p>
-            <p className="mt-1.5 text-sm text-[#655A52]">
+            <p className="mt-1.5 text-sm text-[#5F6368]">
               {lang === 'en'
                 ? 'Check the order ID or try one of the recent orders listed above.'
                 : 'অর্ডার আইডি পুনরায় যাচাই করুন অথবা উপরের সাম্প্রতিক অর্ডার থেকে বেছে নিন।'}
@@ -141,10 +141,10 @@ export function TrackOrderPage({
         )}
 
         {activeOrder && (
-          <div className="bg-white rounded-xl border border-[#E5DDD0] p-6 sm:p-8 space-y-7">
-            <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[#E5DDD0]">
+          <div className="bg-white rounded-xl border border-[#DADCE0] p-6 sm:p-8 space-y-7">
+            <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[#DADCE0]">
               <div>
-                <p className="text-xs text-[#655A52]">
+                <p className="text-xs text-[#5F6368]">
                   {new Date(activeOrder.createdAt).toLocaleDateString(
                     lang === 'bn' ? 'bn-BD' : 'en-GB',
                     { day: 'numeric', month: 'short', year: 'numeric' }
@@ -156,10 +156,10 @@ export function TrackOrderPage({
                         activeOrder.transactionId ? ` (${activeOrder.transactionId})` : ''
                       }`}
                 </p>
-                <h2 className="mt-1 font-serif text-2xl font-semibold text-[#1E1916] tabular-nums">
+                <h2 className="mt-1 font-serif text-2xl font-semibold text-[#202124] tabular-nums">
                   #{activeOrder.id}
                 </h2>
-                <p className="mt-1 text-sm font-medium text-[#3B281E]">
+                <p className="mt-1 text-sm font-medium text-[#1A73E8]">
                   {getOrderStatusLabel(activeOrder.status, lang)} ·{' '}
                   {activeOrder.estimatedDelivery[lang]}
                 </p>
@@ -169,7 +169,7 @@ export function TrackOrderPage({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#E5DDD0] text-xs font-medium text-[#1E1916] hover:bg-[#F3EDE2] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#DADCE0] text-xs font-medium text-[#202124] hover:bg-[#F0F4F9] cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>{lang === 'en' ? 'Print' : 'প্রিন্ট'}</span>
@@ -177,7 +177,7 @@ export function TrackOrderPage({
                 <button
                   type="button"
                   onClick={() => onReorder(activeOrder)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-xs font-medium cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-medium cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>{UI_COPY.ordersDrawer.reorder[lang]}</span>
@@ -202,19 +202,19 @@ export function TrackOrderPage({
                       key={st}
                       className={`p-3.5 rounded-lg border ${
                         current
-                          ? 'border-[#3B281E] bg-[#EFE7DB]/50'
+                          ? 'border-[#1A73E8] bg-[#E8F0FE]/50'
                           : done
-                          ? 'border-[#E5DDD0] bg-[#FAF7F2]'
-                          : 'border-[#E5DDD0] bg-white opacity-60'
+                          ? 'border-[#DADCE0] bg-[#F8F9FA]'
+                          : 'border-[#DADCE0] bg-white opacity-60'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium text-[#655A52] tabular-nums">
+                        <span className="text-xs font-medium text-[#5F6368] tabular-nums">
                           0{idx + 1}
                         </span>
-                        {done && <Check className="w-4 h-4 text-[#3B281E]" aria-hidden="true" />}
+                        {done && <Check className="w-4 h-4 text-[#1A73E8]" aria-hidden="true" />}
                       </div>
-                      <p className="mt-2 text-sm font-semibold text-[#1E1916]">
+                      <p className="mt-2 text-sm font-semibold text-[#202124]">
                         {getOrderStatusLabel(st, lang)}
                       </p>
                     </div>
@@ -224,19 +224,19 @@ export function TrackOrderPage({
             )}
 
             {/* Shipping & Items */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-[#E5DDD0]">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-5 border-t border-[#DADCE0]">
               <dl className="space-y-2 text-sm">
                 <div>
-                  <dt className="text-xs text-[#655A52]">{UI_COPY.cart.fullName[lang]}</dt>
-                  <dd className="font-medium text-[#1E1916]">{activeOrder.customerName}</dd>
+                  <dt className="text-xs text-[#5F6368]">{UI_COPY.cart.fullName[lang]}</dt>
+                  <dd className="font-medium text-[#202124]">{activeOrder.customerName}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#655A52]">{UI_COPY.cart.phone[lang]}</dt>
-                  <dd className="font-medium text-[#1E1916] tabular-nums">{activeOrder.phone}</dd>
+                  <dt className="text-xs text-[#5F6368]">{UI_COPY.cart.phone[lang]}</dt>
+                  <dd className="font-medium text-[#202124] tabular-nums">{activeOrder.phone}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs text-[#655A52]">{UI_COPY.cart.address[lang]}</dt>
-                  <dd className="font-medium text-[#1E1916]">{activeOrder.address}</dd>
+                  <dt className="text-xs text-[#5F6368]">{UI_COPY.cart.address[lang]}</dt>
+                  <dd className="font-medium text-[#202124]">{activeOrder.address}</dd>
                 </div>
               </dl>
 
@@ -245,7 +245,7 @@ export function TrackOrderPage({
                   const prod = products.find((p) => p.id === item.productId);
                   return (
                     <div key={item.key} className="flex justify-between gap-3">
-                      <span className="text-[#1E1916]">
+                      <span className="text-[#202124]">
                         {toLocaleDigits(item.quantity, lang)} × {prod?.name[lang] ?? item.productId}{' '}
                         ({formatWeight(item.weightKg, lang)})
                       </span>
@@ -256,7 +256,7 @@ export function TrackOrderPage({
                   );
                 })}
                 {activeOrder.discountBdt > 0 && (
-                  <div className="flex justify-between text-[#3B281E]">
+                  <div className="flex justify-between text-[#1A73E8]">
                     <span>
                       {lang === 'en' ? 'Discount' : 'ছাড়'} ({activeOrder.promoCode})
                     </span>
@@ -265,7 +265,7 @@ export function TrackOrderPage({
                     </span>
                   </div>
                 )}
-                <div className="flex justify-between text-[#655A52]">
+                <div className="flex justify-between text-[#5F6368]">
                   <span>{UI_COPY.cart.delivery[lang]}</span>
                   <span className="tabular-nums">
                     {activeOrder.deliveryFeeBdt === 0
@@ -273,19 +273,19 @@ export function TrackOrderPage({
                       : formatBDT(activeOrder.deliveryFeeBdt, lang)}
                   </span>
                 </div>
-                <div className="pt-2.5 border-t border-[#E5DDD0] flex justify-between font-semibold text-[#1E1916]">
+                <div className="pt-2.5 border-t border-[#DADCE0] flex justify-between font-semibold text-[#202124]">
                   <span>{UI_COPY.cart.total[lang]}</span>
                   <span className="tabular-nums">{formatBDT(activeOrder.totalBdt, lang)}</span>
                 </div>
               </div>
             </div>
 
-            <p className="text-xs text-[#655A52]">
+            <p className="text-xs text-[#5F6368]">
               {lang === 'en' ? 'Tip: Store owners can update live fulfillment status inside ' : 'টিপ: স্টোর ম্যানেজার থেকে অর্ডার স্ট্যাটাস আপডেট করা যায় — '}
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'admin' })}
-                className="text-[#3B281E] font-medium underline underline-offset-2 cursor-pointer"
+                className="text-[#1A73E8] font-medium underline underline-offset-2 cursor-pointer"
               >
                 {lang === 'en' ? 'Store Manager' : 'স্টোর ম্যানেজার'}
               </button>

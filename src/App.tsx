@@ -594,7 +594,7 @@ export default function App() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#FAF7F2] text-[#1E1916] ${
+      className={`min-h-screen flex flex-col bg-[#FFFFFF] text-[#202124] ${
         lang === 'bn' ? 'lang-bn' : ''
       }`}
     >
@@ -612,19 +612,19 @@ export default function App() {
 
       {/* Quiet Sub-Bar Language Switcher on non-Home pages so EN/বাংলা stays reachable everywhere */}
       {route.page !== 'home' && (
-        <div className="border-b border-[#E5DDD0] bg-[#FAF7F2]">
+        <div className="border-b border-[#DADCE0] bg-[#F8F9FA]">
           <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
-            <p className="text-xs text-[#655A52]">{cmsContent.subBarText[lang]}</p>
+            <p className="text-xs text-[#5F6368]">{cmsContent.subBarText[lang]}</p>
             <div
               role="group"
               aria-label="Language switcher"
-              className="inline-flex items-center p-0.5 rounded-lg bg-[#F3EDE2] border border-[#E5DDD0]"
+              className="inline-flex items-center p-0.5 rounded-lg bg-[#F0F4F9] border border-[#DADCE0]"
             >
               <button
                 type="button"
                 onClick={() => setLang('en')}
                 className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer ${
-                  lang === 'en' ? 'bg-white text-[#1E1916] shadow-xs' : 'text-[#655A52]'
+                  lang === 'en' ? 'bg-white text-[#202124] shadow-xs' : 'text-[#5F6368]'
                 }`}
               >
                 EN
@@ -633,7 +633,7 @@ export default function App() {
                 type="button"
                 onClick={() => setLang('bn')}
                 className={`px-2.5 py-1 text-[11px] font-medium rounded-md cursor-pointer ${
-                  lang === 'bn' ? 'bg-white text-[#1E1916] shadow-xs' : 'text-[#655A52]'
+                  lang === 'bn' ? 'bg-white text-[#202124] shadow-xs' : 'text-[#5F6368]'
                 }`}
               >
                 বাংলা
@@ -827,7 +827,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-[#1E1916] text-white text-xs sm:text-sm px-4 py-3 rounded-lg shadow-lg border border-white/10 max-w-sm"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-[#202124] text-white text-xs sm:text-sm px-4 py-3 rounded-lg shadow-lg border border-white/10 max-w-sm"
         >
           <span className="truncate">{toast.text}</span>
           {toast.actionLabel && toast.onAction && (
@@ -838,7 +838,7 @@ export default function App() {
                 setToast(null);
                 action?.();
               }}
-              className="text-xs font-semibold text-[#D6CBB8] hover:text-white underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
+              className="text-xs font-semibold text-[#DADCE0] hover:text-white underline underline-offset-4 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {toast.actionLabel}
             </button>

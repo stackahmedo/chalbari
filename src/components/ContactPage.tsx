@@ -26,46 +26,46 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
     <div className="py-10 sm:py-16">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-2 mb-8">
-          <p className="text-xs font-semibold text-[#8C6239] uppercase tracking-wider">
+          <p className="text-xs font-semibold text-[#C49A45] uppercase tracking-wider">
             {lang === 'en' ? 'Contact & Customer Care' : 'যোগাযোগ ও গ্রাহক সেবা'}
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#1E1916]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#202124]">
             {lang === 'en' ? 'We are here to help with your order.' : 'আপনার অর্ডার সংক্রান্ত যেকোনো সহায়তায় আমরা আছি।'}
           </h1>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-4">
+            <div className="bg-white rounded-xl border border-[#DADCE0] p-6 space-y-4">
               <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#3B281E] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+                <Phone className="w-5 h-5 text-[#1A73E8] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-[#1E1916]">
+                  <p className="text-xs font-semibold text-[#202124]">
                     {lang === 'en' ? 'Hotline & WhatsApp' : 'হটলাইন ও হোয়াটসঅ্যাপ'}
                   </p>
-                  <p className="mt-0.5 text-sm text-[#655A52] tabular-nums">
+                  <p className="mt-0.5 text-sm text-[#5F6368] tabular-nums">
                     {cms.footer.support[lang]}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 pt-3 border-t border-[#E5DDD0]">
-                <Clock className="w-5 h-5 text-[#3B281E] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+              <div className="flex items-start gap-3 pt-3 border-t border-[#DADCE0]">
+                <Clock className="w-5 h-5 text-[#1A73E8] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-[#1E1916]">
+                  <p className="text-xs font-semibold text-[#202124]">
                     {lang === 'en' ? 'Dispatch & Support Hours' : 'ডেলিভারি ও সেবার সময়'}
                   </p>
-                  <p className="mt-0.5 text-sm text-[#655A52]">{cms.footer.hours[lang]}</p>
+                  <p className="mt-0.5 text-sm text-[#5F6368]">{cms.footer.hours[lang]}</p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 pt-3 border-t border-[#E5DDD0]">
-                <MapPin className="w-5 h-5 text-[#3B281E] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+              <div className="flex items-start gap-3 pt-3 border-t border-[#DADCE0]">
+                <MapPin className="w-5 h-5 text-[#1A73E8] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-[#1E1916]">
+                  <p className="text-xs font-semibold text-[#202124]">
                     {lang === 'en' ? 'Service Coverage' : 'ডেলিভারি এলাকা'}
                   </p>
-                  <p className="mt-0.5 text-sm text-[#655A52]">
+                  <p className="mt-0.5 text-sm text-[#5F6368]">
                     {lang === 'en'
                       ? 'Dhaka Metro (same-day / 24h) & Nationwide Courier (48h)'
                       : 'ঢাকা মেট্রো (২৪ ঘণ্টা) ও সারাদেশে কুরিয়ার (৪৮ ঘণ্টা)'}
@@ -73,13 +73,13 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 pt-3 border-t border-[#E5DDD0]">
-                <Mail className="w-5 h-5 text-[#3B281E] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
+              <div className="flex items-start gap-3 pt-3 border-t border-[#DADCE0]">
+                <Mail className="w-5 h-5 text-[#1A73E8] shrink-0 mt-0.5" strokeWidth={1.6} aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-[#1E1916]">
+                  <p className="text-xs font-semibold text-[#202124]">
                     {lang === 'en' ? 'Email' : 'ইমেইল'}
                   </p>
-                  <p className="mt-0.5 text-sm text-[#655A52]">support@chalbari.com</p>
+                  <p className="mt-0.5 text-sm text-[#5F6368]">support@chalbari.com</p>
                 </div>
               </div>
             </div>
@@ -88,14 +88,14 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="bg-white rounded-xl border border-[#E5DDD0] p-6 sm:p-8 space-y-4"
+              className="bg-white rounded-xl border border-[#DADCE0] p-6 sm:p-8 space-y-4"
             >
-              <h2 className="font-serif text-xl font-semibold text-[#1E1916]">
+              <h2 className="font-serif text-xl font-semibold text-[#202124]">
                 {lang === 'en' ? 'Send a Message' : 'বার্তা পাঠান'}
               </h2>
 
               {sent && (
-                <div className="p-3.5 rounded-lg bg-[#EFE7DB] border border-[#D6CBB8] text-xs font-medium text-[#1E1916]">
+                <div className="p-3.5 rounded-lg bg-[#E8F0FE] border border-[#DADCE0] text-xs font-medium text-[#202124]">
                   {lang === 'en'
                     ? 'Thank you! Your message has been recorded. Our support team will contact you shortly.'
                     : 'ধন্যবাদ! আপনার বার্তা গ্রহণ করা হয়েছে। আমাদের টিম শীঘ্রই যোগাযোগ করবে।'}
@@ -104,7 +104,7 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs text-[#655A52] mb-1">
+                  <label className="block text-xs text-[#5F6368] mb-1">
                     {lang === 'en' ? 'Your Name' : 'আপনার নাম'}
                   </label>
                   <input
@@ -112,11 +112,11 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg text-[#1E1916] focus:outline-none focus:border-[#3B281E]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1A73E8]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-[#655A52] mb-1">
+                  <label className="block text-xs text-[#5F6368] mb-1">
                     {lang === 'en' ? 'Phone Number' : 'মোবাইল নম্বর'}
                   </label>
                   <input
@@ -125,13 +125,13 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="017XXXXXXXX"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg text-[#1E1916] tabular-nums focus:outline-none focus:border-[#3B281E]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] tabular-nums focus:outline-none focus:border-[#1A73E8]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs text-[#655A52] mb-1">
+                <label className="block text-xs text-[#5F6368] mb-1">
                   {lang === 'en' ? 'Message' : 'আপনার প্রশ্ন বা বার্তা'}
                 </label>
                 <textarea
@@ -139,13 +139,13 @@ export function ContactPage({ lang, cms }: ContactPageProps) {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#FAF7F2] border border-[#E5DDD0] rounded-lg text-[#1E1916] focus:outline-none focus:border-[#3B281E]"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8F9FA] border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1A73E8]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#3B281E] hover:bg-[#261912] text-[#FAF7F2] text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-[#F8F9FA] text-sm font-semibold cursor-pointer"
               >
                 <Send className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
                 <span>{lang === 'en' ? 'Send Message' : 'বার্তা পাঠান'}</span>

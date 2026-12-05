@@ -172,20 +172,20 @@ export function CatalogSection({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             {mode === 'shop' && (
-              <p className="text-xs font-medium text-[#3B281E] mb-1">
+              <p className="text-xs font-medium text-[#1A73E8] mb-1">
                 {lang === 'en' ? 'Chalbari Rice Store' : 'চালবাড়ি চালের স্টোর'}
               </p>
             )}
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#1E1916]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#202124]">
               {UI_COPY.catalog.heading[lang]}
             </h2>
-            <p className="mt-1.5 text-sm text-[#655A52] max-w-xl">
+            <p className="mt-1.5 text-sm text-[#5F6368] max-w-xl">
               {UI_COPY.catalog.subheading[lang]}
             </p>
           </div>
 
           <div className="flex items-center gap-4">
-            <p className="text-xs text-[#655A52] tabular-nums">
+            <p className="text-xs text-[#5F6368] tabular-nums">
               {toLocaleDigits(filteredProducts.length, lang)} / {toLocaleDigits(products.length, lang)}{' '}
               {lang === 'en' ? 'varieties' : 'জাত'}
             </p>
@@ -193,7 +193,7 @@ export function CatalogSection({
               <button
                 type="button"
                 onClick={() => onNavigate({ page: 'shop' })}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3B281E] hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1A73E8] hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
               >
                 <span>{lang === 'en' ? 'Full Shop & Filters' : 'সব চাল ও ফিল্টার'}</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -203,7 +203,7 @@ export function CatalogSection({
         </div>
 
         {/* Simplified Browsing Controls */}
-        <div className="flex flex-col gap-3 pb-5 border-b border-[#E5DDD0]">
+        <div className="flex flex-col gap-3 pb-5 border-b border-[#DADCE0]">
           {/* Popular Categories + "সব বিভাগ" Control */}
           <div className="flex flex-wrap items-center gap-1.5">
             <div
@@ -223,10 +223,10 @@ export function CatalogSection({
                       setCategory(cat);
                       setAllCatsOpen(false);
                     }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer tabular-nums ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-medium rounded-full border transition-colors whitespace-nowrap cursor-pointer tabular-nums ${
                       active
-                        ? 'bg-[#3B281E] text-white border-[#3B281E]'
-                        : 'bg-white text-[#655A52] border-[#E5DDD0] hover:text-[#1E1916] hover:border-[#3B281E]/40'
+                        ? 'bg-[#E8F0FE] text-[#174EA6] border-[#1A73E8] font-semibold'
+                        : 'bg-white text-[#5F6368] border-[#DADCE0] hover:text-[#202124] hover:bg-[#F8F9FA]'
                     }`}
                   >
                     <span>{UI_COPY.catalog.categories[cat][lang]}</span>
@@ -240,10 +240,10 @@ export function CatalogSection({
               aria-expanded={allCatsOpen}
               aria-label={lang === 'en' ? 'All rice categories' : 'সব বিভাগ'}
               onClick={() => setAllCatsOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs font-medium rounded-full border transition-colors whitespace-nowrap cursor-pointer ${
                 isNonPopularActive || allCatsOpen
-                  ? 'bg-[#EFE7DB] text-[#1E1916] border-[#3B281E]'
-                  : 'bg-[#FAF7F2] text-[#1E1916] border-[#E5DDD0] hover:border-[#3B281E]/50'
+                  ? 'bg-[#E8F0FE] text-[#174EA6] border-[#1A73E8] font-semibold'
+                  : 'bg-[#F8F9FA] text-[#202124] border-[#DADCE0] hover:bg-[#F0F4F9]'
               }`}
             >
               <span>
@@ -262,7 +262,7 @@ export function CatalogSection({
 
           {/* Expandable All Categories Panel */}
           {allCatsOpen && (
-            <div className="p-3 rounded-xl bg-white border border-[#E5DDD0] flex flex-wrap gap-1.5">
+            <div className="p-3 rounded-xl bg-white border border-[#DADCE0] flex flex-wrap gap-1.5">
               {ALL_CATEGORIES.map((cat) => {
                 const active = category === cat;
                 const count = getCategoryCount(cat);
@@ -276,12 +276,12 @@ export function CatalogSection({
                     }}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer tabular-nums ${
                       active
-                        ? 'bg-[#3B281E] text-white border-[#3B281E]'
-                        : 'bg-[#FAF7F2] text-[#655A52] border-[#E5DDD0] hover:text-[#1E1916]'
+                        ? 'bg-[#1A73E8] text-white border-[#1A73E8]'
+                        : 'bg-[#F8F9FA] text-[#5F6368] border-[#DADCE0] hover:text-[#202124]'
                     }`}
                   >
                     <span>{UI_COPY.catalog.categories[cat][lang]}</span>
-                    <span className={active ? 'text-white/80' : 'text-[#655A52]/75'}>
+                    <span className={active ? 'text-white/80' : 'text-[#5F6368]/75'}>
                       ({toLocaleDigits(count, lang)})
                     </span>
                   </button>
@@ -294,7 +294,7 @@ export function CatalogSection({
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 min-w-[200px]">
               <Search
-                className="w-4 h-4 text-[#655A52] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#5F6368] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -305,14 +305,14 @@ export function CatalogSection({
                 aria-label={
                   lang === 'en' ? 'Search rice varieties' : 'চালের জাত খুঁজুন'
                 }
-                className="w-full pl-9 pr-8 py-2 min-h-[40px] text-sm bg-white border border-[#E5DDD0] rounded-lg text-[#1E1916] placeholder:text-[#655A52]/70 focus:outline-none focus:border-[#3B281E] focus:ring-1 focus:ring-[#3B281E]"
+                className="w-full pl-9 pr-8 py-2 min-h-[40px] text-sm bg-white border border-[#DADCE0] rounded-lg text-[#202124] placeholder:text-[#5F6368]/70 focus:outline-none focus:border-[#1A73E8] focus:ring-1 focus:ring-[#1A73E8]"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
                   aria-label={lang === 'en' ? 'Clear search' : 'খোঁজা মুছুন'}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#655A52] hover:text-[#1E1916] cursor-pointer"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#5F6368] hover:text-[#202124] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
@@ -326,14 +326,14 @@ export function CatalogSection({
               onClick={() => setFilterPanelOpen((prev) => !prev)}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] text-xs sm:text-sm font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
                 filterPanelOpen || activeFilterCount > 0
-                  ? 'bg-[#EFE7DB] text-[#1E1916] border-[#3B281E]'
-                  : 'bg-white text-[#1E1916] border-[#E5DDD0] hover:border-[#3B281E]/50'
+                  ? 'bg-[#E8F0FE] text-[#202124] border-[#1A73E8]'
+                  : 'bg-white text-[#202124] border-[#DADCE0] hover:border-[#1A73E8]/50'
               }`}
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#3B281E]" aria-hidden="true" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#1A73E8]" aria-hidden="true" />
               <span>{lang === 'en' ? 'Filter' : 'ফিল্টার'}</span>
               {activeFilterCount > 0 && (
-                <span className="px-1.5 py-0.5 text-[11px] rounded-full bg-[#3B281E] text-white tabular-nums">
+                <span className="px-1.5 py-0.5 text-[11px] rounded-full bg-[#1A73E8] text-white tabular-nums">
                   {toLocaleDigits(activeFilterCount, lang)}
                 </span>
               )}
@@ -348,7 +348,7 @@ export function CatalogSection({
                 aria-label={lang === 'en' ? 'Sort rice varieties' : 'সাজান'}
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="py-2 pl-3 pr-7 min-h-[40px] text-xs sm:text-sm bg-white border border-[#E5DDD0] rounded-lg text-[#1E1916] focus:outline-none focus:border-[#3B281E] cursor-pointer"
+                className="py-2 pl-3 pr-7 min-h-[40px] text-xs sm:text-sm bg-white border border-[#DADCE0] rounded-lg text-[#202124] focus:outline-none focus:border-[#1A73E8] cursor-pointer"
               >
                 <option value="featured">
                   {lang === 'en' ? 'Sort: Featured' : 'সাজান: জনপ্রিয়'}
@@ -369,9 +369,9 @@ export function CatalogSection({
 
           {/* Filter Panel (উৎস + স্টক অবস্থা) */}
           {filterPanelOpen && (
-            <div className="p-4 rounded-xl bg-white border border-[#E5DDD0] space-y-3">
+            <div className="p-4 rounded-xl bg-white border border-[#DADCE0] space-y-3">
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-[#655A52] font-semibold">
+                <span className="text-[#5F6368] font-semibold">
                   {lang === 'en' ? 'Origin:' : 'উৎস:'}
                 </span>
                 <button
@@ -379,8 +379,8 @@ export function CatalogSection({
                   onClick={() => setOriginFilter('all')}
                   className={`px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
                     originFilter === 'all'
-                      ? 'bg-[#EFE7DB] border-[#3B281E] text-[#1E1916] font-semibold'
-                      : 'border-[#E5DDD0] text-[#655A52] hover:text-[#1E1916]'
+                      ? 'bg-[#E8F0FE] border-[#1A73E8] text-[#202124] font-semibold'
+                      : 'border-[#DADCE0] text-[#5F6368] hover:text-[#202124]'
                   }`}
                 >
                   {lang === 'en' ? 'All Origins' : 'সব উৎস'}
@@ -392,8 +392,8 @@ export function CatalogSection({
                     onClick={() => setOriginFilter(key)}
                     className={`px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
                       originFilter === key
-                        ? 'bg-[#EFE7DB] border-[#3B281E] text-[#1E1916] font-semibold'
-                        : 'border-[#E5DDD0] text-[#655A52] hover:text-[#1E1916]'
+                        ? 'bg-[#E8F0FE] border-[#1A73E8] text-[#202124] font-semibold'
+                        : 'border-[#DADCE0] text-[#5F6368] hover:text-[#202124]'
                     }`}
                   >
                     {label[lang]}
@@ -401,13 +401,13 @@ export function CatalogSection({
                 ))}
               </div>
 
-              <div className="pt-2 border-t border-[#F3EDE2] flex flex-wrap items-center justify-between gap-3">
-                <label className="inline-flex items-center gap-2 text-xs text-[#1E1916] cursor-pointer select-none">
+              <div className="pt-2 border-t border-[#F0F4F9] flex flex-wrap items-center justify-between gap-3">
+                <label className="inline-flex items-center gap-2 text-xs text-[#202124] cursor-pointer select-none">
                   <input
                     type="checkbox"
                     checked={inStockOnly}
                     onChange={(e) => setInStockOnly(e.target.checked)}
-                    className="rounded border-[#E5DDD0] accent-[#3B281E] cursor-pointer"
+                    className="rounded border-[#DADCE0] accent-[#1A73E8] cursor-pointer"
                   />
                   <span>{lang === 'en' ? 'In stock only' : 'শুধুমাত্র স্টকে আছে'}</span>
                 </label>
@@ -416,7 +416,7 @@ export function CatalogSection({
                   <button
                     type="button"
                     onClick={resetFilters}
-                    className="text-xs font-medium text-[#3B281E] hover:underline underline-offset-4 cursor-pointer"
+                    className="text-xs font-medium text-[#1A73E8] hover:underline underline-offset-4 cursor-pointer"
                   >
                     {lang === 'en' ? 'Clear all filters' : 'সব ফিল্টার মুছুন'}
                   </button>
@@ -433,10 +433,10 @@ export function CatalogSection({
                   type="button"
                   onClick={() => setCategory('all')}
                   aria-label={lang === 'en' ? 'Remove category filter' : 'বিভাগ ফিল্টার সরান'}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#E5DDD0] text-[#1E1916] hover:border-[#3B281E] cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#DADCE0] text-[#202124] hover:border-[#1A73E8] cursor-pointer"
                 >
                   <span>{UI_COPY.catalog.categories[category][lang]}</span>
-                  <X className="w-3 h-3 text-[#655A52]" aria-hidden="true" />
+                  <X className="w-3 h-3 text-[#5F6368]" aria-hidden="true" />
                 </button>
               )}
               {originFilter !== 'all' && (
@@ -444,13 +444,13 @@ export function CatalogSection({
                   type="button"
                   onClick={() => setOriginFilter('all')}
                   aria-label={lang === 'en' ? 'Remove origin filter' : 'উৎস ফিল্টার সরান'}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#E5DDD0] text-[#1E1916] hover:border-[#3B281E] cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#DADCE0] text-[#202124] hover:border-[#1A73E8] cursor-pointer"
                 >
                   <span>
                     {lang === 'en' ? 'Origin' : 'উৎস'}:{' '}
                     {origins.find(([k]) => k === originFilter)?.[1][lang] ?? originFilter}
                   </span>
-                  <X className="w-3 h-3 text-[#655A52]" aria-hidden="true" />
+                  <X className="w-3 h-3 text-[#5F6368]" aria-hidden="true" />
                 </button>
               )}
               {inStockOnly && (
@@ -458,10 +458,10 @@ export function CatalogSection({
                   type="button"
                   onClick={() => setInStockOnly(false)}
                   aria-label={lang === 'en' ? 'Remove stock filter' : 'স্টক ফিল্টার সরান'}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#E5DDD0] text-[#1E1916] hover:border-[#3B281E] cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#DADCE0] text-[#202124] hover:border-[#1A73E8] cursor-pointer"
                 >
                   <span>{lang === 'en' ? 'In stock only' : 'স্টকে আছে'}</span>
-                  <X className="w-3 h-3 text-[#655A52]" aria-hidden="true" />
+                  <X className="w-3 h-3 text-[#5F6368]" aria-hidden="true" />
                 </button>
               )}
               {search.trim() !== '' && (
@@ -469,16 +469,16 @@ export function CatalogSection({
                   type="button"
                   onClick={() => setSearch('')}
                   aria-label={lang === 'en' ? 'Clear search filter' : 'খোঁজা সরান'}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#E5DDD0] text-[#1E1916] hover:border-[#3B281E] cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#DADCE0] text-[#202124] hover:border-[#1A73E8] cursor-pointer"
                 >
                   <span>“{search.trim()}”</span>
-                  <X className="w-3 h-3 text-[#655A52]" aria-hidden="true" />
+                  <X className="w-3 h-3 text-[#5F6368]" aria-hidden="true" />
                 </button>
               )}
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-2 py-1 text-xs font-medium text-[#3B281E] hover:underline underline-offset-4 cursor-pointer"
+                className="px-2 py-1 text-xs font-medium text-[#1A73E8] hover:underline underline-offset-4 cursor-pointer"
               >
                 {lang === 'en' ? 'Clear all' : 'সব মুছুন'}
               </button>
@@ -488,15 +488,15 @@ export function CatalogSection({
 
         {/* Compact Comparison Bar — Shown ONLY after shopper selects 1+ products */}
         {comparedProducts.length > 0 && (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white border border-[#E5DDD0]">
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#1E1916]">
-              <Scale className="w-4 h-4 text-[#3B281E] shrink-0" aria-hidden="true" />
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-xl bg-white border border-[#DADCE0]">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#202124]">
+              <Scale className="w-4 h-4 text-[#1A73E8] shrink-0" aria-hidden="true" />
               <span className="font-semibold tabular-nums">
                 {lang === 'en' ? 'Compare' : 'তুলনা'} (
                 {toLocaleDigits(comparedProducts.length, lang)}/{toLocaleDigits(3, lang)}):
               </span>
               {comparedProducts.map((p, idx) => (
-                <span key={p.id} className="inline-flex items-center gap-1 text-[#655A52]">
+                <span key={p.id} className="inline-flex items-center gap-1 text-[#5F6368]">
                   {idx > 0 && <span aria-hidden="true">·</span>}
                   <span>{p.name[lang]}</span>
                   <button
@@ -507,7 +507,7 @@ export function CatalogSection({
                         ? `Remove ${p.name.en} from comparison`
                         : `তুলনা থেকে ${p.name.bn} সরান`
                     }
-                    className="hover:text-[#1E1916] cursor-pointer"
+                    className="hover:text-[#202124] cursor-pointer"
                   >
                     <X className="w-3 h-3" aria-hidden="true" />
                   </button>
@@ -519,7 +519,7 @@ export function CatalogSection({
               <button
                 type="button"
                 onClick={onClearCompare}
-                className="text-xs text-[#655A52] hover:text-[#1E1916] px-2 py-1 cursor-pointer"
+                className="text-xs text-[#5F6368] hover:text-[#202124] px-2 py-1 cursor-pointer"
               >
                 {lang === 'en' ? 'Clear' : 'মুছুন'}
               </button>
@@ -527,7 +527,7 @@ export function CatalogSection({
                 type="button"
                 disabled={comparedProducts.length < 2}
                 onClick={() => setCompareModalOpen(true)}
-                className="px-3.5 py-1.5 rounded-lg bg-[#3B281E] hover:bg-[#261912] disabled:opacity-40 text-white text-xs font-medium cursor-pointer whitespace-nowrap"
+                className="px-3.5 py-1.5 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] disabled:opacity-40 text-white text-xs font-medium cursor-pointer whitespace-nowrap"
               >
                 {lang === 'en' ? 'Compare Side-by-Side' : 'পাশাপাশি তুলনা করুন'}
               </button>
@@ -538,14 +538,14 @@ export function CatalogSection({
         {/* Responsive Product Grid: 1 col @ 360-390px, 2 cols @ 768px, 4 cols @ 1280px */}
         {visibleProducts.length === 0 ? (
           <div className="py-16 text-center">
-            <p className="font-serif text-xl font-semibold text-[#1E1916]">
+            <p className="font-serif text-xl font-semibold text-[#202124]">
               {UI_COPY.catalog.emptyTitle[lang]}
             </p>
-            <p className="mt-2 text-sm text-[#655A52]">{UI_COPY.catalog.emptyDesc[lang]}</p>
+            <p className="mt-2 text-sm text-[#5F6368]">{UI_COPY.catalog.emptyDesc[lang]}</p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-5 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-sm font-medium transition-colors cursor-pointer"
+              className="mt-5 px-5 py-2.5 min-h-[42px] rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-sm font-medium transition-colors cursor-pointer"
             >
               {UI_COPY.catalog.resetFilters[lang]}
             </button>
@@ -575,14 +575,14 @@ export function CatalogSection({
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'shop' })}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#3B281E] bg-white hover:bg-[#EFE7DB] text-sm font-semibold text-[#1E1916] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#1A73E8] bg-white hover:bg-[#E8F0FE] text-sm font-semibold text-[#202124] transition-colors cursor-pointer"
                 >
                   <span>
                     {lang === 'en'
                       ? `View All ${filteredProducts.length} Varieties`
                       : `সব ${toLocaleDigits(filteredProducts.length, lang)}টি চাল দেখুন`}
                   </span>
-                  <ArrowRight className="w-4 h-4 text-[#3B281E]" aria-hidden="true" />
+                  <ArrowRight className="w-4 h-4 text-[#1A73E8]" aria-hidden="true" />
                 </button>
               </div>
             )}
@@ -599,19 +599,19 @@ export function CatalogSection({
           aria-label={lang === 'en' ? 'Compare Rice Varieties' : 'চালের তুলনামূলক তালিকা'}
         >
           <div
-            className="fixed inset-0 bg-[#1E1916]/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#202124]/45 "
             onClick={() => setCompareModalOpen(false)}
           />
-          <div className="relative z-10 w-full max-w-4xl bg-white rounded-xl border border-[#E5DDD0] shadow-xl overflow-hidden max-h-[88vh] flex flex-col">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5DDD0]">
-              <h3 className="font-serif text-xl font-semibold text-[#1E1916]">
+          <div className="relative z-10 w-full max-w-4xl bg-white rounded-xl border border-[#DADCE0] shadow-xl overflow-hidden max-h-[88vh] flex flex-col">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#DADCE0]">
+              <h3 className="font-serif text-xl font-semibold text-[#202124]">
                 {lang === 'en' ? 'Compare Rice Varieties' : 'চালের তুলনামূলক তালিকা'}
               </h3>
               <button
                 type="button"
                 onClick={() => setCompareModalOpen(false)}
                 aria-label={lang === 'en' ? 'Close comparison' : 'তুলনা বন্ধ করুন'}
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#655A52] hover:bg-[#F3EDE2] cursor-pointer"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-[#5F6368] hover:bg-[#F0F4F9] cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -620,19 +620,19 @@ export function CatalogSection({
             <div className="overflow-x-auto p-6">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-[#E5DDD0]">
-                    <th className="py-3 pr-4 text-xs font-medium text-[#655A52] w-36">
+                  <tr className="border-b border-[#DADCE0]">
+                    <th className="py-3 pr-4 text-xs font-medium text-[#5F6368] w-36">
                       {lang === 'en' ? 'Specification' : 'বৈশিষ্ট্য'}
                     </th>
                     {comparedProducts.map((p) => (
-                      <th key={p.id} className="py-3 px-4 font-semibold text-[#1E1916] min-w-[180px]">
+                      <th key={p.id} className="py-3 px-4 font-semibold text-[#202124] min-w-[180px]">
                         <button
                           type="button"
                           onClick={() => {
                             setCompareModalOpen(false);
                             onNavigate({ page: 'product', slug: p.slug });
                           }}
-                          className="text-left hover:text-[#3B281E] hover:underline cursor-pointer"
+                          className="text-left hover:text-[#1A73E8] hover:underline cursor-pointer"
                         >
                           {p.name[lang]}
                         </button>
@@ -640,17 +640,17 @@ export function CatalogSection({
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E5DDD0] text-xs sm:text-sm">
+                <tbody className="divide-y divide-[#DADCE0] text-xs sm:text-sm">
                   <tr>
-                    <td className="py-3 pr-4 text-[#655A52]">
+                    <td className="py-3 pr-4 text-[#5F6368]">
                       {lang === 'en' ? '25kg Pack / Rate' : '২৫ কেজি প্যাক / দর'}
                     </td>
                     {comparedProducts.map((p) => {
                       const pack25 = p.packs.find((pk) => pk.weightKg === 25) ?? p.packs[0];
                       return (
-                        <td key={p.id} className="py-3 px-4 font-semibold text-[#1E1916] tabular-nums">
+                        <td key={p.id} className="py-3 px-4 font-semibold text-[#202124] tabular-nums">
                           {formatBDT(pack25.priceBdt, lang)}{' '}
-                          <span className="font-normal text-xs text-[#655A52]">
+                          <span className="font-normal text-xs text-[#5F6368]">
                             ({formatBDT(Math.round(pack25.priceBdt / pack25.weightKg), lang)}
                             {UI_COPY.catalog.perKg[lang]})
                           </span>
@@ -659,41 +659,41 @@ export function CatalogSection({
                     })}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 text-[#655A52]">{UI_COPY.detail.origin[lang]}</td>
+                    <td className="py-3 pr-4 text-[#5F6368]">{UI_COPY.detail.origin[lang]}</td>
                     {comparedProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-4 text-[#1E1916]">
+                      <td key={p.id} className="py-3 px-4 text-[#202124]">
                         {p.origin[lang]}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 text-[#655A52]">{UI_COPY.detail.fiber[lang]}</td>
+                    <td className="py-3 pr-4 text-[#5F6368]">{UI_COPY.detail.fiber[lang]}</td>
                     {comparedProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-4 text-[#1E1916]">
+                      <td key={p.id} className="py-3 px-4 text-[#202124]">
                         {p.fiberLevel[lang]}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 text-[#655A52]">{UI_COPY.detail.waterRatio[lang]}</td>
+                    <td className="py-3 pr-4 text-[#5F6368]">{UI_COPY.detail.waterRatio[lang]}</td>
                     {comparedProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-4 text-[#1E1916]">
+                      <td key={p.id} className="py-3 px-4 text-[#202124]">
                         {p.waterRatio[lang]}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 text-[#655A52]">{UI_COPY.detail.cookTime[lang]}</td>
+                    <td className="py-3 pr-4 text-[#5F6368]">{UI_COPY.detail.cookTime[lang]}</td>
                     {comparedProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-4 text-[#1E1916]">
+                      <td key={p.id} className="py-3 px-4 text-[#202124]">
                         {p.cookTime[lang]}
                       </td>
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-3 pr-4 text-[#655A52]">{UI_COPY.detail.bestFor[lang]}</td>
+                    <td className="py-3 pr-4 text-[#5F6368]">{UI_COPY.detail.bestFor[lang]}</td>
                     {comparedProducts.map((p) => (
-                      <td key={p.id} className="py-3 px-4 text-[#655A52]">
+                      <td key={p.id} className="py-3 px-4 text-[#5F6368]">
                         {p.bestFor[lang]}
                       </td>
                     ))}
@@ -708,7 +708,7 @@ export function CatalogSection({
                             onAddToCart(p, 25);
                             setCompareModalOpen(false);
                           }}
-                          className="px-3.5 py-2 rounded-lg bg-[#3B281E] hover:bg-[#261912] text-white text-xs font-medium cursor-pointer"
+                          className="px-3.5 py-2 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-white text-xs font-medium cursor-pointer"
                         >
                           {UI_COPY.catalog.addToBag[lang]} ({toLocaleDigits(25, lang)}{' '}
                           {lang === 'en' ? 'kg' : 'কেজি'})

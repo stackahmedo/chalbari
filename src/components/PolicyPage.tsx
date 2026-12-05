@@ -98,7 +98,7 @@ export function PolicyPage({ lang, type }: PolicyPageProps) {
   return (
     <div className="py-10 sm:py-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#1E1916]">
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#202124]">
           {doc.title[lang]}
         </h1>
 
@@ -106,10 +106,10 @@ export function PolicyPage({ lang, type }: PolicyPageProps) {
           {doc.sections.map((sec, idx) => (
             <section
               key={idx}
-              className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-2"
+              className="bg-white rounded-xl border border-[#DADCE0] p-6 space-y-2"
             >
-              <h2 className="text-base font-semibold text-[#1E1916]">{sec.heading[lang]}</h2>
-              <p className="text-sm leading-relaxed text-[#655A52]">{sec.body[lang]}</p>
+              <h2 className="text-base font-semibold text-[#202124]">{sec.heading[lang]}</h2>
+              <p className="text-sm leading-relaxed text-[#5F6368]">{sec.body[lang]}</p>
             </section>
           ))}
         </div>

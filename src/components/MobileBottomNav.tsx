@@ -20,14 +20,14 @@ export function MobileBottomNav({
   onOpenSearch,
 }: MobileBottomNavProps) {
   const itemClass = (active: boolean) =>
-    `relative flex flex-col items-center justify-center gap-0.5 min-h-[44px] py-1.5 px-1 text-[11px] font-medium transition-colors cursor-pointer ${
-      active ? 'text-[#1E1916] font-semibold' : 'text-[#655A52]'
+    `relative flex flex-col items-center justify-center gap-0.5 min-h-[48px] py-1.5 px-1 text-[11px] font-medium transition-colors cursor-pointer ${
+      active ? 'text-[#1A73E8] font-semibold' : 'text-[#5F6368]'
     }`;
 
   return (
     <nav
       aria-label={lang === 'en' ? 'Mobile navigation' : 'মোবাইল নেভিগেশন'}
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-t border-[#E5DDD0]"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#FFFFFF] border-t border-[#DADCE0]"
     >
       <div className="grid grid-cols-5 items-center max-w-md mx-auto">
         <button
@@ -65,7 +65,7 @@ export function MobileBottomNav({
           <span className="relative inline-flex">
             <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.6} aria-hidden="true" />
             {cartCount > 0 && (
-              <span className="absolute -top-1.5 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-[#3B281E] text-[#FAF7F2] text-[9px] font-semibold leading-none flex items-center justify-center tabular-nums">
+              <span className="absolute -top-1.5 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-[#1A73E8] text-[#F8F9FA] text-[9px] font-semibold leading-none flex items-center justify-center tabular-nums">
                 {toLocaleDigits(cartCount, lang)}
               </span>
             )}

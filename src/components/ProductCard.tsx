@@ -54,6 +54,11 @@ export function ProductCard({
   const reviewStats = getReviewSummary(product.id, reviews);
   const isAvailable = product.inStock && product.stockSacks > 0;
   const cookingCue = product.waterRatio[lang].replace(/\s*\([^)]*\)\s*/g, '').trim();
+  const isPremiumVariety =
+    product.category === 'chinigura' ||
+    product.category === 'basmati' ||
+    product.category === 'katari' ||
+    product.category === 'black';
 
   const handleQuickAdd = () => {
     if (!isAvailable) return;
@@ -63,7 +68,7 @@ export function ProductCard({
   };
 
   return (
-    <article className="group flex flex-col bg-[#FCFDFB] rounded-xl border border-[#E5DDD0] p-2.5 sm:p-4 transition-transform duration-200 ease-out hover:-translate-y-0.5 min-w-0">
+    <article className="group flex flex-col bg-[#FFFFFF] rounded-xl border border-[#DADCE0] p-2.5 sm:p-4 transition-colors duration-150 hover:border-[#BDC1C6] min-w-0">
       {/* 1. Product Photo */}
       <div className="relative">
         <button
@@ -74,7 +79,7 @@ export function ProductCard({
               ? `View details for ${product.name.en}`
               : `${product.name.bn} বিস্তারিত দেখুন`
           }
-          className="block w-full text-left rounded-lg overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B281E]"
+          className="block w-full text-left rounded-lg overflow-hidden cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A73E8]"
         >
           <ProductImage
             src={product.image}
@@ -85,6 +90,13 @@ export function ProductCard({
             imgClassName="transition-transform duration-300 ease-out group-hover:scale-[1.03]"
           />
         </button>
+
+        {/* Subtle Gold Premium Indicator (no decorative green) */}
+        {isPremiumVariety && (
+          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#FDF8EC] border border-[#C49A45]/45 text-[10px] font-semibold text-[#8A6820]">
+            {lang === 'en' ? 'Heritage' : 'বিশেষ জাত'}
+          </span>
+        )}
 
         {/* Quiet Top-Right Compare & Wishlist Controls */}
         <div className="absolute top-2 right-2 flex items-center gap-1.5">
@@ -102,10 +114,10 @@ export function ProductCard({
             }
             aria-pressed={isCompared}
             title={lang === 'en' ? 'Compare' : 'তুলনা'}
-            className={`w-8 h-8 rounded-lg flex items-center justify-center border transition-colors cursor-pointer ${
+            className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
               isCompared
-                ? 'bg-[#3B281E] text-white border-[#3B281E]'
-                : 'bg-white/95 text-[#655A52] border-[#E5DDD0] hover:text-[#1E1916]'
+                ? 'bg-[#E8F0FE] text-[#174EA6] border-[#1A73E8]'
+                : 'bg-white text-[#5F6368] border-[#DADCE0] hover:text-[#202124]'
             }`}
           >
             <Scale className="w-3.5 h-3.5" aria-hidden="true" />
@@ -123,10 +135,10 @@ export function ProductCard({
                 : `${product.name.bn} পছন্দতালিকায় রাখুন`
             }
             aria-pressed={isWishlisted}
-            className={`w-8 h-8 rounded-lg flex items-center justify-center border transition-colors cursor-pointer ${
+            className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
               isWishlisted
-                ? 'bg-white text-[#8C6239] border-[#8C6239]/40'
-                : 'bg-white/95 text-[#655A52] border-[#E5DDD0] hover:text-[#1E1916]'
+                ? 'bg-[#FCE8E6] text-[#C5221F] border-[#EA4335]/40'
+                : 'bg-white text-[#5F6368] border-[#DADCE0] hover:text-[#202124]'
             }`}
           >
             <Heart
@@ -143,15 +155,15 @@ export function ProductCard({
         onClick={() => onOpenProduct(product.slug)}
         className="mt-2.5 sm:mt-3 text-left cursor-pointer focus-visible:outline-none focus-visible:underline"
       >
-        <h3 className="text-[13px] sm:text-base font-semibold leading-snug text-[#1E1916] group-hover:text-[#3B281E] transition-colors line-clamp-2 min-h-[2.3rem] sm:min-h-0">
+        <h3 className="text-[13px] sm:text-base font-semibold leading-snug text-[#202124] group-hover:text-[#1A73E8] transition-colors line-clamp-2 min-h-[2.3rem] sm:min-h-0">
           {product.name[lang]}
         </h3>
       </button>
 
       {/* 3. Origin & One Useful Cooking Characteristic (+ Genuine Rating if available) */}
-      <div className="mt-1 sm:mt-1.5 flex items-center justify-between gap-1.5 text-[11px] sm:text-xs text-[#655A52]">
+      <div className="mt-1 sm:mt-1.5 flex items-center justify-between gap-1.5 text-[11px] sm:text-xs text-[#5F6368]">
         <p className="truncate">
-          <span className="font-medium text-[#443831]">{product.origin[lang]}</span>
+          <span className="font-medium text-[#5F6368]">{product.origin[lang]}</span>
           <span className="hidden sm:inline">
             <span aria-hidden="true"> · </span>
             {lang === 'en' ? `Water ${cookingCue}` : `পানি ${cookingCue}`}
@@ -160,7 +172,7 @@ export function ProductCard({
 
         {reviewStats.count > 0 && (
           <span
-            className="inline-flex items-center gap-1 shrink-0 tabular-nums text-[#1E1916] font-medium"
+            className="inline-flex items-center gap-1 shrink-0 tabular-nums text-[#202124] font-medium"
             aria-label={
               lang === 'en'
                 ? `Rated ${reviewStats.average} out of 5 from ${reviewStats.count} reviews`
@@ -168,11 +180,11 @@ export function ProductCard({
             }
           >
             <Star
-              className="w-3 h-3 fill-[#8C6239] text-[#8C6239]"
+              className="w-3 h-3 fill-[#C49A45] text-[#C49A45]"
               aria-hidden="true"
             />
             <span>{toLocaleDigits(reviewStats.average, lang)}</span>
-            <span className="text-[#655A52]">
+            <span className="text-[#5F6368]">
               ({toLocaleDigits(reviewStats.count, lang)})
             </span>
           </span>
@@ -180,7 +192,7 @@ export function ProductCard({
       </div>
 
       {/* 4. Pack Selector */}
-      <div className="mt-2.5 sm:mt-3.5 pt-2.5 sm:pt-3 border-t border-[#F3EDE2] flex-1 flex flex-col justify-end">
+      <div className="mt-2.5 sm:mt-3.5 pt-2.5 sm:pt-3 border-t border-[#F0F4F9] flex-1 flex flex-col justify-end">
         <div
           role="group"
           aria-label={
@@ -205,13 +217,13 @@ export function ProductCard({
                 onClick={() => setActiveWeight(pack.weightKg)}
                 className={`inline-flex items-center justify-center gap-0.5 sm:gap-1 py-1 sm:py-1.5 px-1 sm:px-1.5 text-[10px] sm:text-xs rounded-lg transition-colors whitespace-nowrap cursor-pointer tabular-nums ${
                   isSelected
-                    ? 'border-2 border-[#3B281E] bg-[#EFE7DB] text-[#1E1916] font-semibold'
-                    : 'border border-[#E5DDD0] bg-white text-[#655A52] hover:border-[#3B281E]/50 hover:text-[#1E1916] font-medium'
+                    ? 'border-2 border-[#1A73E8] bg-[#E8F0FE] text-[#174EA6] font-semibold'
+                    : 'border border-[#DADCE0] bg-white text-[#5F6368] hover:border-[#1A73E8]/50 hover:text-[#202124] font-medium'
                 }`}
               >
                 {isSelected && (
                   <Check
-                    className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 text-[#3B281E]"
+                    className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 text-[#1A73E8]"
                     strokeWidth={2.5}
                     aria-hidden="true"
                   />
@@ -225,9 +237,9 @@ export function ProductCard({
         {/* 5. Price: Total + Selected Pack Weight, and Unit Price immediately beneath */}
         <div className="mt-2.5 sm:mt-3">
           <div className="flex items-baseline justify-between gap-1">
-            <p className="text-[13px] sm:text-base font-semibold text-[#1E1916] tabular-nums truncate">
+            <p className="text-[13px] sm:text-base font-semibold text-[#202124] tabular-nums truncate">
               {formatBDT(activePack.priceBdt, lang)}
-              <span className="font-normal text-[10px] sm:text-[13px] text-[#655A52]">
+              <span className="font-normal text-[10px] sm:text-[13px] text-[#5F6368]">
                 {' '}
                 · {toLocaleDigits(activePack.weightKg, lang)}{' '}
                 {lang === 'en' ? 'kg' : 'কেজি'}
@@ -235,35 +247,35 @@ export function ProductCard({
               </span>
             </p>
             {!isAvailable && (
-              <span className="text-[10px] sm:text-xs font-medium text-red-700 whitespace-nowrap shrink-0">
+              <span className="text-[10px] sm:text-xs font-medium text-[#C5221F] whitespace-nowrap shrink-0">
                 {lang === 'en' ? 'Out' : 'শেষ'}
               </span>
             )}
           </div>
 
           <div className="mt-0.5 flex items-baseline justify-between gap-1 text-[11px] sm:text-xs tabular-nums">
-            <p className="font-medium text-[#443831]">
+            <p className="font-medium text-[#5F6368]">
               {formatBDT(currentPerKg, lang)} / {lang === 'en' ? 'kg' : 'কেজি'}
             </p>
             {isAvailable && perKgSaving > 0 && (
-              <p className="hidden sm:block text-[11px] font-medium text-[#8C6239] whitespace-nowrap">
+              <p className="hidden sm:inline-flex px-1.5 py-0.5 rounded bg-[#FCE8E6] text-[10px] font-semibold text-[#C5221F] whitespace-nowrap">
                 {lang === 'en'
-                  ? `Save ${formatBDT(perKgSaving, lang)}/kg vs ${smallestPack.weightKg} kg`
-                  : `${toLocaleDigits(smallestPack.weightKg, lang)} কেজির চেয়ে কেজিতে ${formatBDT(perKgSaving, lang)} সাশ্রয়`}
+                  ? `Save ${formatBDT(perKgSaving, lang)}/kg`
+                  : `কেজিতে ${formatBDT(perKgSaving, lang)} সাশ্রয়`}
               </p>
             )}
           </div>
         </div>
 
-        {/* 6. Deep Green Purchase Action */}
+        {/* 6. Material 3 Primary Purchase Action */}
         <button
           type="button"
           disabled={!isAvailable}
           onClick={handleQuickAdd}
-          className={`mt-2.5 sm:mt-3.5 w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 py-2 sm:py-2.5 px-2 sm:px-3 min-h-[36px] sm:min-h-[40px] rounded-lg text-[11px] sm:text-[13px] font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
+          className={`mt-2.5 sm:mt-3.5 w-full inline-flex items-center justify-center gap-1 sm:gap-1.5 py-2.5 px-2 sm:px-3 min-h-[44px] rounded-lg text-[11px] sm:text-[13px] font-semibold transition-colors duration-150 whitespace-nowrap cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
             justAdded
-              ? 'bg-[#EFE7DB] text-[#3B281E] border border-[#3B281E]/40'
-              : 'bg-[#3B281E] hover:bg-[#261912] text-white'
+              ? 'bg-[#E8F0FE] text-[#174EA6] border border-[#1A73E8]/40'
+              : 'bg-[#1A73E8] hover:bg-[#1557B0] text-white'
           }`}
         >
           {justAdded ? (

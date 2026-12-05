@@ -105,15 +105,15 @@ export function WhyChalbariPage({ lang, onNavigate }: WhyChalbariPageProps) {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Header */}
         <div className="max-w-2xl space-y-3">
-          <p className="text-xs font-semibold text-[#8C6239] uppercase tracking-wider">
+          <p className="text-xs font-semibold text-[#C49A45] uppercase tracking-wider">
             {lang === 'en' ? 'Why Chalbari' : 'কেন চালবাড়ি'}
           </p>
-          <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#1E1916]">
+          <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#202124]">
             {lang === 'en'
               ? 'Honest Bangladeshi rice, sourced directly and priced transparently.'
               : 'সরাসরি মিল থেকে খাঁটি দেশি চাল, স্বচ্ছ দামে ও সঠিক ওজনে।'}
           </h1>
-          <p className="text-sm sm:text-base leading-relaxed text-[#655A52]">
+          <p className="text-sm sm:text-base leading-relaxed text-[#5F6368]">
             {lang === 'en'
               ? 'Chalbari exists to make buying everyday and occasion rice straightforward: verified origins, clear cooking notes, and honest per-kg pricing.'
               : 'চালবাড়ির লক্ষ্য হলো প্রতিদিনের ও উৎসবের চাল কেনা সহজ ও নির্ভরযোগ্য করা—পরিচিত উৎস, রান্নার স্পষ্ট তথ্য এবং প্রতি কেজির স্বচ্ছ মূল্য।'}
@@ -127,25 +127,25 @@ export function WhyChalbariPage({ lang, onNavigate }: WhyChalbariPageProps) {
             return (
               <div
                 key={idx}
-                className="bg-white rounded-xl border border-[#E5DDD0] p-6 space-y-3"
+                className="bg-white rounded-xl border border-[#DADCE0] p-6 space-y-3"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#FAF7F2] border border-[#E5DDD0] flex items-center justify-center text-[#3B281E]">
+                <div className="w-10 h-10 rounded-lg bg-[#F8F9FA] border border-[#DADCE0] flex items-center justify-center text-[#1A73E8]">
                   <Icon className="w-5 h-5" strokeWidth={1.6} aria-hidden="true" />
                 </div>
-                <h2 className="text-base font-semibold text-[#1E1916]">{item.title[lang]}</h2>
-                <p className="text-sm leading-relaxed text-[#655A52]">{item.desc[lang]}</p>
+                <h2 className="text-base font-semibold text-[#202124]">{item.title[lang]}</h2>
+                <p className="text-sm leading-relaxed text-[#5F6368]">{item.desc[lang]}</p>
               </div>
             );
           })}
         </div>
 
         {/* Regional Varieties */}
-        <div className="bg-white rounded-2xl border border-[#E5DDD0] p-6 sm:p-8 space-y-5">
+        <div className="bg-white rounded-2xl border border-[#DADCE0] p-6 sm:p-8 space-y-5">
           <div className="max-w-xl">
-            <h2 className="font-serif text-2xl font-semibold text-[#1E1916]">
+            <h2 className="font-serif text-2xl font-semibold text-[#202124]">
               {lang === 'en' ? 'Regional Harvest Map' : 'অঞ্চলভিত্তিক চালের সংগ্রহ'}
             </h2>
-            <p className="mt-1.5 text-sm text-[#655A52]">
+            <p className="mt-1.5 text-sm text-[#5F6368]">
               {lang === 'en'
                 ? 'We label each rice variety by its growing region and milling style.'
                 : 'প্রতিটি চালের জাত তার উৎপাদন অঞ্চল ও ছাঁটার ধরন অনুযায়ী তালিকাভুক্ত করা হয়।'}
@@ -155,24 +155,24 @@ export function WhyChalbariPage({ lang, onNavigate }: WhyChalbariPageProps) {
             {regions.map((reg, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-xl bg-[#FAF7F2] border border-[#E5DDD0] space-y-1.5"
+                className="p-4 rounded-xl bg-[#F8F9FA] border border-[#DADCE0] space-y-1.5"
               >
-                <p className="text-sm font-semibold text-[#1E1916]">{reg.name[lang]}</p>
-                <p className="text-xs leading-relaxed text-[#655A52]">{reg.varieties[lang]}</p>
+                <p className="text-sm font-semibold text-[#202124]">{reg.name[lang]}</p>
+                <p className="text-xs leading-relaxed text-[#5F6368]">{reg.varieties[lang]}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* CTA */}
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-[#F3EDE2] rounded-2xl border border-[#E5DDD0] p-6 sm:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 bg-[#F0F4F9] rounded-2xl border border-[#DADCE0] p-6 sm:p-8">
           <div>
-            <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#1E1916]">
+            <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#202124]">
               {lang === 'en'
                 ? 'Ready to compare packs and per-kg prices?'
                 : 'সকল চাল ও প্রতি কেজির দাম দেখে নিতে চান?'}
             </h2>
-            <p className="mt-1 text-sm text-[#655A52]">
+            <p className="mt-1 text-sm text-[#5F6368]">
               {lang === 'en'
                 ? 'Browse all varieties with transparent 1 kg to 25 kg pack options.'
                 : '১ কেজি থেকে ২৫ কেজি পর্যন্ত প্যাক অনুযায়ী দাম ও রান্নার তথ্য দেখুন।'}
@@ -181,7 +181,7 @@ export function WhyChalbariPage({ lang, onNavigate }: WhyChalbariPageProps) {
           <button
             type="button"
             onClick={() => onNavigate({ page: 'shop' })}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#3B281E] hover:bg-[#261912] text-[#FAF7F2] text-sm font-semibold cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#1A73E8] hover:bg-[#1557B0] text-[#F8F9FA] text-sm font-semibold cursor-pointer"
           >
             <span>{lang === 'en' ? 'Browse All Rice' : 'সকল চাল দেখুন'}</span>
             <ArrowRight className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
