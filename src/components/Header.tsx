@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { useState } from 'react';
 import { Menu, Search, ShoppingBag, User, X } from 'lucide-react';
 import { AppRoute, Lang } from '../types';
 import { toLocaleDigits, UI_COPY } from '../data/translations';
@@ -24,8 +24,6 @@ export function Header({
   onOpenAccount,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
 
   const navItems: { label: string; target: AppRoute; isActive: boolean }[] = [
     {
@@ -57,16 +55,23 @@ export function Header({
 
   const handleNav = (target: AppRoute) => {
     setMobileOpen(false);
-    setSearchOpen(false);
     onNavigate(target);
   };
 
-  const handleSearchSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const q = searchQuery.trim();
-    setSearchOpen(false);
+  const handleHeaderSearchClick = () => {
     setMobileOpen(false);
-    onNavigate({ page: 'shop', initialCategory: 'all', initialSearch: q || undefined });
+    const existing = document.getElementById('catalog-search-input') as HTMLInputElement | null;
+    if (existing) {
+      existing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      existing.focus();
+      return;
+    }
+    onNavigate({ page: 'shop' });
+    window.setTimeout(() => {
+      const input = document.getElementById('catalog-search-input') as HTMLInputElement | null;
+      input?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      input?.focus();
+    }, 80);
   };
 
   return (
@@ -99,43 +104,15 @@ export function Header({
           ))}
         </nav>
 
-        {/* Right: Separate Search, Customer Account, and Shopping Bag Icons */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Right: Search (focuses existing field), Bag, and Menu (with Account inside) */}
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
-            onClick={() => {
-              setSearchOpen((prev) => !prev);
-              setMobileOpen(false);
-            }}
-            aria-label={UI_COPY.nav.search[lang]}
-            aria-expanded={searchOpen}
-            className={`inline-flex items-center justify-center w-10 h-10 rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#257D4C] ${searchOpen
-                ? 'border-[#257D4C] bg-[#E6F4EA] text-[#257D4C]'
-                : 'border-transparent text-[#12261B] hover:bg-[#E6F4EA]'
-              }`}
+            onClick={handleHeaderSearchClick}
+            aria-label={lang === 'en' ? 'Search rice' : 'চাল খুঁজুন'}
+            className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-transparent text-[#12261B] hover:bg-[#E6F4EA] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#257D4C]"
           >
-            {searchOpen ? (
-              <X className="w-[18px] h-[18px]" aria-hidden="true" />
-            ) : (
-              <Search className="w-[18px] h-[18px]" aria-hidden="true" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMobileOpen(false);
-              setSearchOpen(false);
-              onOpenAccount();
-            }}
-            aria-label={UI_COPY.nav.account[lang]}
-            className={`inline-flex items-center justify-center w-10 h-10 rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#257D4C] ${
-              route.page === 'account' || route.page === 'login' || route.page === 'signup' || isSignedIn
-                ? 'border-[#257D4C] bg-[#E6F4EA] text-[#257D4C]'
-                : 'border-transparent text-[#12261B] hover:bg-[#E6F4EA]'
-            }`}
-          >
-            <User className="w-[18px] h-[18px]" aria-hidden="true" />
+            <Search className="w-[18px] h-[18px]" aria-hidden="true" />
           </button>
 
           <button
@@ -158,51 +135,31 @@ export function Header({
 
           <button
             type="button"
-            onClick={() => {
-              setMobileOpen((prev) => !prev);
-              setSearchOpen(false);
-            }}
+            onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#CCE5D4] text-[#12261B] hover:bg-[#E6F4EA] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
+
+          {/* Desktop Account button inside nav/actions */}
+          <button
+            type="button"
+            onClick={onOpenAccount}
+            aria-label={UI_COPY.nav.account[lang]}
+            className={`hidden md:inline-flex items-center justify-center w-10 h-10 rounded-lg border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#257D4C] ${
+              route.page === 'account' || route.page === 'login' || route.page === 'signup' || isSignedIn
+                ? 'border-[#257D4C] bg-[#E6F4EA] text-[#257D4C]'
+                : 'border-transparent text-[#12261B] hover:bg-[#E6F4EA]'
+            }`}
+          >
+            <User className="w-[18px] h-[18px]" aria-hidden="true" />
+          </button>
         </div>
       </div>
 
-      {/* Expandable Search Bar */}
-      {searchOpen && (
-        <div className="border-t border-[#CCE5D4] bg-white px-4 sm:px-6 lg:px-8 py-3">
-          <form
-            onSubmit={handleSearchSubmit}
-            className="max-w-[1280px] mx-auto flex items-center gap-2"
-          >
-            <div className="relative flex-1">
-              <Search
-                className="w-4 h-4 text-[#4A6355] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                autoFocus
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={UI_COPY.catalog.searchPlaceholder[lang]}
-                className="w-full pl-10 pr-4 py-2 rounded-lg border border-[#CCE5D4] bg-[#F3FAF5]/60 text-sm text-[#12261B] focus:outline-none focus:ring-2 focus:ring-[#257D4C]"
-              />
-            </div>
-            <button
-              type="submit"
-              className="px-4 py-2 rounded-lg bg-[#257D4C] hover:bg-[#1D663D] text-white text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
-            >
-              {UI_COPY.nav.search[lang]}
-            </button>
-          </form>
-        </div>
-      )}
-
-      {/* Mobile Menu */}
+      {/* Mobile Menu (includes Account access) */}
       {mobileOpen && (
         <div className="md:hidden border-t border-[#CCE5D4] bg-[#F3FAF5] px-4 py-3">
           <nav aria-label="Mobile Primary" className="flex flex-col gap-1 text-sm font-medium text-[#12261B]">
@@ -211,12 +168,32 @@ export function Header({
                 key={item.target.page}
                 type="button"
                 onClick={() => handleNav(item.target)}
-                className={`text-left py-2.5 px-2 rounded-md transition-colors cursor-pointer ${item.isActive ? 'bg-[#DFF2E5] text-[#257D4C]' : 'hover:bg-[#E6F4EA]'
-                  }`}
+                className={`text-left py-2.5 px-2 rounded-md transition-colors cursor-pointer ${
+                  item.isActive ? 'bg-[#DFF2E5] text-[#257D4C]' : 'hover:bg-[#E6F4EA]'
+                }`}
               >
                 {item.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenAccount();
+              }}
+              className="mt-1 pt-2.5 border-t border-[#CCE5D4] text-left py-2.5 px-2 rounded-md flex items-center gap-2 text-[#12261B] hover:bg-[#E6F4EA] cursor-pointer"
+            >
+              <User className="w-4 h-4 text-[#257D4C]" aria-hidden="true" />
+              <span>
+                {isSignedIn
+                  ? lang === 'en'
+                    ? 'My Account'
+                    : 'আমার অ্যাকাউন্ট'
+                  : lang === 'en'
+                  ? 'Account · Log In / Sign Up'
+                  : 'অ্যাকাউন্ট · লগ ইন / সাইন আপ'}
+              </span>
+            </button>
           </nav>
         </div>
       )}

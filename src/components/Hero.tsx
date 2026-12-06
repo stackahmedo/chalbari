@@ -32,9 +32,30 @@ const FEATURED_PICKS: {
   },
 ];
 
+export function TrustStrip({ lang }: { lang: Lang }) {
+  return (
+    <section aria-label={lang === 'en' ? 'Delivery and quality promises' : 'ডেলিভারি ও মানের নিশ্চয়তা'} className="py-6 sm:py-8">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 bg-white rounded-xl border border-[#CCE5D4] divide-y lg:divide-y-0 lg:divide-x divide-[#CCE5D4]">
+          {UI_COPY.hero.trustStrip.map((item, idx) => (
+            <div key={idx} className="py-3.5 px-4 sm:px-5">
+              <p className="text-xs sm:text-[13px] font-semibold text-[#12261B]">
+                {item.label[lang]}
+              </p>
+              <p className="mt-0.5 text-[11px] sm:text-xs text-[#4A6355]">
+                {item.detail[lang]}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Hero({ lang, onChangeLang, onNavigate }: HeroProps) {
   return (
-    <section id="top" className="pt-5 pb-8 sm:pt-7 sm:pb-10">
+    <section id="top" className="pt-4 pb-3 sm:pt-6 sm:pb-4">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Compact Top Utility Strip: Origin + Instant EN / বাংলা Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -164,20 +185,6 @@ export function Hero({ lang, onChangeLang, onNavigate }: HeroProps) {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Clean 4-Column Hairline Value Strip Below Banner */}
-        <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 bg-white rounded-xl border border-[#CCE5D4] divide-y lg:divide-y-0 lg:divide-x divide-[#CCE5D4]">
-          {UI_COPY.hero.trustStrip.map((item, idx) => (
-            <div key={idx} className="py-3.5 px-4 sm:px-5">
-              <p className="text-xs sm:text-[13px] font-semibold text-[#12261B]">
-                {item.label[lang]}
-              </p>
-              <p className="mt-0.5 text-[11px] sm:text-xs text-[#4A6355]">
-                {item.detail[lang]}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

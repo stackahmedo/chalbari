@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, LayoutGrid, List, Plus, Scale, Search, X } from 'lucide-react';
+import { LayoutGrid, List, Plus, Scale, Search, SlidersHorizontal, X } from 'lucide-react';
 import {
   AppRoute,
   Lang,
@@ -64,6 +64,7 @@ export function CatalogSection({
   const [inStockOnly, setInStockOnly] = useState(false);
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [viewMode, setViewMode] = useState<'cards' | 'pricelist'>('cards');
+  const [filterOpen, setFilterOpen] = useState(false);
   const [compareModalOpen, setCompareModalOpen] = useState(false);
 
   const origins = useMemo(() => {
@@ -137,154 +138,128 @@ export function CatalogSection({
     setSortBy('featured');
   };
 
-  return (
-    <section id="catalog" className={mode === 'shop' ? 'py-10 sm:py-12' : 'py-10 sm:py-14'}>
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading Row */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
-            {mode === 'shop' && (
-              <p className="text-xs font-medium text-[#257D4C] mb-1">
-                {lang === 'en' ? 'Chal Bari BD Full Storefront' : 'চাল বাড়ি বিডি সম্পূর্ণ স্টোর'}
-              </p>
-            )}
-            <h2 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-[#12261B]">
-              {UI_COPY.catalog.heading[lang]}
-            </h2>
-            <p className="mt-1.5 text-sm text-[#4A6355] max-w-xl">
-              {UI_COPY.catalog.subheading[lang]}
-            </p>
-          </div>
+  const activeFilterCount =
+    (category !== 'all' ? 1 : 0) + (originFilter !== 'all' ? 1 : 0) + (inStockOnly ? 1 : 0);
 
-          <div className="flex items-center gap-4">
-            <p className="text-xs text-[#4A6355] tabular-nums">
-              {toLocaleDigits(filteredProducts.length, lang)} / {toLocaleDigits(products.length, lang)}{' '}
-              {lang === 'en' ? 'varieties' : 'জাত'}
-            </p>
-            {mode === 'home' && (
+  const hasAnyFilter = activeFilterCount > 0 || search.trim() !== '';
+
+  return (
+    <section id="catalog" className="pt-3 pb-10 sm:pt-4 sm:pb-12">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Simplified Heading Row + Compact Mill/COD Line */}
+        <div className="mb-3.5">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex items-baseline gap-2.5">
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#12261B]">
+                {lang === 'en' ? 'All Rice' : 'সব চাল'}
+              </h2>
+              <span className="text-xs sm:text-sm font-medium text-[#4A6355] tabular-nums">
+                {lang === 'en'
+                  ? `${filteredProducts.length} products`
+                  : `${toLocaleDigits(filteredProducts.length, lang)}টি পণ্য`}
+              </span>
+            </div>
+
+            {/* Desktop Price-list toggle */}
+            <div
+              role="group"
+              aria-label={lang === 'en' ? 'Display mode' : 'দেখার ধরন'}
+              className="hidden sm:inline-flex items-center p-0.5 rounded-lg bg-[#E6F4EA] border border-[#CCE5D4] shrink-0"
+            >
               <button
                 type="button"
-                onClick={() => onNavigate({ page: 'shop' })}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#257D4C] hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
+                onClick={() => setViewMode('cards')}
+                aria-pressed={viewMode === 'cards'}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  viewMode === 'cards'
+                    ? 'bg-white text-[#12261B] shadow-xs'
+                    : 'text-[#4A6355] hover:text-[#12261B]'
+                }`}
               >
-                <span>{lang === 'en' ? 'Full Shop & Filters' : 'সব ফিল্টার দেখুন'}</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{lang === 'en' ? 'Cards' : 'কার্ড'}</span>
               </button>
-            )}
+              <button
+                type="button"
+                onClick={() => setViewMode('pricelist')}
+                aria-pressed={viewMode === 'pricelist'}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  viewMode === 'pricelist'
+                    ? 'bg-white text-[#12261B] shadow-xs'
+                    : 'text-[#4A6355] hover:text-[#12261B]'
+                }`}
+              >
+                <List className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{lang === 'en' ? 'Price List' : 'মূল্য তালিকা'}</span>
+              </button>
+            </div>
           </div>
+
+          <p className="mt-1 text-xs text-[#4A6355]">
+            {lang === 'en'
+              ? 'Direct from mill · Cash on delivery'
+              : 'সরাসরি মিল থেকে · ক্যাশ অন ডেলিভারি'}
+          </p>
         </div>
 
-        {/* Search, All 11 Category Tabs, Origin Filter & Sort Toolbar */}
-        <div className="flex flex-col gap-3.5 pb-6 border-b border-[#CCE5D4]">
-          {/* All 11 Rice Category Tabs — Crisp Horizontal Strip */}
-          <div
-            role="tablist"
-            aria-label="Rice categories"
-            className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1"
-          >
-            {CATEGORIES.map((cat) => {
-              const active = category === cat;
-              const count =
-                cat === 'all'
-                  ? products.length
-                  : products.filter(
-                      (p) => p.category === cat || p.secondaryCategories?.includes(cat)
-                    ).length;
-
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setCategory(cat)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] text-xs font-medium rounded-lg border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
-                    active
-                      ? 'bg-[#257D4C] text-white border-[#257D4C]'
-                      : 'bg-white text-[#4A6355] border-[#CCE5D4] hover:text-[#12261B] hover:border-[#257D4C]/40'
-                  }`}
-                >
-                  <span>{UI_COPY.catalog.categories[cat][lang]}</span>
-                  <span
-                    className={`text-[11px] ${
-                      active ? 'text-white/80' : 'text-[#4A6355]/70'
-                    }`}
-                  >
-                    {toLocaleDigits(count, lang)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-            <div className="relative flex-1 sm:max-w-sm">
+        {/* Combined Shopping Controls: Search Field + 1 Row (ফিল্টার & সাজান) */}
+        <div className="space-y-2.5 pb-4 border-b border-[#CCE5D4]">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <div className="relative flex-1">
               <Search
                 className="w-4 h-4 text-[#4A6355] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
+                id="catalog-search-input"
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder={UI_COPY.catalog.searchPlaceholder[lang]}
-                aria-label={UI_COPY.catalog.searchPlaceholder[lang]}
-                className="w-full pl-9 pr-8 py-2 min-h-[40px] text-sm bg-white border border-[#CCE5D4] rounded-lg text-[#12261B] placeholder:text-[#4A6355]/70 focus:outline-none focus:border-[#257D4C] focus:ring-1 focus:ring-[#257D4C]"
+                placeholder={lang === 'en' ? 'Search rice' : 'চাল খুঁজুন'}
+                aria-label={lang === 'en' ? 'Search rice' : 'চাল খুঁজুন'}
+                className="w-full pl-9 pr-8 py-2 min-h-[42px] text-sm bg-white border border-[#CCE5D4] rounded-lg text-[#12261B] placeholder:text-[#4A6355]/75 focus:outline-none focus:border-[#257D4C] focus:ring-1 focus:ring-[#257D4C]"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  aria-label="Clear search"
+                  aria-label={lang === 'en' ? 'Clear search' : 'খোঁজা মুছুন'}
                   className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#4A6355] hover:text-[#12261B] cursor-pointer"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>
 
-            <div className="flex items-center gap-2">
-              {/* Cards vs Official Price List View Toggle */}
-              <div
-                role="group"
-                aria-label={lang === 'en' ? 'Display mode' : 'দেখার ধরন'}
-                className="inline-flex items-center p-0.5 rounded-lg bg-[#E6F4EA] border border-[#CCE5D4] shrink-0"
+            <div className="grid grid-cols-2 sm:flex items-center gap-2">
+              <button
+                type="button"
+                aria-expanded={filterOpen}
+                onClick={() => setFilterOpen((prev) => !prev)}
+                className={`inline-flex items-center justify-center gap-1.5 px-3.5 py-2 min-h-[42px] text-xs sm:text-sm font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap ${
+                  filterOpen || activeFilterCount > 0
+                    ? 'bg-[#E6F4EA] text-[#12261B] border-[#257D4C]'
+                    : 'bg-white text-[#12261B] border-[#CCE5D4] hover:border-[#257D4C]/50'
+                }`}
               >
-                <button
-                  type="button"
-                  onClick={() => setViewMode('cards')}
-                  aria-pressed={viewMode === 'cards'}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                    viewMode === 'cards'
-                      ? 'bg-white text-[#12261B] shadow-xs'
-                      : 'text-[#4A6355] hover:text-[#12261B]'
-                  }`}
-                >
-                  <LayoutGrid className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{lang === 'en' ? 'Cards' : 'কার্ড'}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('pricelist')}
-                  aria-pressed={viewMode === 'pricelist'}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                    viewMode === 'pricelist'
-                      ? 'bg-white text-[#12261B] shadow-xs'
-                      : 'text-[#4A6355] hover:text-[#12261B]'
-                  }`}
-                >
-                  <List className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{lang === 'en' ? 'Price List' : 'মূল্য তালিকা'}</span>
-                </button>
-              </div>
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#257D4C]" aria-hidden="true" />
+                <span>{lang === 'en' ? 'Filter' : 'ফিল্টার'}</span>
+                {activeFilterCount > 0 && (
+                  <span className="px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-[#257D4C] text-white tabular-nums">
+                    {toLocaleDigits(activeFilterCount, lang)}
+                  </span>
+                )}
+              </button>
 
               <select
-                aria-label={UI_COPY.catalog.sortLabel[lang]}
+                aria-label={lang === 'en' ? 'Sort' : 'সাজান'}
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="flex-1 sm:flex-initial py-2 pl-3 pr-7 min-h-[40px] text-xs sm:text-sm bg-white border border-[#CCE5D4] rounded-lg text-[#12261B] focus:outline-none focus:border-[#257D4C] cursor-pointer"
+                className="py-2 pl-3 pr-7 min-h-[42px] text-xs sm:text-sm bg-white border border-[#CCE5D4] rounded-lg text-[#12261B] focus:outline-none focus:border-[#257D4C] cursor-pointer"
               >
-                <option value="featured">{UI_COPY.catalog.sortOptions.featured[lang]}</option>
+                <option value="featured">
+                  {lang === 'en' ? 'Sort: Featured' : 'সাজান: জনপ্রিয়'}
+                </option>
                 <option value="price-asc">{UI_COPY.catalog.sortOptions['price-asc'][lang]}</option>
                 <option value="price-desc">
                   {lang === 'en' ? 'Price: High to Low' : 'বেশি দাম থেকে কম'}
@@ -297,49 +272,140 @@ export function CatalogSection({
             </div>
           </div>
 
-          {/* Extended Shop Mode Filters (District Origin & Stock Toggle) */}
-          {mode === 'shop' && (
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="text-[#4A6355] font-medium">
-                  {lang === 'en' ? 'Origin:' : 'জেলা:'}
-                </span>
+          {/* Expandable Filter Panel: Rice Varieties (no clipped swiping!) + Origin + Stock */}
+          {filterOpen && (
+            <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-[#CCE5D4] space-y-3.5">
+              <div>
+                <p className="text-xs font-semibold text-[#12261B] mb-2">
+                  {lang === 'en' ? 'Rice Varieties' : 'চালের জাত'}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {CATEGORIES.map((cat) => {
+                    const active = category === cat;
+                    const count =
+                      cat === 'all'
+                        ? products.length
+                        : products.filter(
+                            (p) => p.category === cat || p.secondaryCategories?.includes(cat)
+                          ).length;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        onClick={() => setCategory(cat)}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer tabular-nums ${
+                          active
+                            ? 'bg-[#257D4C] text-white border-[#257D4C]'
+                            : 'bg-[#F3FAF5] text-[#4A6355] border-[#CCE5D4] hover:text-[#12261B]'
+                        }`}
+                      >
+                        <span>{UI_COPY.catalog.categories[cat][lang]}</span>
+                        <span className={active ? 'text-white/80' : 'text-[#4A6355]/75'}>
+                          ({toLocaleDigits(count, lang)})
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[#E6F4EA]">
+                <p className="text-xs font-semibold text-[#12261B] mb-2">
+                  {lang === 'en' ? 'Origin' : 'উৎস'}
+                </p>
+                <div className="flex flex-wrap gap-1.5 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setOriginFilter('all')}
+                    className={`px-2.5 py-1.5 rounded-lg border transition-colors cursor-pointer ${
+                      originFilter === 'all'
+                        ? 'bg-[#257D4C] border-[#257D4C] text-white font-medium'
+                        : 'bg-[#F3FAF5] border-[#CCE5D4] text-[#4A6355] hover:text-[#12261B]'
+                    }`}
+                  >
+                    {lang === 'en' ? 'All Origins' : 'সব উৎস'}
+                  </button>
+                  {origins.map(([key, label]) => (
+                    <button
+                      key={key}
+                      type="button"
+                      onClick={() => setOriginFilter(key)}
+                      className={`px-2.5 py-1.5 rounded-lg border transition-colors cursor-pointer ${
+                        originFilter === key
+                          ? 'bg-[#257D4C] border-[#257D4C] text-white font-medium'
+                          : 'bg-[#F3FAF5] border-[#CCE5D4] text-[#4A6355] hover:text-[#12261B]'
+                      }`}
+                    >
+                      {label[lang]}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[#E6F4EA] flex flex-wrap items-center justify-between gap-3">
+                <label className="inline-flex items-center gap-2 text-xs text-[#12261B] cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={inStockOnly}
+                    onChange={(e) => setInStockOnly(e.target.checked)}
+                    className="rounded border-[#CCE5D4] accent-[#257D4C] cursor-pointer"
+                  />
+                  <span>{lang === 'en' ? 'In stock only' : 'শুধুমাত্র স্টকে আছে'}</span>
+                </label>
+
+                {hasAnyFilter && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="text-xs font-semibold text-[#257D4C] hover:underline underline-offset-4 cursor-pointer"
+                  >
+                    {lang === 'en' ? 'Clear all filters' : 'সব ফিল্টার মুছুন'}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Active Filter Chips */}
+          {hasAnyFilter && (
+            <div className="flex flex-wrap items-center gap-1.5 text-xs pt-0.5">
+              {category !== 'all' && (
+                <button
+                  type="button"
+                  onClick={() => setCategory('all')}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#CCE5D4] text-[#12261B] cursor-pointer"
+                >
+                  <span>{UI_COPY.catalog.categories[category][lang]}</span>
+                  <X className="w-3 h-3 text-[#4A6355]" aria-hidden="true" />
+                </button>
+              )}
+              {originFilter !== 'all' && (
                 <button
                   type="button"
                   onClick={() => setOriginFilter('all')}
-                  className={`px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
-                    originFilter === 'all'
-                      ? 'bg-white border-[#257D4C] text-[#12261B] font-medium'
-                      : 'border-[#CCE5D4] text-[#4A6355] hover:text-[#12261B]'
-                  }`}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#CCE5D4] text-[#12261B] cursor-pointer"
                 >
-                  {lang === 'en' ? 'All Districts' : 'সব জেলা'}
+                  <span>{origins.find(([k]) => k === originFilter)?.[1][lang] ?? originFilter}</span>
+                  <X className="w-3 h-3 text-[#4A6355]" aria-hidden="true" />
                 </button>
-                {origins.map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setOriginFilter(key)}
-                    className={`px-2.5 py-1 rounded-md border transition-colors cursor-pointer ${
-                      originFilter === key
-                        ? 'bg-white border-[#257D4C] text-[#12261B] font-medium'
-                        : 'border-[#CCE5D4] text-[#4A6355] hover:text-[#12261B]'
-                    }`}
-                  >
-                    {label[lang]}
-                  </button>
-                ))}
-              </div>
-
-              <label className="inline-flex items-center gap-2 text-xs text-[#12261B] cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={inStockOnly}
-                  onChange={(e) => setInStockOnly(e.target.checked)}
-                  className="rounded border-[#CCE5D4] accent-[#257D4C] cursor-pointer"
-                />
-                <span>{lang === 'en' ? 'In stock only' : 'শুধুমাত্র স্টকে আছে'}</span>
-              </label>
+              )}
+              {inStockOnly && (
+                <button
+                  type="button"
+                  onClick={() => setInStockOnly(false)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#CCE5D4] text-[#12261B] cursor-pointer"
+                >
+                  <span>{lang === 'en' ? 'In stock' : 'স্টকে আছে'}</span>
+                  <X className="w-3 h-3 text-[#4A6355]" aria-hidden="true" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="px-2 py-1 text-xs font-medium text-[#257D4C] hover:underline cursor-pointer"
+              >
+                {lang === 'en' ? 'Reset' : 'সব মুছুন'}
+              </button>
             </div>
           )}
         </div>
@@ -495,7 +561,7 @@ export function CatalogSection({
             </div>
           </div>
         ) : (
-          <div className="mt-7 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div className="mt-5 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5">
             {filteredProducts.map((product) => (
               <ProductCard
                 key={product.id}

@@ -30,7 +30,7 @@ import {
 } from './data/products';
 import { formatWeight, UI_COPY } from './data/translations';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
+import { Hero, TrustStrip } from './components/Hero';
 import { CatalogSection } from './components/CatalogSection';
 import { SourcingSection } from './components/SourcingSection';
 import { Footer } from './components/Footer';
@@ -670,6 +670,7 @@ export default function App() {
               onAddToCart={(p, w) => handleAddToCart(p, w, 1)}
               onNavigate={navigate}
             />
+            <TrustStrip lang={lang} />
             <SourcingSection lang={lang} />
           </>
         )}
