@@ -11,13 +11,14 @@ interface FooterProps {
 }
 
 export function Footer({ lang, cms, publicSettings, onChangeLang, onNavigate }: FooterProps) {
-  const footerLogoUrl = publicSettings
-    ? getVersionedAssetUrl(
-        publicSettings.assets.footer_logo ??
-          publicSettings.assets.light_mode_logo ??
-          publicSettings.assets.primary_logo
-      )
-    : null;
+  const footerLogoUrl =
+    (publicSettings
+      ? getVersionedAssetUrl(
+          publicSettings.assets.footer_logo ??
+            publicSettings.assets.light_mode_logo ??
+            publicSettings.assets.primary_logo
+        )
+      : null) || '/chalbari-logo.png';
   const brandLabel = publicSettings
     ? lang === 'bn'
       ? publicSettings.websiteNameBn
@@ -37,7 +38,7 @@ export function Footer({ lang, cms, publicSettings, onChangeLang, onNavigate }: 
               className="font-serif text-xl font-semibold text-[#12261B] cursor-pointer"
             >
               {footerLogoUrl ? (
-                <img src={footerLogoUrl} alt={brandLabel} className="h-8 w-auto object-contain" />
+                <img src={footerLogoUrl} alt={brandLabel} className="h-11 w-auto object-contain" />
               ) : (
                 brandLabel
               )}

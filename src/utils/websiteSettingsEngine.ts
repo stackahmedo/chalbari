@@ -332,7 +332,9 @@ export function syncDocumentHeadFromSettings(params: {
   setMeta('meta[property="og:description"]', 'property', 'og:description', publicSettings.seo.ogDescription[lang]);
   setMeta('meta[name="theme-color"]', 'name', 'theme-color', publicSettings.branding.primaryColor);
 
-  const faviconUrl = getVersionedAssetUrl(publicSettings.assets.favicon);
+  const rawFaviconUrl = getVersionedAssetUrl(publicSettings.assets.favicon);
+  const faviconUrl =
+    !rawFaviconUrl || rawFaviconUrl.startsWith('/favicon.ico') ? '/favicon.png' : rawFaviconUrl;
   if (faviconUrl) {
     let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     if (!link) {
