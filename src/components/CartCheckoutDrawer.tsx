@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { ArrowRight, Minus, Plus, Trash2, X } from 'lucide-react';
 import { AppRoute, CartItem, Lang, RiceProduct } from '../types';
-import { DHAKA_DELIVERY_FEE_BDT, FREE_DELIVERY_THRESHOLD_BDT } from '../data/products';
+import { FREE_DELIVERY_THRESHOLD_BDT, SAIDPUR_DELIVERY_FEE_BDT } from '../data/products';
 import { formatBDT, formatWeight, toLocaleDigits, UI_COPY } from '../data/translations';
 import { ProductImage } from './ProductImage';
 
@@ -40,7 +40,7 @@ export function CartCheckoutDrawer({
   if (!isOpen) return null;
 
   const subtotal = items.reduce((sum, item) => sum + item.unitPriceBdt * item.quantity, 0);
-  const isFreeDhaka = subtotal >= FREE_DELIVERY_THRESHOLD_BDT;
+  const isFreeLocal = subtotal >= FREE_DELIVERY_THRESHOLD_BDT;
   const remainingForFree = Math.max(0, FREE_DELIVERY_THRESHOLD_BDT - subtotal);
   const freeProgress = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD_BDT) * 100);
 
@@ -89,7 +89,7 @@ export function CartCheckoutDrawer({
           <>
             <div className="px-6 py-3.5 bg-white border-b border-[#CCE5D4]">
               <p className="text-xs font-medium text-[#12261B]">
-                {isFreeDhaka
+                {isFreeLocal
                   ? UI_COPY.cart.freeDeliveryUnlocked[lang]
                   : UI_COPY.cart.freeDeliveryRemaining[lang].replace(
                       '{amount}',
@@ -193,9 +193,9 @@ export function CartCheckoutDrawer({
                   {UI_COPY.cart.delivery[lang]} ({UI_COPY.cart.dhakaZone[lang]})
                 </span>
                 <span className="tabular-nums">
-                  {isFreeDhaka
+                  {isFreeLocal
                     ? UI_COPY.cart.free[lang]
-                    : formatBDT(DHAKA_DELIVERY_FEE_BDT, lang)}
+                    : formatBDT(SAIDPUR_DELIVERY_FEE_BDT, lang)}
                 </span>
               </div>
               <div className="pt-2.5 border-t border-[#CCE5D4] flex items-center justify-between">
@@ -203,7 +203,7 @@ export function CartCheckoutDrawer({
                   {UI_COPY.cart.total[lang]}
                 </span>
                 <span className="text-xl font-semibold text-[#12261B] tabular-nums">
-                  {formatBDT(subtotal + (isFreeDhaka ? 0 : DHAKA_DELIVERY_FEE_BDT), lang)}
+                  {formatBDT(subtotal + (isFreeLocal ? 0 : SAIDPUR_DELIVERY_FEE_BDT), lang)}
                 </span>
               </div>
 

@@ -9,9 +9,9 @@ import {
 
 export const HERO_IMAGE_PATH = '/src/assets/images/hero_chalbari_harvest_1795860158039.jpg';
 
-export const FREE_DELIVERY_THRESHOLD_BDT = 2500;
-export const DHAKA_DELIVERY_FEE_BDT = 60;
-export const NATIONWIDE_DELIVERY_FEE_BDT = 130;
+export const FREE_DELIVERY_THRESHOLD_BDT = 2000;
+export const SAIDPUR_DELIVERY_FEE_BDT = 40;
+export const NATIONWIDE_DELIVERY_FEE_BDT = 110;
 
 const IMG_AMON_RED = '/src/assets/images/rice_amon_full_fiber_1795860158664.jpg';
 const IMG_HALF_FIBER = '/src/assets/images/rice_amon_half_fiber_1795860157645.jpg';
@@ -758,14 +758,14 @@ export const INITIAL_PROMO_CODES: PromoCode[] = [
     active: true,
   },
   {
-    code: 'FREEDHAKA',
+    code: 'FREESAIDPUR',
     description: {
-      en: 'Free Inside-Dhaka delivery on any order',
-      bn: 'যেকোনো অর্ডারে ঢাকার ভেতরে ফ্রি ডেলিভারি',
+      en: 'Free home delivery inside Saidpur Pourashava',
+      bn: 'সৈয়দপুর পৌরসভার ভেতরে ফ্রি হোম ডেলিভারি',
     },
     type: 'free-shipping',
-    value: 60,
-    minSubtotalBdt: 200,
+    value: 40,
+    minSubtotalBdt: 300,
     active: true,
   },
 ];
@@ -816,11 +816,11 @@ export const INITIAL_REVIEWS: ProductReview[] = [
 export const INITIAL_SAVED_ADDRESSES: SavedAddress[] = [
   {
     id: 'addr-home',
-    label: 'বাসা — ধানমন্ডি',
+    label: 'বাসা — সৈয়দপুর পৌরসভা',
     fullName: 'মাহমুদুল হাসান',
     phone: '01711223344',
-    zone: 'dhaka',
-    address: 'বাসা ২৪, রোড ৯/এ, ফ্ল্যাট ৪বি, ধানমন্ডি, ঢাকা ১২০৯',
+    zone: 'saidpur',
+    address: 'ওয়ার্ড ০৫, মুন্সীপাড়া, সৈয়দপুর পৌরসভা, নীলফামারী',
     isDefault: true,
   },
 ];
@@ -833,8 +833,14 @@ export const INITIAL_SAMPLE_ORDERS: OrderReceipt[] = [
     statusUpdatedAt: '2026-11-27T15:40:00Z',
     customerName: 'মাহমুদুল হাসান',
     phone: '01711223344',
-    zone: 'dhaka',
-    address: 'বাসা ২৪, রোড ৯/এ, ফ্ল্যাট ৪বি, ধানমন্ডি, ঢাকা ১২০৯',
+    zone: 'saidpur',
+    address: 'ওয়ার্ড ০৫, মুন্সীপাড়া, সৈয়দপুর পৌরসভা, নীলফামারী',
+    division: 'Rangpur',
+    district: 'Nilphamari',
+    upazila: 'Saidpur',
+    ward: 'Ward 05',
+    deliveryMethod: 'local_home',
+    trackingToken: 'TRK-4821-SP',
     paymentMethod: 'bkash',
     walletNumber: '01711223344',
     transactionId: 'BKA92K41LP',
@@ -859,11 +865,11 @@ export const INITIAL_SAMPLE_ORDERS: OrderReceipt[] = [
     subtotalBdt: 2100,
     discountBdt: 210,
     promoCode: 'CHALBARI10',
-    deliveryFeeBdt: 60,
-    totalBdt: 1950,
+    deliveryFeeBdt: 40,
+    totalBdt: 1930,
     estimatedDelivery: {
-      en: 'Today, 4:00 PM – 7:00 PM (Dhaka)',
-      bn: 'আজ বিকেল ৪টা – সন্ধ্যা ৭টা (ঢাকা)',
+      en: 'Same day (Saidpur Pourashava)',
+      bn: 'একই দিনে (সৈয়দপুর পৌরসভা)',
     },
   },
   {
@@ -873,8 +879,14 @@ export const INITIAL_SAMPLE_ORDERS: OrderReceipt[] = [
     statusUpdatedAt: '2026-11-16T10:10:00Z',
     customerName: 'ডা. ফারহানা রহমান',
     phone: '01819445566',
-    zone: 'dhaka',
-    address: 'বাসা ১২, রোড ৬, ধানমন্ডি, ঢাকা ১২০৫',
+    zone: 'saidpur',
+    address: 'ওয়ার্ড ০৯, নয়াবাজার, সৈয়দপুর পৌরসভা, নীলফামারী',
+    division: 'Rangpur',
+    district: 'Nilphamari',
+    upazila: 'Saidpur',
+    ward: 'Ward 09',
+    deliveryMethod: 'local_home',
+    trackingToken: 'TRK-4795-SP',
     paymentMethod: 'cod',
     items: [
       {
@@ -891,8 +903,8 @@ export const INITIAL_SAMPLE_ORDERS: OrderReceipt[] = [
     deliveryFeeBdt: 0,
     totalBdt: 3300,
     estimatedDelivery: {
-      en: 'Delivered on 16 Nov (Dhaka)',
-      bn: '১৬ নভেম্বর ডেলিভারি সম্পন্ন (ঢাকা)',
+      en: 'Delivered on 16 Nov (Saidpur Pourashava)',
+      bn: '১৬ নভেম্বর ডেলিভারি সম্পন্ন (সৈয়দপুর পৌরসভা)',
     },
   },
 ];

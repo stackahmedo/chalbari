@@ -1,0 +1,37 @@
+# Optional Self-Hosted WhatsApp Gateway Deployment Reference (Disabled by Default)
+# Persistent storage & long-running process required for session-based gateways.
+# Do NOT deploy persistent WhatsApp sessions to short-lived serverless functions.
+
+services:
+  chalbari-whatsapp-gateway:
+    image: node:20-alpine
+    container_name: chalbari-wa-gateway
+    restart: unless-stopped
+    # Uncomment and configure custom gateway entrypoint when owner approves activation
+    command: ["sh", "-c", "echo 'WhatsApp gateway standby — configure provider before enabling' && sleep infinity"]
+    environment:
+      - NODE_ENV=production
+      - WHATSAPP_PROVIDER=${WHATSAPP_PROVIDER:-local_dev_test}
+      - WHATSAPP_ENABLED=${WHATSAPP_ENABLED:-false}
+      - WHATSAPP_GATEWAY_API_KEY=${WHATSAPP_GATEWAY_API_KEY}
+      - WHATSAPP_WEBHOOK_SECRET=${WHATSAPP_WEBHOOK_SECRET}
+      - WHATSAPP_SESSION_ENCRYPTION_KEY=${WHATSAPP_SESSION_ENCRYPTION_KEY}
+      - NOTIFICATION_TIMEZONE=Asia/Dhaka
+    volumes:
+      - wa_gateway_sessions:/app/sessions
+    mem_limit: 512m
+    cpus: "0.5"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4010/health || exit 1"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    networks:
+      - chalbari_internal
+
+volumes:
+  wa_gateway_sessions:
+
+networks:
+  chalbari_internal:
+    internal: true

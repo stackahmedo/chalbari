@@ -7,6 +7,7 @@ import {
   ProductReview,
   RiceCategory,
   RiceProduct,
+  SiteCmsContent,
   SortOption,
 } from '../types';
 import { formatBDT, formatWeight, toLocaleDigits, UI_COPY } from '../data/translations';
@@ -18,6 +19,7 @@ interface CatalogSectionProps {
   mode: 'home' | 'shop';
   products: RiceProduct[];
   reviews: ProductReview[];
+  cms: SiteCmsContent;
   initialCategory?: RiceCategory;
   initialSearch?: string;
   wishlistIds: string[];
@@ -48,6 +50,7 @@ export function CatalogSection({
   mode,
   products,
   reviews,
+  cms,
   initialCategory = 'all',
   initialSearch = '',
   wishlistIds,
@@ -151,7 +154,7 @@ export function CatalogSection({
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <div className="flex items-baseline gap-2.5">
               <h2 className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#12261B]">
-                {lang === 'en' ? 'All Rice' : 'সব চাল'}
+                {cms.catalog.heading[lang]}
               </h2>
               <span className="text-xs sm:text-sm font-medium text-[#4A6355] tabular-nums">
                 {lang === 'en'
@@ -195,11 +198,7 @@ export function CatalogSection({
             </div>
           </div>
 
-          <p className="mt-1 text-xs text-[#4A6355]">
-            {lang === 'en'
-              ? 'Direct from mill · Cash on delivery'
-              : 'সরাসরি মিল থেকে · ক্যাশ অন ডেলিভারি'}
-          </p>
+          <p className="mt-1 text-xs text-[#4A6355]">{cms.catalog.subline[lang]}</p>
         </div>
 
         {/* Combined Shopping Controls: Search Field + 1 Row (ফিল্টার & সাজান) */}
@@ -215,8 +214,8 @@ export function CatalogSection({
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder={lang === 'en' ? 'Search rice' : 'চাল খুঁজুন'}
-                aria-label={lang === 'en' ? 'Search rice' : 'চাল খুঁজুন'}
+                placeholder={cms.catalog.searchPlaceholder[lang]}
+                aria-label={cms.catalog.searchPlaceholder[lang]}
                 className="w-full pl-9 pr-8 py-2 min-h-[42px] text-sm bg-white border border-[#CCE5D4] rounded-lg text-[#12261B] placeholder:text-[#4A6355]/75 focus:outline-none focus:border-[#257D4C] focus:ring-1 focus:ring-[#257D4C]"
               />
               {search && (

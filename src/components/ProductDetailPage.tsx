@@ -304,10 +304,10 @@ export function ProductDetailPage({
               </div>
               <div>
                 <dt className="text-xs text-[#4A6355]">
-                  {lang === 'en' ? 'Dhaka Dispatch' : 'ঢাকা ডেলিভারি'}
+                  {lang === 'en' ? 'Saidpur Dispatch' : 'সৈয়দপুর ডেলিভারি'}
                 </dt>
                 <dd className="mt-0.5 font-medium text-[#12261B]">
-                  {lang === 'en' ? 'Same-day · Free ৳2,500+' : 'একই দিনে · ৳২,৫০০+ ফ্রি'}
+                  {lang === 'en' ? 'Same-day · Free ৳2,000+' : 'একই দিনে · ৳২,০০০+ ফ্রি'}
                 </dd>
               </div>
               <div>

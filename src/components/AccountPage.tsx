@@ -1,9 +1,15 @@
 import { FormEvent, useEffect, useState } from 'react';
-import { Plus, RotateCcw, Trash2 } from 'lucide-react';
+import { Award, Gift, Plus, RotateCcw, Share2, Trash2 } from 'lucide-react';
 import {
   AppRoute,
   DeliveryZone,
   Lang,
+  LoyaltyAccountRecord,
+  LoyaltyPointsTransaction,
+  LoyaltyProgramConfig,
+  LoyaltyRewardCatalogItem,
+  LoyaltyTierRule,
+  MonthlyRicePlanRecord,
   OrderReceipt,
   PackWeight,
   ProductReview,
@@ -12,9 +18,10 @@ import {
 } from '../types';
 import { formatBDT, formatWeight, toLocaleDigits, UI_COPY } from '../data/translations';
 import { getOrderStatusLabel } from '../utils/commerce';
+import { pointsToBdt } from '../utils/loyaltyEngine';
 import { ProductCard } from './ProductCard';
 
-type AccountTab = 'orders' | 'wishlist' | 'addresses';
+type AccountTab = 'orders' | 'wishlist' | 'addresses' | 'loyalty';
 
 interface AccountPageProps {
   lang: Lang;
@@ -25,6 +32,13 @@ interface AccountPageProps {
   wishlistIds: string[];
   compareIds: string[];
   savedAddresses: SavedAddress[];
+  loyaltyConfig?: LoyaltyProgramConfig;
+  loyaltyAccount?: LoyaltyAccountRecord | null;
+  loyaltyTransactions?: LoyaltyPointsTransaction[];
+  loyaltyTiers?: LoyaltyTierRule[];
+  loyaltyRewards?: LoyaltyRewardCatalogItem[];
+  customerRicePlans?: MonthlyRicePlanRecord[];
+  onClaimReward?: (rewardId: string) => void;
   onToggleWishlist: (productId: string) => void;
   onToggleCompare: (productId: string) => void;
   onAddToCart: (product: RiceProduct, weightKg: PackWeight) => void;
@@ -44,6 +58,13 @@ export function AccountPage({
   wishlistIds,
   compareIds,
   savedAddresses,
+  loyaltyConfig,
+  loyaltyAccount,
+  loyaltyTransactions = [],
+  loyaltyTiers = [],
+  loyaltyRewards = [],
+  customerRicePlans = [],
+  onClaimReward,
   onToggleWishlist,
   onToggleCompare,
   onAddToCart,
@@ -121,6 +142,10 @@ export function AccountPage({
               {
                 id: 'addresses',
                 label: `${lang === 'en' ? 'Addresses' : 'ঠিকানা'} (${toLocaleDigits(savedAddresses.length, lang)})`,
+              },
+              {
+                id: 'loyalty',
+                label: `${lang === 'en' ? 'Loyalty & Rewards' : 'লয়্যালটি ও রিওয়ার্ড'}`,
               },
             ] as { id: AccountTab; label: string }[]
           ).map((item) => (
@@ -382,6 +407,191 @@ export function AccountPage({
                   </button>
                 </div>
               </form>
+            )}
+          </div>
+        )}
+
+        {tab === 'loyalty' && (
+          <div className="mt-6 space-y-6">
+            {!loyaltyAccount ? (
+              <div className="p-6 rounded-xl bg-white border border-[#CCE5D4] text-sm text-[#4A6355]">
+                {lang === 'en'
+                  ? 'Place your first order or sign in with your customer phone to view your Chal Bari loyalty balance, tier progress, and referral code.'
+                  : 'আপনার চাল বাড়ি লয়্যালটি পয়েন্ট, মেম্বারশিপ টিয়ার এবং রেফারেল কোড দেখতে প্রথম অর্ডার করুন অথবা ফোন নম্বর দিয়ে সাইন ইন করুন।'}
+              </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="p-5 rounded-xl bg-white border border-[#CCE5D4]">
+                    <p className="text-xs text-[#4A6355] flex items-center gap-1.5">
+                      <Award className="w-4 h-4 text-[#257D4C]" />
+                      {lang === 'en' ? 'Membership Tier' : 'মেম্বারশিপ টিয়ার'}
+                    </p>
+                    <p className="mt-1 text-2xl font-bold uppercase text-[#12261B]">
+                      {loyaltyAccount.tierId}
+                    </p>
+                    <p className="text-xs text-[#4A6355] mt-1 tabular-nums">
+                      {lang === 'en' ? '12m Spend:' : '১২ মাসের ক্রয়:'} ৳
+                      {loyaltyAccount.rolling12MonthSpendBdt.toLocaleString()}
+                    </p>
+                  </div>
+
+                  <div className="p-5 rounded-xl bg-white border border-[#CCE5D4]">
+                    <p className="text-xs text-[#4A6355]">
+                      {lang === 'en' ? 'Available Points' : 'ব্যবহারযোগ্য পয়েন্ট'}
+                    </p>
+                    <p className="mt-1 text-2xl font-bold text-[#257D4C] tabular-nums">
+                      {loyaltyAccount.availablePoints.toLocaleString()} pts
+                    </p>
+                    <p className="text-xs text-[#4A6355] mt-1 tabular-nums">
+                      ≈ ৳
+                      {pointsToBdt(
+                        loyaltyAccount.availablePoints,
+                        loyaltyConfig?.pointsPerBdtValue || 100
+                      )}{' '}
+                      · {lang === 'en' ? 'Pending:' : 'অপেক্ষমাণ:'}{' '}
+                      {loyaltyAccount.pendingPoints.toLocaleString()} pts
+                    </p>
+                  </div>
+
+                  <div className="p-5 rounded-xl bg-white border border-[#CCE5D4]">
+                    <p className="text-xs text-[#4A6355] flex items-center gap-1.5">
+                      <Share2 className="w-4 h-4 text-[#257D4C]" />
+                      {lang === 'en' ? 'Your Referral Code' : 'আপনার রেফারেল কোড'}
+                    </p>
+                    <p className="mt-1 text-xl font-mono font-bold text-[#12261B]">
+                      {loyaltyAccount.referralCode}
+                    </p>
+                    <p className="text-xs text-[#4A6355] mt-1">
+                      {lang === 'en'
+                        ? `Successful referrals: ${loyaltyAccount.totalSuccessfulReferrals}`
+                        : `সফল রেফারেল: ${loyaltyAccount.totalSuccessfulReferrals}`}
+                    </p>
+                  </div>
+                </div>
+
+                {loyaltyTiers.length > 0 && (
+                  <div className="p-5 rounded-xl bg-white border border-[#CCE5D4] space-y-3">
+                    <h3 className="text-sm font-semibold text-[#12261B]">
+                      {lang === 'en' ? 'Tier Earn Rates' : 'টিয়ার অনুযায়ী পয়েন্ট হার'}
+                    </h3>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                      {loyaltyTiers.map((t) => (
+                        <div
+                          key={t.id}
+                          className={`p-3 rounded-lg border ${
+                            t.id === loyaltyAccount.tierId
+                              ? 'border-[#257D4C] bg-[#E6F4EA]'
+                              : 'border-[#CCE5D4] bg-[#F3FAF5]'
+                          }`}
+                        >
+                          <p className="font-bold text-[#12261B]">
+                            {lang === 'en' ? t.name : t.nameBn}
+                          </p>
+                          <p className="text-[#257D4C] font-semibold mt-0.5">
+                            {t.earnRatePercent}% pts
+                          </p>
+                          <p className="text-[11px] text-[#4A6355]">
+                            ৳{t.minAnnualSpendBdt.toLocaleString()}+
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {loyaltyRewards.length > 0 && (
+                  <div className="p-5 rounded-xl bg-white border border-[#CCE5D4] space-y-3">
+                    <h3 className="text-sm font-semibold text-[#12261B] flex items-center gap-1.5">
+                      <Gift className="w-4 h-4 text-[#257D4C]" />
+                      {lang === 'en' ? 'Available Rewards' : 'রিওয়ার্ড ক্যাটালগ'}
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {loyaltyRewards
+                        .filter((r) => r.active)
+                        .map((rw) => (
+                          <div
+                            key={rw.id}
+                            className="p-3.5 rounded-lg border border-[#CCE5D4] bg-[#F3FAF5] flex flex-col justify-between gap-2 text-xs"
+                          >
+                            <div>
+                              <p className="font-semibold text-[#12261B]">
+                                {lang === 'en' ? rw.title : rw.titleBn}
+                              </p>
+                              <p className="text-[11px] text-[#4A6355] mt-0.5">
+                                {rw.pointsCost.toLocaleString()} pts · ৳{rw.valueBdt}
+                              </p>
+                            </div>
+                            {onClaimReward && (
+                              <button
+                                type="button"
+                                disabled={
+                                  !loyaltyConfig?.enabled ||
+                                  !loyaltyConfig?.pointsRedemptionEnabled ||
+                                  loyaltyAccount.availablePoints < rw.pointsCost
+                                }
+                                onClick={() => onClaimReward(rw.id)}
+                                className="px-3 py-1.5 rounded bg-[#257D4C] text-white font-medium disabled:opacity-40 cursor-pointer"
+                              >
+                                {lang === 'en' ? 'Claim Reward' : 'রিওয়ার্ড নিন'}
+                              </button>
+                            )}
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                )}
+
+                {customerRicePlans.length > 0 && (
+                  <div className="p-5 rounded-xl bg-white border border-[#CCE5D4] space-y-2 text-xs">
+                    <h3 className="text-sm font-semibold text-[#12261B]">
+                      {lang === 'en'
+                        ? 'My Monthly Rice Plans (Reminder Only)'
+                        : 'আমার মাসিক রাইস প্ল্যান (শুধুমাত্র রিমাইন্ডার)'}
+                    </h3>
+                    {customerRicePlans.map((p) => (
+                      <div key={p.id} className="p-3 rounded-lg bg-[#F3FAF5] border border-[#CCE5D4]">
+                        <p className="font-semibold">{p.planName}</p>
+                        <p className="text-[#4A6355]">
+                          Every {p.intervalDays} days · Next reminder: {p.nextReminderDate.slice(0, 10)}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="p-5 rounded-xl bg-white border border-[#CCE5D4] space-y-2 text-xs">
+                  <h3 className="text-sm font-semibold text-[#12261B]">
+                    {lang === 'en' ? 'Points History' : 'পয়েন্ট ইতিহাস'}
+                  </h3>
+                  {loyaltyTransactions.length === 0 ? (
+                    <p className="text-[#4A6355]">
+                      {lang === 'en' ? 'No points activity yet.' : 'এখনো কোনো পয়েন্ট লেনদেন নেই।'}
+                    </p>
+                  ) : (
+                    <ul className="divide-y divide-[#E6F4EA]">
+                      {loyaltyTransactions.slice(0, 15).map((tx) => (
+                        <li key={tx.id} className="py-2 flex justify-between gap-2">
+                          <div>
+                            <p className="font-medium text-[#12261B]">{tx.reason}</p>
+                            <p className="text-[11px] text-[#4A6355]">
+                              {tx.createdAt.slice(0, 10)} · {tx.type} ({tx.status})
+                            </p>
+                          </div>
+                          <span
+                            className={`font-semibold tabular-nums ${
+                              tx.pointsDelta >= 0 ? 'text-emerald-700' : 'text-red-700'
+                            }`}
+                          >
+                            {tx.pointsDelta > 0 ? '+' : ''}
+                            {tx.pointsDelta} pts
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </>
             )}
           </div>
         )}

@@ -41,7 +41,7 @@ export const UI_COPY = {
       bn: 'বিশুদ্ধতায় আস্থা, গুণগত মানের প্রতিশ্রুতি',
     },
     subtitle: {
-      en: 'Unpolished fiber-rich red rice, zero-chemical daily Miniket, and aged Dinajpur Chinigura—packed cleanly in 5kg, 10kg, and 25kg sacks with same-day Dhaka dispatch.',
+      en: 'Unpolished fiber-rich red rice, zero-chemical daily Miniket, and aged Dinajpur Chinigura—packed cleanly in 5kg, 10kg, and 25kg sacks with same-day Saidpur delivery & nationwide courier.',
       bn: 'কৃত্রিম পালিশমুক্ত লাল ফাইবার চাল, প্রতিদিনের মিনিকেট ও দিনাজপুরের সুগন্ধি চিনিগুঁড়া—৫, ১০ ও ২৫ কেজি বস্তায় ঢাকার ভেতরে একই দিনে হোম ডেলিভারি।',
     },
     primaryCta: {
@@ -62,8 +62,8 @@ export const UI_COPY = {
         detail: { en: 'No wax, chalk, or essence', bn: 'মোম বা কেমিক্যাল ছাড়া' },
       },
       {
-        label: { en: 'Same-Day Dhaka Delivery', bn: 'ঢাকায় দ্রুত ডেলিভারি' },
-        detail: { en: 'Free on orders ৳2,500+', bn: '৳২,৫০০+ অর্ডারে ফ্রি' },
+        label: { en: 'Saidpur Home Delivery', bn: 'সৈয়দপুর হোম ডেলিভারি' },
+        detail: { en: 'Free on orders ৳2,000+ · Nationwide courier', bn: '৳২,০০০+ অর্ডারে ফ্রি · সারাদেশে কুরিয়ার' },
       },
       {
         label: { en: 'Flexible Payment', bn: 'সহজ পেমেন্ট ব্যবস্থা' },
@@ -196,10 +196,10 @@ export const UI_COPY = {
       },
       {
         index: '03',
-        title: { en: 'Sealed Weight & 24h Dhaka Dispatch', bn: 'সঠিক ওজন ও ২৪ ঘণ্টায় ডেলিভারি' },
+        title: { en: 'Sealed Weight & Fast Dispatch', bn: 'সঠিক ওজন ও দ্রুত ডেলিভারি' },
         desc: {
-          en: 'Digitally weighed 5kg, 10kg, and 25kg woven sacks delivered directly to your kitchen door across Dhaka, with nationwide courier within 48 hours.',
-          bn: 'ডিজিটাল ওজনে সিল করা ৫, ১০ ও ২৫ কেজি বস্তা ঢাকার ভেতরে ২৪ ঘণ্টায় এবং সারাদেশে ৪৮ ঘণ্টার মধ্যে পৌঁছে যায়।',
+          en: 'Digitally weighed 5kg, 10kg, and 25kg woven sacks delivered same-day inside Saidpur Pourashava, and via nationwide courier across Bangladesh.',
+          bn: 'ডিজিটাল ওজনে সিল করা ৫, ১০ ও ২৫ কেজি বস্তা সৈয়দপুর পৌরসভায় একই দিনে হোম ডেলিভারি এবং সারাদেশে কুরিয়ারে পৌঁছে যায়।',
         },
       },
     ],
@@ -233,12 +233,12 @@ export const UI_COPY = {
     },
     browseBtn: { en: 'Browse Catalog', bn: 'চাল দেখুন' },
     freeDeliveryUnlocked: {
-      en: 'Free Dhaka delivery unlocked on this order.',
-      bn: 'এই অর্ডারে ঢাকার ভেতরে ফ্রি ডেলিভারি আনলক হয়েছে।',
+      en: 'Free Saidpur Pourashava delivery unlocked on this order.',
+      bn: 'এই অর্ডারে সৈয়দপুর পৌরসভায় ফ্রি হোম ডেলিভারি আনলক হয়েছে।',
     },
     freeDeliveryRemaining: {
-      en: 'Add {amount} more for free Dhaka delivery.',
-      bn: 'ঢাকায় ফ্রি ডেলিভারির জন্য আরও {amount} যোগ করুন।',
+      en: 'Add {amount} more for free Saidpur home delivery.',
+      bn: 'সৈয়দপুর পৌরসভায় ফ্রি হোম ডেলিভারির জন্য আরও {amount} যোগ করুন।',
     },
     subtotal: { en: 'Subtotal', bn: 'মোট পণ্যের মূল্য' },
     delivery: { en: 'Delivery', bn: 'ডেলিভারি চার্জ' },
@@ -251,8 +251,8 @@ export const UI_COPY = {
     phone: { en: 'Mobile Number (Bangladesh)', bn: 'মোবাইল নম্বর' },
     phonePlaceholder: { en: '017XXXXXXXX', bn: '017XXXXXXXX' },
     zoneLabel: { en: 'Delivery Zone', bn: 'ডেলিভারি এলাকা' },
-    dhakaZone: { en: 'Inside Dhaka', bn: 'ঢাকার ভেতরে' },
-    nationwideZone: { en: 'Outside Dhaka', bn: 'ঢাকার বাইরে' },
+    dhakaZone: { en: 'Saidpur Pourashava', bn: 'সৈয়দপুর পৌরসভা' },
+    nationwideZone: { en: 'Nationwide Courier', bn: 'সারা বাংলাদেশ কুরিয়ার' },
     address: { en: 'Full Delivery Address', bn: 'বিস্তারিত ঠিকানা' },
     addressPlaceholder: {
       en: 'House, Road, Block / Area, Flat number',

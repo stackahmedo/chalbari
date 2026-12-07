@@ -1,13 +1,14 @@
 import { FormEvent, useState } from 'react';
-import { CheckCircle2, Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { AppRoute, Lang } from '../types';
+import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { AppRoute, Lang, SiteCmsContent } from '../types';
 
 interface ContactPageProps {
   lang: Lang;
+  cms: SiteCmsContent;
   onNavigate: (route: AppRoute) => void;
 }
 
-export function ContactPage({ lang, onNavigate }: ContactPageProps) {
+export function ContactPage({ lang, cms, onNavigate }: ContactPageProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
@@ -26,10 +27,10 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
     <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold uppercase tracking-wider text-[#257D4C]">
-          {lang === 'en' ? 'Customer Support' : 'গ্রাহক সহায়তা'}
+          {cms.contact.eyebrow[lang]}
         </p>
         <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#12261B] tracking-tight">
-          {lang === 'en' ? 'Contact Chal Bari' : 'চালবাড়ির সাথে যোগাযোগ'}
+          {cms.contact.heading[lang]}
         </h1>
         <p className="mt-3 text-sm sm:text-base text-[#4A6355] leading-relaxed">
           {lang === 'en'
@@ -49,10 +50,10 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                 {lang === 'en' ? 'Order Hotline & WhatsApp' : 'অর্ডার হটলাইন ও হোয়াটসঅ্যাপ'}
               </h2>
               <a
-                href="tel:+8801302059685"
+                href={`tel:${cms.contact.phone.en.replace(/[^+\d]/g, '')}`}
                 className="mt-1 inline-block text-base font-semibold text-[#257D4C] hover:underline tabular-nums"
               >
-                {lang === 'en' ? '01302-059685' : '০১৩০২-০৫৯৬৮৫'}
+                {cms.contact.phone[lang]}
               </a>
               <p className="mt-1 text-xs text-[#4A6355]">
                 {lang === 'en'
@@ -71,7 +72,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                 {lang === 'en' ? 'Daily Dispatch Hours' : 'দৈনিক ডেলিভারি সময়'}
               </h2>
               <p className="mt-1 text-sm text-[#12261B] font-medium">
-                {lang === 'en' ? '8:00 AM – 9:00 PM (7 days a week)' : 'সকাল ৮টা – রাত ৯টা (সপ্তাহে ৭ দিন)'}
+                {cms.contact.hours[lang]}
               </p>
             </div>
           </div>
@@ -85,9 +86,7 @@ export function ContactPage({ lang, onNavigate }: ContactPageProps) {
                 {lang === 'en' ? 'Sourcing & Dispatch' : 'উৎস ও ডেলিভারি নেটওয়ার্ক'}
               </h2>
               <p className="mt-1 text-sm text-[#4A6355] leading-relaxed">
-                {lang === 'en'
-                  ? 'Direct mills in Dinajpur, Naogaon & Sherpur · Same-day Dhaka dispatch and 48h nationwide courier.'
-                  : 'দিনাজপুর, নওগাঁ ও শেরপুরের মিল থেকে সরাসরি সংগ্রহ · ঢাকায় একই দিনে ও সারাদেশে ৪৮ ঘণ্টায় ডেলিভারি।'}
+                {cms.contact.coverage[lang]}
               </p>
             </div>
           </div>

@@ -1,0 +1,21 @@
+name: Chal Bari CI Verification
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Verify SQL migrations exist
+        run: ls -la supabase/migrations/001_*.sql supabase/migrations/014_*.sql

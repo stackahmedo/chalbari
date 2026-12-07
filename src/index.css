@@ -4,6 +4,7 @@
   --font-serif: "Fraunces", "Noto Sans Bengali", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
   --font-bn: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-admin: "Inter", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
 
   --color-canvas: #F3FAF5;
   --color-surface: #FFFFFF;
@@ -40,6 +41,38 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Dedicated Admin Design System (Light & Dark) */
+.admin-shell {
+  --adm-primary: #188038;
+  --adm-primary-hover: #137333;
+  --adm-primary-soft: #E6F4EA;
+  --adm-bg: #F5F7F6;
+  --adm-surface: #FFFFFF;
+  --adm-surface-alt: #F8FAF9;
+  --adm-text: #202124;
+  --adm-text-muted: #5F6368;
+  --adm-border: #DADCE0;
+  --adm-error: #D93025;
+  --adm-warning: #F9AB00;
+  --adm-info: #1A73E8;
+  font-family: var(--font-admin);
+  background-color: var(--adm-bg);
+  color: var(--adm-text);
+  overflow-x: clip;
+}
+
+.admin-shell.admin-dark {
+  --adm-primary: #2EA043;
+  --adm-primary-hover: #238636;
+  --adm-primary-soft: rgba(46, 160, 67, 0.16);
+  --adm-bg: #111315;
+  --adm-surface: #181B1E;
+  --adm-surface-alt: #1F2327;
+  --adm-text: #E8EAED;
+  --adm-text-muted: #9AA0A6;
+  --adm-border: #2D3136;
 }
 
 @media (prefers-reduced-motion: reduce) {

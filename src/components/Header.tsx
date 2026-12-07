@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, Search, ShoppingBag, User, X } from 'lucide-react';
-import { AppRoute, Lang } from '../types';
+import { AppRoute, Lang, PublicWebsiteSettings, SiteCmsContent } from '../types';
+import { getVersionedAssetUrl } from '../utils/websiteSettingsEngine';
 import { toLocaleDigits, UI_COPY } from '../data/translations';
 
 interface HeaderProps {
@@ -9,6 +10,8 @@ interface HeaderProps {
   cartCount: number;
   wishlistCount: number;
   isSignedIn?: boolean;
+  cms: SiteCmsContent;
+  publicSettings?: PublicWebsiteSettings;
   onNavigate: (route: AppRoute) => void;
   onOpenCart: () => void;
   onOpenAccount: () => void;
@@ -19,35 +22,54 @@ export function Header({
   route,
   cartCount,
   isSignedIn = false,
+  cms,
+  publicSettings,
   onNavigate,
   onOpenCart,
   onOpenAccount,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerLogoUrl = publicSettings
+    ? getVersionedAssetUrl(
+        publicSettings.assets.header_logo ??
+          publicSettings.assets.light_mode_logo ??
+          publicSettings.assets.primary_logo
+      )
+    : null;
+  const brandLabel = publicSettings
+    ? lang === 'bn'
+      ? publicSettings.websiteNameBn
+      : publicSettings.websiteNameEn
+    : cms.brand[lang];
+  const showAnnouncement =
+    (publicSettings?.header.showAnnouncementBar ?? true) &&
+    ((publicSettings?.announcement.enabled && publicSettings.announcement.text[lang].trim()) ||
+      (cms.announcement.enabled && cms.announcement.text[lang].trim()));
+  const announcementText = publicSettings?.announcement.text[lang] || cms.announcement.text[lang];
 
   const navItems: { label: string; target: AppRoute; isActive: boolean }[] = [
     {
-      label: lang === 'en' ? 'Home' : 'হোম',
+      label: cms.nav.home[lang],
       target: { page: 'home' },
       isActive: route.page === 'home',
     },
     {
-      label: UI_COPY.nav.allProducts[lang],
+      label: cms.nav.allProducts[lang],
       target: { page: 'shop' },
       isActive: route.page === 'shop' || route.page === 'product',
     },
     {
-      label: UI_COPY.nav.wholesale[lang],
+      label: cms.nav.wholesale[lang],
       target: { page: 'wholesale' },
       isActive: route.page === 'wholesale',
     },
     {
-      label: UI_COPY.nav.howToOrder[lang],
+      label: cms.nav.howToOrder[lang],
       target: { page: 'how-to-order' },
       isActive: route.page === 'how-to-order',
     },
     {
-      label: UI_COPY.nav.contact[lang],
+      label: cms.nav.contact[lang],
       target: { page: 'contact' },
       isActive: route.page === 'contact',
     },
@@ -75,16 +97,30 @@ export function Header({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F3FAF5]/95 backdrop-blur-sm border-b border-[#CCE5D4]">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
-        {/* Left: Brand Wordmark */}
-        <button
-          type="button"
-          onClick={() => handleNav({ page: 'home' })}
-          className="font-serif text-[22px] font-semibold tracking-tight text-[#12261B] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#257D4C] rounded-sm"
-        >
-          {UI_COPY.brand[lang]}
-        </button>
+    <>
+      {showAnnouncement && (
+        <div className="bg-[#12261B] text-[#E6F4EA] text-xs py-2 px-4 text-center">
+          <p className="max-w-[1280px] mx-auto truncate">{announcementText}</p>
+        </div>
+      )}
+      <header className="sticky top-0 z-40 bg-[#F3FAF5]/95 backdrop-blur-sm border-b border-[#CCE5D4]">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-8">
+          {/* Left: Brand Logo or Wordmark */}
+          <button
+            type="button"
+            onClick={() => handleNav({ page: 'home' })}
+            className="font-serif text-[22px] font-semibold tracking-tight text-[#12261B] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#257D4C] rounded-sm flex items-center gap-2"
+          >
+            {headerLogoUrl ? (
+              <img
+                src={headerLogoUrl}
+                alt={brandLabel}
+                className="h-8 w-auto max-w-[140px] object-contain"
+              />
+            ) : (
+              brandLabel
+            )}
+          </button>
 
         {/* Center: 4 Clean Single-Line Nav Links */}
         <nav
@@ -198,5 +234,6 @@ export function Header({
         </div>
       )}
     </header>
+    </>
   );
 }

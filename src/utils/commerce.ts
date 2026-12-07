@@ -8,9 +8,9 @@ import {
   RiceProduct,
 } from '../types';
 import {
-  DHAKA_DELIVERY_FEE_BDT,
   FREE_DELIVERY_THRESHOLD_BDT,
   NATIONWIDE_DELIVERY_FEE_BDT,
+  SAIDPUR_DELIVERY_FEE_BDT,
 } from '../data/products';
 
 export function getReviewSummary(
@@ -93,14 +93,14 @@ export function evaluatePromoCode(
   }
 
   if (promo.type === 'free-shipping') {
-    if (zone !== 'dhaka') {
+    if (zone !== 'saidpur') {
       return {
         valid: false,
         discountBdt: 0,
         freeShipping: false,
         reason: {
-          en: 'FREEDHAKA applies to Inside Dhaka deliveries.',
-          bn: 'FREEDHAKA শুধুমাত্র ঢাকার ভেতরে ডেলিভারির জন্য প্রযোজ্য।',
+          en: 'FREESAIDPUR applies to Saidpur Pourashava deliveries.',
+          bn: 'FREESAIDPUR শুধুমাত্র সৈয়দপুর পৌরসভার ডেলিভারির জন্য প্রযোজ্য।',
         },
       };
     }
@@ -135,14 +135,15 @@ export function computeCartTotals(
     : { valid: false, discountBdt: 0, freeShipping: false };
 
   const discountBdt = promoResult.valid ? promoResult.discountBdt : 0;
-  const freeByThreshold = zone === 'dhaka' && subtotalBdt >= FREE_DELIVERY_THRESHOLD_BDT;
+  const isLocal = zone === 'saidpur';
+  const freeByThreshold = isLocal && subtotalBdt >= FREE_DELIVERY_THRESHOLD_BDT;
   const deliveryFeeBdt =
     items.length === 0
       ? 0
-      : zone === 'dhaka'
+      : isLocal
       ? freeByThreshold || promoResult.freeShipping
         ? 0
-        : DHAKA_DELIVERY_FEE_BDT
+        : SAIDPUR_DELIVERY_FEE_BDT
       : NATIONWIDE_DELIVERY_FEE_BDT;
 
   const totalBdt = Math.max(0, subtotalBdt - discountBdt + deliveryFeeBdt);
@@ -166,26 +167,37 @@ export function getWholesaleDiscountPercent(quantityKg: number): number {
 
 export function getOrderStatusLabel(status: OrderStatus, lang: Lang): string {
   const map: Record<OrderStatus, { en: string; bn: string }> = {
-    pending: { en: 'Order Placed', bn: 'অর্ডার গৃহীত' },
-    packed: { en: 'Milled & Packed', bn: 'প্যাকিং সম্পন্ন' },
-    shipped: { en: 'Out for Delivery', bn: 'ডেলিভারির পথে' },
+    pending: { en: 'Pending', bn: 'অপেক্ষমাণ' },
+    confirmed: { en: 'Confirmed', bn: 'নিশ্চিত' },
+    processing: { en: 'Processing', bn: 'প্রক্রিয়াধীন' },
+    packed: { en: 'Packed', bn: 'প্যাকিং সম্পন্ন' },
+    ready_for_dispatch: { en: 'Ready for Dispatch', bn: 'পাঠানোর জন্য প্রস্তুত' },
+    shipped: { en: 'Dispatched', bn: 'প্রেরিত' },
+    out_for_delivery: { en: 'Out for Delivery', bn: 'ডেলিভারির পথে' },
     delivered: { en: 'Delivered', bn: 'ডেলিভারি সম্পন্ন' },
     cancelled: { en: 'Cancelled', bn: 'বাতিল' },
+    failed_delivery: { en: 'Failed Delivery', bn: 'ডেলিভারি ব্যর্থ' },
+    returned: { en: 'Returned', bn: 'ফেরত' },
+    refunded: { en: 'Refunded', bn: 'রিফান্ড সম্পন্ন' },
   };
-  return map[status][lang];
+  return (map[status] ?? { en: status, bn: status })[lang];
 }
 
 export function getOrderStatusStepIndex(status: OrderStatus): number {
   switch (status) {
     case 'pending':
+    case 'confirmed':
       return 0;
+    case 'processing':
     case 'packed':
+    case 'ready_for_dispatch':
       return 1;
     case 'shipped':
+    case 'out_for_delivery':
       return 2;
     case 'delivered':
       return 3;
-    case 'cancelled':
+    default:
       return -1;
   }
 }

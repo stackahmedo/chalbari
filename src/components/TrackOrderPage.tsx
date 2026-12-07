@@ -1,6 +1,6 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Check, Printer, RotateCcw, Search } from 'lucide-react';
-import { AppRoute, Lang, OrderReceipt, OrderStatus, RiceProduct } from '../types';
+import { AppRoute, DeliveryAssignment, Lang, OrderReceipt, OrderStatus, RiceProduct } from '../types';
 import { formatBDT, formatWeight, toLocaleDigits, UI_COPY } from '../data/translations';
 import { getOrderStatusLabel, getOrderStatusStepIndex } from '../utils/commerce';
 
@@ -9,8 +9,15 @@ interface TrackOrderPageProps {
   initialOrderId?: string;
   orders: OrderReceipt[];
   products: RiceProduct[];
+  deliveryAssignments?: DeliveryAssignment[];
   onReorder: (order: OrderReceipt) => void;
   onNavigate: (route: AppRoute) => void;
+}
+
+function maskPhone(phone: string): string {
+  const clean = phone.trim();
+  if (clean.length < 7) return '***';
+  return `${clean.slice(0, 3)}*****${clean.slice(-3)}`;
 }
 
 const TIMELINE_STEPS: OrderStatus[] = ['pending', 'packed', 'shipped', 'delivered'];
@@ -20,6 +27,7 @@ export function TrackOrderPage({
   initialOrderId,
   orders,
   products,
+  deliveryAssignments = [],
   onReorder,
   onNavigate,
 }: TrackOrderPageProps) {
@@ -40,14 +48,19 @@ export function TrackOrderPage({
   const activeOrder = orders.find(
     (o) =>
       o.id.toUpperCase() === activeOrderId.trim().replace(/^#/, '').toUpperCase() ||
-      o.phone === activeOrderId.trim()
+      (o.trackingToken && o.trackingToken.toUpperCase() === activeOrderId.trim().toUpperCase())
   );
+  const activeAssignment = activeOrder
+    ? deliveryAssignments.find((a) => a.orderId === activeOrder.id)
+    : undefined;
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
     const cleaned = query.trim().replace(/^#/, '').toUpperCase();
     const match = orders.find(
-      (o) => o.id.toUpperCase() === cleaned || o.phone === query.trim()
+      (o) =>
+        o.id.toUpperCase() === cleaned ||
+        (o.trackingToken && o.trackingToken.toUpperCase() === cleaned)
     );
     if (match) {
       setActiveOrderId(match.id);
@@ -162,6 +175,20 @@ export function TrackOrderPage({
                 <p className="mt-1 text-sm font-medium text-[#257D4C]">
                   {getOrderStatusLabel(activeOrder.status, lang)} ·{' '}
                   {activeOrder.estimatedDelivery[lang]}
+                </p>
+                <p className="mt-1 text-xs text-[#4A6355] tabular-nums">
+                  {maskPhone(activeOrder.phone)} ·{' '}
+                  {activeOrder.district
+                    ? `${activeOrder.upazila ?? ''}, ${activeOrder.district}`
+                    : activeOrder.zone === 'nationwide'
+                    ? 'Nationwide Courier'
+                    : 'Saidpur Pourashava'}
+                  {activeAssignment?.trackingNumber && (
+                    <>
+                      {' '}
+                      · {activeAssignment.courierCode?.toUpperCase()} #{activeAssignment.trackingNumber}
+                    </>
+                  )}
                 </p>
               </div>
 

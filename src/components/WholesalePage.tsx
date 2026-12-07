@@ -1,18 +1,19 @@
 import { FormEvent, useMemo, useState } from 'react';
 import { Check } from 'lucide-react';
-import { Lang, RiceProduct, WholesaleInquiry } from '../types';
+import { Lang, RiceProduct, SiteCmsContent, WholesaleInquiry } from '../types';
 import { formatBDT, toLocaleDigits } from '../data/translations';
 import { getWholesaleDiscountPercent } from '../utils/commerce';
 
 interface WholesalePageProps {
   lang: Lang;
   products: RiceProduct[];
+  cms: SiteCmsContent;
   onSubmitInquiry: (inquiry: Omit<WholesaleInquiry, 'id' | 'createdAt' | 'status'>) => WholesaleInquiry;
 }
 
 const QUANTITY_TIERS = [50, 100, 250, 500, 1000];
 
-export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePageProps) {
+export function WholesalePage({ lang, products, cms, onSubmitInquiry }: WholesalePageProps) {
   const [productId, setProductId] = useState(products[2]?.id ?? products[0]?.id ?? '');
   const [quantityKg, setQuantityKg] = useState(250);
   const [businessName, setBusinessName] = useState('');
@@ -60,17 +61,13 @@ export function WholesalePage({ lang, products, onSubmitInquiry }: WholesalePage
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-medium text-[#257D4C]">
-            {lang === 'en' ? 'Restaurants · Catering · Corporate Pantries' : 'রেস্টুরেন্ট · ক্যাটারিং · কর্পোরেট'}
+            {cms.wholesale.eyebrow[lang]}
           </p>
           <h1 className="mt-1.5 font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#12261B]">
-            {lang === 'en'
-              ? 'Mill-direct wholesale rice supply.'
-              : 'সরাসরি মিল থেকে পাইকারি চাল সরবরাহ।'}
+            {cms.wholesale.heading[lang]}
           </h1>
           <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-[#4A6355]">
-            {lang === 'en'
-              ? 'Order sealed 25kg or 50kg sacks starting at 50kg with guaranteed consistent crop lots, GST/VAT invoices, and scheduled Dhaka truck dispatch.'
-              : '৫০ কেজি থেকে শুরু করে ২৫ বা ৫০ কেজির সিল করা বস্তায় পাইকারি মূল্যে চাল নিন—একই ব্যাচের মান, ইনভয়েস এবং নির্দিষ্ট সময়ে ডেলিভারি।'}
+            {cms.wholesale.subtitle[lang]}
           </p>
         </div>
 

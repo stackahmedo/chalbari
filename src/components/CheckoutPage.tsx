@@ -3,7 +3,11 @@ import { ArrowLeft, Check, Copy, Printer, Tag } from 'lucide-react';
 import {
   AppRoute,
   CartItem,
+  CourierCode,
+  CourierProviderConfig,
+  DeliveryMethod,
   DeliveryZone,
+  DeliveryZoneConfig,
   Lang,
   OrderReceipt,
   PaymentMethod,
@@ -11,9 +15,12 @@ import {
   RiceProduct,
   SavedAddress,
 } from '../types';
-import { DHAKA_DELIVERY_FEE_BDT, NATIONWIDE_DELIVERY_FEE_BDT } from '../data/products';
+import {
+  DEFAULT_COURIER_PROVIDERS,
+  DEFAULT_DELIVERY_ZONES,
+} from '../data/deliveryDefaults';
 import { formatBDT, formatWeight, toLocaleDigits, UI_COPY } from '../data/translations';
-import { computeCartTotals } from '../utils/commerce';
+import { calculateDeliveryQuote } from '../utils/deliveryPricing';
 import { ProductImage } from './ProductImage';
 
 interface CheckoutPageProps {
@@ -22,6 +29,8 @@ interface CheckoutPageProps {
   products: RiceProduct[];
   promos: PromoCode[];
   savedAddresses: SavedAddress[];
+  deliveryZones?: DeliveryZoneConfig[];
+  couriers?: CourierProviderConfig[];
   onOrderConfirmed: (receipt: OrderReceipt, saveNewAddress?: Omit<SavedAddress, 'id' | 'isDefault'>) => void;
   onNavigate: (route: AppRoute) => void;
 }
@@ -32,6 +41,8 @@ export function CheckoutPage({
   products,
   promos,
   savedAddresses,
+  deliveryZones = DEFAULT_DELIVERY_ZONES,
+  couriers = DEFAULT_COURIER_PROVIDERS,
   onOrderConfirmed,
   onNavigate,
 }: CheckoutPageProps) {
@@ -39,8 +50,17 @@ export function CheckoutPage({
 
   const [customerName, setCustomerName] = useState(defaultAddr?.fullName ?? '');
   const [phone, setPhone] = useState(defaultAddr?.phone ?? '');
-  const [zone, setZone] = useState<DeliveryZone>(defaultAddr?.zone ?? 'dhaka');
+  const [zone, setZone] = useState<DeliveryZone>(defaultAddr?.zone === 'nationwide' ? 'nationwide' : 'saidpur');
+  const [division, setDivision] = useState('Rangpur');
+  const [district, setDistrict] = useState('Nilphamari');
+  const [upazila, setUpazila] = useState('Saidpur');
+  const [pourashava, setPourashava] = useState('Saidpur Pourashava');
+  const [ward, setWard] = useState('Ward 05');
   const [address, setAddress] = useState(defaultAddr?.address ?? '');
+  const [landmark, setLandmark] = useState('');
+  const [deliveryInstructions, setDeliveryInstructions] = useState('');
+  const [selectedMethod, setSelectedMethod] = useState<DeliveryMethod>('local_home');
+  const [selectedCourier, setSelectedCourier] = useState<CourierCode>('steadfast');
   const [saveAddressChecked, setSaveAddressChecked] = useState(false);
 
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cod');
@@ -55,12 +75,47 @@ export function CheckoutPage({
   const [confirmedReceipt, setConfirmedReceipt] = useState<OrderReceipt | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const totals = computeCartTotals(items, products, zone, appliedPromo, promos);
+  const quote = calculateDeliveryQuote({
+    items,
+    products,
+    district,
+    upazila,
+    pourashava,
+    ward,
+    selectedMethod,
+    selectedCourierCode: selectedCourier,
+    zones: deliveryZones,
+    couriers,
+    promoCode: appliedPromo,
+    promos,
+  });
+
+  const totals = {
+    subtotalBdt: quote.subtotalBdt,
+    discountBdt: quote.discountBdt,
+    deliveryFeeBdt: quote.deliveryFeeBdt,
+    totalBdt: quote.totalBdt,
+    freeByThreshold: quote.freeApplied,
+    promoResult: { valid: quote.discountBdt > 0, discountBdt: quote.discountBdt, freeShipping: quote.freeApplied },
+  };
 
   const applySavedAddress = (addr: SavedAddress) => {
     setCustomerName(addr.fullName);
     setPhone(addr.phone);
-    setZone(addr.zone);
+    if (addr.zone === 'nationwide') {
+      setZone('nationwide');
+      setDistrict('Dhaka');
+      setUpazila('Dhaka');
+      setPourashava('');
+      setSelectedMethod('courier');
+    } else {
+      setZone('saidpur');
+      setDivision('Rangpur');
+      setDistrict('Nilphamari');
+      setUpazila('Saidpur');
+      setPourashava('Saidpur Pourashava');
+      setSelectedMethod('local_home');
+    }
     setAddress(addr.address);
   };
 
@@ -68,8 +123,21 @@ export function CheckoutPage({
     const code = (codeOverride ?? promoInput).trim().toUpperCase();
     if (!code) return;
     setPromoInput(code);
-    const check = computeCartTotals(items, products, zone, code, promos);
-    if (check.promoResult.valid) {
+    const check = calculateDeliveryQuote({
+      items,
+      products,
+      district,
+      upazila,
+      pourashava,
+      ward,
+      selectedMethod,
+      selectedCourierCode: selectedCourier,
+      zones: deliveryZones,
+      couriers,
+      promoCode: code,
+      promos,
+    });
+    if (check.discountBdt > 0 || check.freeApplied) {
       setAppliedPromo(code);
       setPromoFeedback(
         lang === 'en' ? `Promo ${code} applied.` : `প্রোমো কোড ${code} প্রয়োগ হয়েছে।`
@@ -77,8 +145,7 @@ export function CheckoutPage({
     } else {
       setAppliedPromo('');
       setPromoFeedback(
-        check.promoResult.reason?.[lang] ??
-          (lang === 'en' ? 'Invalid promo code.' : 'প্রোমো কোডটি সঠিক নয়।')
+        lang === 'en' ? 'Invalid or inapplicable promo code.' : 'প্রোমো কোডটি সঠিক নয় বা প্রযোজ্য নয়।'
       );
     }
   };
@@ -112,9 +179,22 @@ export function CheckoutPage({
       }
     }
 
+    if (quote.minOrderError) {
+      setErrorMsg(quote.minOrderError[lang]);
+      return;
+    }
+    if (quote.weightLimitError) {
+      setErrorMsg(quote.weightLimitError[lang]);
+      return;
+    }
+
     setErrorMsg('');
     const now = new Date().toISOString();
     const orderNum = `CB-${Math.floor(5000 + Math.random() * 4900)}`;
+    const trackingToken = `TRK-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+    const effectiveMethod = quote.eligibleMethods.includes(selectedMethod)
+      ? selectedMethod
+      : quote.eligibleMethods[0];
 
     const receipt: OrderReceipt = {
       id: orderNum,
@@ -123,8 +203,26 @@ export function CheckoutPage({
       statusUpdatedAt: now,
       customerName: customerName.trim(),
       phone: cleanedPhone,
-      zone,
+      zone: quote.eligibleForLocalHome ? 'saidpur' : 'nationwide',
+      division: division.trim(),
+      district: district.trim(),
+      upazila: upazila.trim(),
+      ward: ward.trim(),
       address: address.trim(),
+      landmark: landmark.trim() || undefined,
+      deliveryInstructions: deliveryInstructions.trim() || undefined,
+      deliveryMethod: effectiveMethod,
+      packageWeightKg: quote.packageWeightKg,
+      trackingToken,
+      deliveryRuleSnapshot: {
+        zoneId: quote.matchedZone.id,
+        zoneName: quote.matchedZone.name.en,
+        courierCode: effectiveMethod === 'courier' ? selectedCourier : undefined,
+        baseFeeBdt: quote.matchedZone.baseFeeBdt,
+        weightFeeBdt: Math.max(0, quote.deliveryFeeBdt - quote.matchedZone.baseFeeBdt),
+        finalFeeBdt: quote.deliveryFeeBdt,
+        freeApplied: quote.freeApplied,
+      },
       paymentMethod,
       walletNumber: paymentMethod !== 'cod' ? walletNumber.replace(/[\s-]/g, '') : undefined,
       transactionId: paymentMethod !== 'cod' ? transactionId.trim().toUpperCase() : undefined,
@@ -134,10 +232,7 @@ export function CheckoutPage({
       promoCode: totals.promoResult.valid ? appliedPromo : undefined,
       deliveryFeeBdt: totals.deliveryFeeBdt,
       totalBdt: totals.totalBdt,
-      estimatedDelivery:
-        zone === 'dhaka'
-          ? { en: 'Same-day / Next morning (Dhaka)', bn: 'আজ অথবা আগামীকাল সকাল (ঢাকা)' }
-          : { en: 'Within 24–48 hours (Nationwide)', bn: '২৪–৪৮ ঘণ্টার মধ্যে (সারাদেশ)' },
+      estimatedDelivery: quote.estimatedDelivery,
     };
 
     setConfirmedReceipt(receipt);
@@ -145,10 +240,10 @@ export function CheckoutPage({
       receipt,
       saveAddressChecked
         ? {
-            label: zone === 'dhaka' ? 'Dhaka Address' : 'Nationwide Address',
+            label: quote.eligibleForLocalHome ? `Saidpur (${ward})` : `${district} Address`,
             fullName: customerName.trim(),
             phone: cleanedPhone,
-            zone,
+            zone: quote.eligibleForLocalHome ? 'saidpur' : 'nationwide',
             address: address.trim(),
           }
         : undefined
@@ -402,17 +497,24 @@ export function CheckoutPage({
                 </div>
               </div>
 
-              <div>
-                <span className="block text-xs font-medium text-[#4A6355] mb-1.5">
-                  {UI_COPY.cart.zoneLabel[lang]}
+              <div className="space-y-3">
+                <span className="block text-xs font-medium text-[#4A6355]">
+                  {UI_COPY.cart.zoneLabel[lang]} · {quote.packageWeightKg} kg
                 </span>
                 <div className="grid grid-cols-2 gap-3">
                   <button
                     type="button"
-                    onClick={() => setZone('dhaka')}
-                    aria-pressed={zone === 'dhaka'}
-                    className={`p-3.5 rounded-lg border text-left transition-colors cursor-pointer ${
-                      zone === 'dhaka'
+                    onClick={() => {
+                      setZone('saidpur');
+                      setDivision('Rangpur');
+                      setDistrict('Nilphamari');
+                      setUpazila('Saidpur');
+                      setPourashava('Saidpur Pourashava');
+                      setSelectedMethod('local_home');
+                    }}
+                    aria-pressed={quote.eligibleForLocalHome}
+                    className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+                      quote.eligibleForLocalHome
                         ? 'bg-[#DFF2E5]/50 border-[#257D4C] ring-1 ring-[#257D4C]'
                         : 'bg-[#F3FAF5] border-[#CCE5D4]'
                     }`}
@@ -420,20 +522,23 @@ export function CheckoutPage({
                     <p className="text-sm font-semibold text-[#12261B]">
                       {UI_COPY.cart.dhakaZone[lang]}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#4A6355] tabular-nums">
-                      {totals.freeByThreshold || totals.promoResult.freeShipping
-                        ? UI_COPY.cart.free[lang]
-                        : formatBDT(DHAKA_DELIVERY_FEE_BDT, lang)}{' '}
-                      · {lang === 'en' ? 'Same-day' : 'একই দিনে'}
+                    <p className="mt-0.5 text-xs text-[#4A6355]">
+                      {lang === 'en' ? 'Local Home Delivery' : 'হোম ডেলিভারি ও স্টোর পিকআপ'}
                     </p>
                   </button>
 
                   <button
                     type="button"
-                    onClick={() => setZone('nationwide')}
-                    aria-pressed={zone === 'nationwide'}
-                    className={`p-3.5 rounded-lg border text-left transition-colors cursor-pointer ${
-                      zone === 'nationwide'
+                    onClick={() => {
+                      setZone('nationwide');
+                      setDistrict('Dhaka');
+                      setUpazila('Metro');
+                      setPourashava('');
+                      setSelectedMethod('courier');
+                    }}
+                    aria-pressed={!quote.eligibleForLocalHome}
+                    className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
+                      !quote.eligibleForLocalHome
                         ? 'bg-[#DFF2E5]/50 border-[#257D4C] ring-1 ring-[#257D4C]'
                         : 'bg-[#F3FAF5] border-[#CCE5D4]'
                     }`}
@@ -441,11 +546,112 @@ export function CheckoutPage({
                     <p className="text-sm font-semibold text-[#12261B]">
                       {UI_COPY.cart.nationwideZone[lang]}
                     </p>
-                    <p className="mt-0.5 text-xs text-[#4A6355] tabular-nums">
-                      {formatBDT(NATIONWIDE_DELIVERY_FEE_BDT, lang)} ·{' '}
-                      {lang === 'en' ? '24–48 hrs' : '২৪–৪৮ ঘণ্টা'}
+                    <p className="mt-0.5 text-xs text-[#4A6355]">
+                      {lang === 'en' ? 'Nationwide Courier' : 'সারাদেশে কুরিয়ার'}
                     </p>
                   </button>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div>
+                    <label className="block text-[11px] text-[#4A6355] mb-1">
+                      {lang === 'en' ? 'Division' : 'বিভাগ'}
+                    </label>
+                    <input
+                      type="text"
+                      value={division}
+                      onChange={(e) => setDivision(e.target.value)}
+                      className="w-full px-3 py-2 text-xs bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-[#4A6355] mb-1">
+                      {lang === 'en' ? 'District' : 'জেলা'}
+                    </label>
+                    <input
+                      type="text"
+                      value={district}
+                      onChange={(e) => setDistrict(e.target.value)}
+                      className="w-full px-3 py-2 text-xs bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-[#4A6355] mb-1">
+                      {lang === 'en' ? 'Upazila' : 'উপজেলা'}
+                    </label>
+                    <input
+                      type="text"
+                      value={upazila}
+                      onChange={(e) => setUpazila(e.target.value)}
+                      className="w-full px-3 py-2 text-xs bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[11px] text-[#4A6355] mb-1">
+                      {lang === 'en' ? 'Ward / Area' : 'ওয়ার্ড / এলাকা'}
+                    </label>
+                    <input
+                      type="text"
+                      value={ward}
+                      onChange={(e) => setWard(e.target.value)}
+                      className="w-full px-3 py-2 text-xs bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                    />
+                  </div>
+                </div>
+
+                {/* Eligible Delivery Method Selector */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label className="block text-[11px] text-[#4A6355] mb-1">
+                      {lang === 'en' ? 'Delivery Method' : 'ডেলিভারি মাধ্যম'}
+                    </label>
+                    <select
+                      value={
+                        quote.eligibleMethods.includes(selectedMethod)
+                          ? selectedMethod
+                          : quote.eligibleMethods[0]
+                      }
+                      onChange={(e) => setSelectedMethod(e.target.value as DeliveryMethod)}
+                      className="w-full px-3 py-2 text-xs bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                    >
+                      {quote.eligibleMethods.includes('local_home') && (
+                        <option value="local_home">
+                          {lang === 'en' ? 'Local Home Delivery (Saidpur)' : 'হোম ডেলিভারি (সৈয়দপুর)'}
+                        </option>
+                      )}
+                      {quote.eligibleMethods.includes('store_pickup') && (
+                        <option value="store_pickup">
+                          {lang === 'en' ? 'Store Pickup (Saidpur)' : 'স্টোর পিকআপ (সৈয়দপুর)'}
+                        </option>
+                      )}
+                      {quote.eligibleMethods.includes('courier') && (
+                        <option value="courier">
+                          {lang === 'en' ? 'Nationwide Courier' : 'সারাদেশে কুরিয়ার'}
+                        </option>
+                      )}
+                    </select>
+                  </div>
+
+                  {(!quote.eligibleForLocalHome || selectedMethod === 'courier') && (
+                    <div>
+                      <label className="block text-[11px] text-[#4A6355] mb-1">
+                        {lang === 'en' ? 'Courier Provider' : 'কুরিয়ার সার্ভিস'}
+                      </label>
+                      <select
+                        value={selectedCourier}
+                        onChange={(e) => setSelectedCourier(e.target.value as CourierCode)}
+                        className="w-full px-3 py-2 text-xs bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                      >
+                        {couriers
+                          .filter((c) => c.active)
+                          .map((c) => (
+                            <option key={c.code} value={c.code}>
+                              {c.name}
+                            </option>
+                          ))}
+                      </select>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -461,6 +667,23 @@ export function CheckoutPage({
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder={UI_COPY.cart.addressPlaceholder[lang]}
                   className="w-full px-3.5 py-2.5 text-sm bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg focus:outline-none focus:border-[#257D4C]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  value={landmark}
+                  onChange={(e) => setLandmark(e.target.value)}
+                  placeholder={lang === 'en' ? 'Nearby landmark (optional)' : 'নিকটস্থ পরিচিত স্থান (ঐচ্ছিক)'}
+                  className="w-full px-3 py-2 text-xs bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
+                />
+                <input
+                  type="text"
+                  value={deliveryInstructions}
+                  onChange={(e) => setDeliveryInstructions(e.target.value)}
+                  placeholder={lang === 'en' ? 'Delivery instructions (optional)' : 'ডেলিভারি নির্দেশনা (ঐচ্ছিক)'}
+                  className="w-full px-3 py-2 text-xs bg-[#F3FAF5] border border-[#CCE5D4] rounded-lg"
                 />
               </div>
 

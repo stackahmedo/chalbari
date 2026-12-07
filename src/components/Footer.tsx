@@ -1,13 +1,31 @@
-import { AppRoute, Lang } from '../types';
+import { AppRoute, Lang, PublicWebsiteSettings, SiteCmsContent } from '../types';
+import { buildWhatsAppContactUrl, getVersionedAssetUrl } from '../utils/websiteSettingsEngine';
 import { UI_COPY } from '../data/translations';
 
 interface FooterProps {
   lang: Lang;
+  cms: SiteCmsContent;
+  publicSettings?: PublicWebsiteSettings;
   onChangeLang: (lang: Lang) => void;
   onNavigate: (route: AppRoute) => void;
 }
 
-export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
+export function Footer({ lang, cms, publicSettings, onChangeLang, onNavigate }: FooterProps) {
+  const footerLogoUrl = publicSettings
+    ? getVersionedAssetUrl(
+        publicSettings.assets.footer_logo ??
+          publicSettings.assets.light_mode_logo ??
+          publicSettings.assets.primary_logo
+      )
+    : null;
+  const brandLabel = publicSettings
+    ? lang === 'bn'
+      ? publicSettings.websiteNameBn
+      : publicSettings.websiteNameEn
+    : cms.brand[lang];
+  const footerSocials = (publicSettings?.socialLinks ?? []).filter((s) => s.showInFooter);
+  const waUrl = publicSettings ? buildWhatsAppContactUrl(publicSettings.whatsappContact, lang) : null;
+  const currentYear = new Date().getFullYear();
   return (
     <footer className="border-t border-[#CCE5D4] bg-white">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -18,11 +36,30 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
               onClick={() => onNavigate({ page: 'home' })}
               className="font-serif text-xl font-semibold text-[#12261B] cursor-pointer"
             >
-              {UI_COPY.brand[lang]}
+              {footerLogoUrl ? (
+                <img src={footerLogoUrl} alt={brandLabel} className="h-8 w-auto object-contain" />
+              ) : (
+                brandLabel
+              )}
             </button>
             <p className="mt-3 text-sm leading-relaxed text-[#4A6355] max-w-sm">
-              {UI_COPY.footer.tagline[lang]}
+              {publicSettings ? publicSettings.footer.brandDescription[lang] : cms.footer.tagline[lang]}
             </p>
+            {footerSocials.length > 0 && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {footerSocials.map((s) => (
+                  <a
+                    key={s.id}
+                    href={s.profileUrl}
+                    target={s.openInNewTab ? '_blank' : undefined}
+                    rel={s.openInNewTab ? 'noopener noreferrer' : undefined}
+                    className="px-2.5 py-1 rounded border border-[#CCE5D4] text-xs font-medium text-[#188038] hover:bg-[#E6F4EA]"
+                  >
+                    {s.displayName}
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="md:col-span-2 space-y-2.5 text-sm text-[#4A6355]">
@@ -106,7 +143,7 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
                 onClick={() => onNavigate({ page: 'admin' })}
                 className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
               >
-                {lang === 'en' ? 'Store Manager' : 'স্টোর ম্যানেজার'}
+                {lang === 'en' ? 'CMS Panel' : 'সিএমএস প্যানেল'}
               </button>
             </div>
           </div>
@@ -115,10 +152,29 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
             <p className="text-xs font-semibold text-[#12261B]">
               {lang === 'en' ? 'Dispatch & Support' : 'ডেলিভারি ও সহায়তা'}
             </p>
-            <p>{UI_COPY.footer.hours[lang]}</p>
+            <p>{publicSettings ? publicSettings.businessHours.supportHours[lang] : cms.footer.hours[lang]}</p>
             <p className="tabular-nums text-[#12261B] font-medium">
-              {UI_COPY.footer.support[lang]}
+              {publicSettings
+                ? `${publicSettings.contact.primaryPhone} · ${publicSettings.contact.businessEmail}`
+                : cms.footer.support[lang]}
             </p>
+            <p className="text-xs">
+              {publicSettings
+                ? lang === 'bn'
+                  ? publicSettings.contact.addressBn
+                  : publicSettings.contact.addressEn
+                : ''}
+            </p>
+            {waUrl && publicSettings?.whatsappContact.showOnContactPage && (
+              <a
+                href={waUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block text-xs font-semibold text-[#188038] underline underline-offset-4"
+              >
+                {lang === 'en' ? 'Chat on WhatsApp Business' : 'হোয়াটসঅ্যাপে যোগাযোগ করুন'}
+              </a>
+            )}
             <div className="pt-2">
               <button
                 type="button"
@@ -132,12 +188,12 @@ export function Footer({ lang, onChangeLang, onNavigate }: FooterProps) {
         </div>
 
         <div className="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-[#4A6355]">
-          <p>{UI_COPY.footer.copyright[lang]}</p>
           <p>
-            {lang === 'en'
-              ? 'Promo codes: CHALBARI10 · FIBER150 · FREEDHAKA'
-              : 'প্রোমো কোড: CHALBARI10 · FIBER150 · FREEDHAKA'}
+            {publicSettings
+              ? `© ${publicSettings.footer.autoCopyrightYear ? currentYear : ''} ${publicSettings.footer.copyrightText[lang]}`
+              : cms.footer.copyright[lang]}
           </p>
+          <p>{publicSettings ? publicSettings.deliveryPolicy.estimatedDeliveryText[lang] : cms.footer.promoHint[lang]}</p>
         </div>
       </div>
     </footer>
