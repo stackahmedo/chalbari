@@ -11,6 +11,7 @@ export type AppRoute =
   | { page: 'product'; slug: string }
   | { page: 'how-to-order' }
   | { page: 'contact' }
+  | { page: 'blog'; slug?: string }
   | { page: 'login' }
   | { page: 'signup' }
   | { page: 'checkout' }

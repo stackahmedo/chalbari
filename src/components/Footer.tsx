@@ -139,6 +139,13 @@ export function Footer({ lang, cms, publicSettings, onChangeLang, onNavigate }: 
               </button>
               <button
                 type="button"
+                onClick={() => onNavigate({ page: 'blog' })}
+                className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
+              >
+                {lang === 'bn' ? 'ব্লগ' : 'Blog'}
+              </button>
+              <button
+                type="button"
                 onClick={() => onNavigate({ page: 'account', tab: 'orders' })}
                 className="text-left hover:text-[#12261B] transition-colors w-fit cursor-pointer"
               >

@@ -27,6 +27,7 @@ import {
   reversePointsForOrder,
 } from './utils/loyaltyEngine';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import { BlogPage } from './components/BlogPage';
 import {
   AccountingPeriod,
   AnomalyAlertRecord,
@@ -555,6 +556,8 @@ function parseSegmentToRoute(raw: string): AppRoute | null {
     return { page: 'shop', initialCategory: clean.slice('categories/'.length) as AppRoute extends { initialCategory?: infer C } ? C : never };
   }
   if (clean === 'how-to-order') return { page: 'how-to-order' };
+  if (clean === 'blog') return { page: 'blog' };
+  if (clean.startsWith('blog/')) return { page: 'blog', slug: clean.slice(5) };
   if (clean === 'contact') return { page: 'contact' };
   if (clean === 'login') return { page: 'login' };
   if (clean === 'signup') return { page: 'signup' };
@@ -599,6 +602,8 @@ function routeToPath(route: AppRoute): string {
       return `/products/${route.slug}`;
     case 'how-to-order':
       return '/how-to-order';
+    case 'blog':
+      return route.slug ? `/blog/${route.slug}` : '/blog';
     case 'contact':
       return '/contact';
     case 'login':
@@ -3002,6 +3007,15 @@ export default function App() {
 
               {route.page === 'how-to-order' && (
                 <HowToOrderPage lang={lang} cms={cmsContent} onNavigate={navigate} />
+              )}
+
+              {route.page === 'blog' && (
+                <BlogPage
+                  lang={lang}
+                  posts={studioBlog}
+                  initialSlug={route.slug}
+                  onNavigate={navigate}
+                />
               )}
 
               {route.page === 'contact' && <ContactPage lang={lang} cms={cmsContent} onNavigate={navigate} />}

@@ -74,6 +74,11 @@ export function Header({
       target: { page: 'contact' },
       isActive: route.page === 'contact',
     },
+    {
+      label: lang === 'bn' ? 'ব্লগ' : 'Blog',
+      target: { page: 'blog' },
+      isActive: route.page === 'blog',
+    },
   ];
 
   const handleNav = (target: AppRoute) => {
