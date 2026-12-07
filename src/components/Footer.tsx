@@ -35,10 +35,15 @@ export function Footer({ lang, cms, publicSettings, onChangeLang, onNavigate }: 
             <button
               type="button"
               onClick={() => onNavigate({ page: 'home' })}
-              className="font-serif text-xl font-semibold text-[#12261B] cursor-pointer"
+              className="font-serif text-xl font-semibold text-[#12261B] cursor-pointer inline-flex items-center gap-2.5"
             >
               {footerLogoUrl ? (
-                <img src={footerLogoUrl} alt={brandLabel} className="h-11 w-auto object-contain" />
+                <>
+                  <img src={footerLogoUrl} alt={brandLabel} className="h-11 w-auto object-contain" />
+                  <span className="font-serif text-xl font-semibold tracking-tight text-[#12261B]">
+                    ChalBari
+                  </span>
+                </>
               ) : (
                 brandLabel
               )}

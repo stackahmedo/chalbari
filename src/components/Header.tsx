@@ -113,11 +113,16 @@ export function Header({
             className="font-serif text-[22px] font-semibold tracking-tight text-[#12261B] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#257D4C] rounded-sm flex items-center gap-2"
           >
             {headerLogoUrl ? (
-              <img
-                src={headerLogoUrl}
-                alt={brandLabel}
-                className="h-10 w-auto max-w-[160px] object-contain"
-              />
+              <>
+                <img
+                  src={headerLogoUrl}
+                  alt={brandLabel}
+                  className="h-10 w-auto max-w-[160px] object-contain"
+                />
+                <span className="font-serif text-[22px] font-semibold tracking-tight text-[#12261B]">
+                  ChalBari
+                </span>
+              </>
             ) : (
               brandLabel
             )}
